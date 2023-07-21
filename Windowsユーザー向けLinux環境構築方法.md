@@ -1,5 +1,3 @@
-# Windowsユーザー向けLinux環境構築方法
-
 Windowsユーザー向けのLinux環境構築方法は、主に「WSL(Windows Subsystem for Linux)を使用する」方法と「外部メディアにLinux OSをインストールし、第2のOSとしてブートする」方法の2つがある。なお、ここで扱うLinux OSは主にUbuntuを想定している。<p>
 
 ---
