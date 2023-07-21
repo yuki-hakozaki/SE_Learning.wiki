@@ -108,7 +108,7 @@ https://scratchpad.jp/ubuntu-on-windows11-9/#toc3
 <br>
 
 - __GUIへのWebブラウザの導入__
-    1.	適当な場所に、インストーラーをダウンロードするディレクトリを作成する。もしくはcdコマンドでDownloadsなどに移動する。
+    1.	UbuntuのCUIを起動し適当な場所にインストーラーをダウンロードするディレクトリを作成する。もしくはcdコマンドでDownloadsなどに移動する。
 
     2.	`wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb` を実行し、インストーラーをダウンロードする。
     3.	同じディレクトリ(インストーラーがあるディレクトリ)で`sudo apt install ./google-chrome-stable_current_amd64.deb` を実行する。
