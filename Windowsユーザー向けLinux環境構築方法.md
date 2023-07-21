@@ -1,4 +1,4 @@
-Windowsユーザー向けのLinux環境構築方法は、主に「WSL(Windows Subsystem for Linux)を使用する」方法と「外部メディアにLinux OSをインストールし、第2のOSとしてブートする」方法の2つがある。なお、ここで扱うLinux OSは主にUbuntuを想定している。<p>
+Windowsユーザー向けのLinux環境構築方法は、主に「WSL(Windows Subsystem for Linux)を使用する」方法と「外部メディアにLinux OSをインストールし、Windowsとは別にブートする」方法の2つがある。なお、ここで扱うLinux OSは主にUbuntuを想定している。<p>
 
 ---
 <br>
@@ -23,7 +23,7 @@ WSLは、Windows OS上でLinuxカーネルインターフェースをエミュ�
 
 <br>
 
-外部メディアにLinux OSをインストールし、第2のOSとしてブートする方法は、その内容通りUSBメモリやHDD、SDカードにLinuxをインストールし、Windowsとは別のOSとして起動させる方法である。
+外部メディアにLinux OSをインストールし、Windowsとは別にブートする方法は、その内容通りUSBメモリやHDD、SDカードにLinuxをインストールし、Windowsとは別のOSとして起動させる方法である。
 - メリット
     - 完全なLinux環境を利用することができ、すべての機能とパフォーマンスを活用できる
     - 公式にサポートされたGUIを利用することができる
@@ -134,7 +134,7 @@ https://qiita.com/ryosukeYamazaki/items/c04ec3ff78aac6eb8d26#%E5%95%8F%E9%A1%8C
 
 <br>
 
-# 外部メディアにLinux OSをインストールし、第2のOSとしてブートする場合
+# 外部メディアにLinux OSをインストールし、Windowsとは別にブートする場合
 
 - __準備物__
     - Windows
