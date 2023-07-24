@@ -141,6 +141,7 @@ https://inno-tech-life.com/dev/linux/ubuntu_chrome/
 https://qiita.com/ryosukeYamazaki/items/c04ec3ff78aac6eb8d26#%E5%95%8F%E9%A1%8C
 
 <br>
+---
 
 # 外部メディアにLinux OSをインストールし、Windowsとは別にブートする場合
 
