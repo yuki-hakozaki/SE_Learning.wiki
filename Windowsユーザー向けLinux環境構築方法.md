@@ -159,20 +159,25 @@ https://qiita.com/ryosukeYamazaki/items/c04ec3ff78aac6eb8d26#%E5%95%8F%E9%A1%8C
 - __書き込み用メディアの作成__
 
     1. "https://jp.ubuntu.com/download" にアクセスし、最新版のUbuntuのisoをダウンロードする。isoファイルは仮想ディスクであり、CDやDVDなどに書き込まれているデータを抜き出してファイル化したものと考えてよい。<p>
-![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/316211ef-2326-4298-993b-3b5d238b20eb)
+![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/c693e0df-aca1-474e-8808-755ed93bedd3)
+
 
 
 
     1. "https://rufus.ie/ja/" にアクセスし、Rufusをダウンロードする。タイプは標準とポータブル版のどちらでも可。RufusはisoをUSBメモリなどのメディアに書き込み、実行可能にするソフトである。<p>
-![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/853fc17d-c6de-49ee-9d3b-853f48e96fbb)
+![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/d181fe91-e847-4596-a2bd-60a112233ffa)
+
 
 
     1. iso書き込み用メディアをPCに差し込み、Rufusを起動する。ユーザーアカウント制御が表示されたら、「はい」をクリックする。更新ポリシーについては、どちらでもよい。
     1. デバイスのタブにて、差し込んだiso書き込み用メディアを指定する(容量やメモリの名前から判別する)。その後、「選択」ボタンをクリックし、ダウンロードしたUbuntuのisoファイルを選択する。<p>
-![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/15b618f3-2321-4c75-94e4-03de62325747)
+![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/7e685302-f594-4383-87af-cac250edb5e1)
+
 
     1. ボリュームラベルの欄にUbuntuが指定されたことを確認したら、「スタート」ボタンを押す。フォーマットオプションはデフォルトで可。その後、USBメモリに書き込む際のモードを選択する画面が出るので、「ISO イメージモードで書き込む (推奨)」が選択されていることを確認し、「OK」をクリックする。この作業により、USB内の全てのデータが削除されるが、問題なければ「OK」をクリックする(新規購入したメモリであれば、初めからデータは入っていない)。<p>
-![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/07450cc3-7d23-4fdc-aace-d22b1bf7f73d)
+![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/5fc78c1b-e925-4404-873b-98076c90b424)
+
+
 
 
     1. 書き込みが始まるので、しばらく待つ。「状態」の下のプログレスバーが「準備完了」に変化したら、書き込み用メディアの作成は完了。
@@ -192,7 +197,7 @@ https://blog.kabocy.com/linux/5806/
     1. BOOTに関する設定項目を探し、起動順位をUSBが最上位に来るように設定する。これにより、何らかの書き込みメディア、またはWindowsとは別のOSがインストールされているメディアが接続されている場合に、そちらを優先して起動するようになる。BIOSの設定画面はPCによって異なるため、各環境でそれに準じた設定を行う。<p>
 ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/114e01a2-e3ad-48a5-ac07-091b9a28b924)
 
-    1. しばらく待つと、黒い画面上にいくつかのコマンドが表示されるので、「try or install Ubuntu」を選択する。その後、 Ubuntuのインストール画面が表示される。言語設定を日本語に変え、「Ubuntuをインストール」をクリックする。<p>
+    1. BIOSを設定変更を保存して終了する。しばらく待つとPCが再起動し、黒い画面上にいくつかのコマンドが表示されるので、「try or install Ubuntu」を選択する。その後、 Ubuntuのインストール画面が表示される。言語設定を日本語に変え、「Ubuntuをインストール」をクリックする。<p>
 ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/aef2b777-31ff-4576-bacb-eaa52d22bac4)
 
     1. キーボードレイアウトはJapaneseを選択し、Wi-fi接続画面で、任意のWi-fiに接続する。
