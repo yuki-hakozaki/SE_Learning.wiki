@@ -170,7 +170,7 @@ def completion():
 
 - 「index.html」の24、25行目の間、id=”task_{{task.id}}”とtask_id="{{task.id}}">{{ task.text }}の間に以下のコードを追記する。これにより、タスク状態が1の時にテキストボックスが緑色に変化する。#で始まる16進数の6桁の数字はカラーコードであり、これを変更することで各タスク状態の時のテキストボックスの色を任意で変更することができる。カラーコードはWeb上で検索することで参照できる。
 ```html
-            style="{% if task.status == 1 %}background-color:#98FB98;{% else %}background-color:#FFFFFF;{% endif %}"
+style="{% if task.status == 1 %}background-color:#98FB98;{% else %}background-color:#FFFFFF;{% endif %}"
 ```
 <br>
 
