@@ -245,7 +245,7 @@ https://qiita.com/koba-jon/items/019a3b4eac4f60ca89c9
 - __Ubuntuが起動しない場合__
     - 上記操作を完了しても、何らかの原因でUbuntuが起動しない事がある。その場合は以下の方法を試す。<p>
 
-    1. 書き込み用メディアとUbuntuをインストールしたメディアを両方刺し、「try or install Ubuntu」を選択する。
+    1. 書き込み用メディアとUbuntuをインストールしたメディアを両方刺し、PCを再起動する。表示された黒い画面上で「try or install Ubuntu」を選択する。
     1. 「Ubuntuを試す」を選択し、Ubuntuの試用モードを起動する。
 ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/b63db761-3388-4f2b-a974-ca4df9f8121c)
 
