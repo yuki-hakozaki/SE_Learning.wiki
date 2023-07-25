@@ -214,7 +214,10 @@ style="{% if task.status == 1 %}background-color:#98FB98;{% else %}background-co
 - SQLAlchemyでなく、SQLite3を使用してデータベースを作成し、SQL文を記す。<p>
 
 ## 所感、メモ
-本課題では、VScodeの扱いについて慣れたのみであるため、次課題で実際のアプリ作成の流れと構成を学習していく。
+本課題では、VScodeの扱いについて慣れたのみであるため、次課題で実際のアプリ作成の流れと構成を学習していく。<p>
+
+## 参考サイト
+https://myafu-python.com/work/todo/
 
 
 
