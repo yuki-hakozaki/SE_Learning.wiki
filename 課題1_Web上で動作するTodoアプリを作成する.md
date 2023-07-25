@@ -20,7 +20,7 @@ AWSでは様々なサービスが展開されているが、基本的には「�
 
 ## 1. pythonをインストールする  
  - __windows__  
-Pythonの公式サイト"https://www.python.org/" にアクセスし、Downloadsのタブをマウスオーバーすると「Download for Windows」の表示が出るので、そのすぐ下にあるボタン(ドキュメント作成時点ではPython 3.11.4)をクリックする。インストーラーが自動でダウンロードされるので、それを起動しウィンドウの指示に従ってPythonをインストールする。その後、コマンドプロンプトで`pip --version` を実行し、パッケージマネージャーであるpipもインストールされていることを確認する。
+Pythonの公式サイト"https://www.python.org/" にアクセスし、Downloadsのタブをマウスオーバーすると「Download for Windows」の表示が出るので、そのすぐ下にあるボタン(ドキュメント作成時点ではPython 3.11.4)をクリックする。インストーラーが自動でダウンロードされるので、それを起動しウィンドウの指示に従ってPythonをインストールする。その後、コマンドプロンプトで`pip --version` を実行し、パッケージマネージャーであるpipもインストールされていることを確認する。<p>
 ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/b802e395-ebb5-48be-8e5f-fc353e6222ce)
 
 <br>
