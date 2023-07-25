@@ -201,7 +201,7 @@ https://blog.kabocy.com/linux/5806/
     1. BOOTに関する設定項目を探し、起動順位をUSBが最上位に来るように設定する。これにより、何らかの書き込みメディア、またはWindowsとは別のOSがインストールされているメディアが接続されている場合に、そちらを優先して起動するようになる。BIOSの設定画面はPCによって異なるため、各環境でそれに準じた設定を行う。<p>
 ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/114e01a2-e3ad-48a5-ac07-091b9a28b924)
 
-    1. 設定変更を保存してBIOSを終了する。しばらく待つとPCが再起動し、黒い画面上にいくつかのコマンドが表示されるので、「try or install Ubuntu」を選択しエンターを押す。その後、 Ubuntuのインストール画面が表示される。言語設定を日本語に変え、「Ubuntuをインストール」をクリックする。<p>
+    1. 上記で作成したiso書き込み用メディアをPCに挿し、設定変更を保存してBIOSを終了する。しばらく待つとPCが再起動し、黒い画面上にいくつかのコマンドが表示されるので、「try or install Ubuntu」を選択しエンターを押す。その後、 Ubuntuのインストール画面が表示される。言語設定を日本語に変え、「Ubuntuをインストール」をクリックする。<p>
 ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/aef2b777-31ff-4576-bacb-eaa52d22bac4)
 
     1. キーボードレイアウトはJapaneseを選択し、Wi-fi接続画面で、任意のWi-fiに接続する。
