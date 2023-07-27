@@ -191,7 +191,10 @@ style="{% if task.status == 1 %}background-color:#98FB98;{% else %}background-co
 ```
 <br>
 追記が完了したら、再びアプリを起動し、localhost:8001にアクセスする。テキストボックスの右側に、削除、変更に加えて「完了」ボタンが追加されており、押すとテキストボックスが緑色に変化する。これにより、要件を満たすアプリを作成することができた。<p>
-![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/e45314d7-2d38-43ea-b845-83eddd696d61)
+
+![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/63a248b6-4115-406d-84ab-1216241b5925)
+
+
 
 
 
