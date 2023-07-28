@@ -294,7 +294,7 @@ if __name__ == '__main__':
 <br>
 
 ## 4. CSSを記述する
-staticファイル内のstyle.cssに、以下の内容を記述する。(要求追記)
+staticファイル内のstyle.cssに、以下の内容を記述する。(要追記)
 ```css
 .task-container {
     display: flex;
