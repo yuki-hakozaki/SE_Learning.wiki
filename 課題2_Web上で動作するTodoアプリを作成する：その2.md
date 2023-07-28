@@ -365,6 +365,8 @@ form > input[type="submit"]:hover {
 
 
 ## 参考サイト
+- Flask学習ブログ
+(https://www.learning-nao.com/?cat=170)
 - CSSファイルの記述方法について
 (https://web-designer.cman.jp/css_ref/function_list/)
 -	HTMLの記述方法について
