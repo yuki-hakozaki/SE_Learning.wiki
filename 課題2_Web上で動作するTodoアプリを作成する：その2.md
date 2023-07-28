@@ -294,7 +294,7 @@ if __name__ == '__main__':
 <br>
 
 ### 4. CSSを記述する
-staticファイル内のstyle.cssに、以下の内容を記述する。(要追記)
+staticファイル内のstyle.cssに、以下の内容を記述する。
 ```css
 .task-container {
     display: flex;
@@ -330,7 +330,11 @@ form > input[type="submit"]:hover {
     background-color: #eee;
 }
 ```
-各設定は、HTMLの`class=`によって読み込まれる。
+各設定は、HTMLの`class=`によって読み込まれる。  
+padding, border, margin は、いずれもテキストやボタンの余白を指定するプロパティだが、以下の図が分かりやすい。<p>
+![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/3717768f-6a7a-4271-bf32-2e485fb4590e)
+
+CSSに関しては、[Web上でHTMLとCSSをシミュレートするサイト](https://liveweave.com/)があるので、[プロパティ一覧](https://web-designer.cman.jp/css_ref/abc_list/)を見ながら色々な設定を試すと理解に近づく。
 
 <br>
 
