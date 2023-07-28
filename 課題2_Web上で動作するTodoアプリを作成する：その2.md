@@ -78,7 +78,7 @@ Todoアプリは前回の課題でも作成したが、その具体的な中身�
 3. 登録したタスクを並べて表示する
 ```html
     {% for row in rows %}
-<!-- {% for row in rows %}は、jinja2モジュールによるforループ。rowはデータベースにおける行で、行分だけループして出力する。Jinja2ではfor XX in XXsという構文になっており、ループ用の特別な変数によりループ回数を管理する。-->
+<!-- "for row in rows"は、jinja2モジュールによるforループ。rowはデータベースにおける行で、行分だけループして出力する。Jinja2ではfor XX in XXsという構文になっており、ループ用の特別な変数によりループ回数を管理する。-->
 
         <div class="task-container">
 <!--class=によって、出力するテキストボックスの書式をcssのtask-containerから読み込む-->
