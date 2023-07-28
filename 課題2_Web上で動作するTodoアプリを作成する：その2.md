@@ -373,7 +373,7 @@ form > input[type="submit"]:hover {
 (https://developer.mozilla.org/ja/docs/Web/HTML)
 - 	SQLite入門
 (https://www.javadrive.jp/sqlite/)<p>
-上記3つはとても重要。
+上記4つはとても重要。
 
 <br>
 
