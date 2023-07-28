@@ -335,7 +335,8 @@ form > input[type="submit"]:hover {
 <br>
 
 ## 5. コードを実行する
-全てのコードの記述が終わったら、VScode上でapp.pyの画面をアクティブにしF5を押すか、またはエクスプローラー上で直接app.pyを実行する(実行の際はコメントを消した方が良い)。その後、localhost:5000にアクセスし、アプリの起動が確認出来たら成功。<p>
+全てのコードの記述が終わったら、VScode上でapp.pyの画面をアクティブにしF5を押すか、またはエクスプローラー上で直接app.pyを実行するその後、localhost:5000にアクセスし、アプリの起動が確認出来たら成功。<p>
+ - 上手くいかない場合は、コメントを消して実行する。<p>
 ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/8d5562c6-5d51-47eb-a4db-e17a82b0c4d4)
 
 
