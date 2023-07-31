@@ -41,7 +41,7 @@ AWSにログインし、「EC2」を選択する。一覧にない場合は、�
     - シェルまたはターミナルを起動し、.pemファイルが存在するディレクトリに移動する
     - コマンドで`ssh -i "ダウンロードしたキーペア名" EC2のパブリック IPv4 DNS`と入力し実行する。パブリック IPv4 DNSは、インスタンスのIDをクリックすると表示される「インスタンス概要」の画面右辺りで確認できる。成功すると、接続を確認する文字が出るので、「yes」を入力する。
         - 例：`ssh -i "learning-key.pem" ec2-user@ec2-43-206-111-50.ap-northeast-1.compute.amazonaws.com`<p>
-        - Ubuntuの場合は、sudo権限で実行する。
+        - Ubuntuの場合は、sudo権限で実行する。また、ファイルの実行権限が広すぎる場合、セキュリティエラーにより接続できないことがあるので、`sudo chmod 600 キーペア名.pem`を実行し、実行権限を狭める。
 ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/27ac4c7f-108b-426e-8c5a-d73714da40c8)
     - 接続すると、以下のような画面が表示される。<p>
 ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/ad7357d3-1439-4a41-bdb4-b43a9e2d2e89)
@@ -73,6 +73,7 @@ AWSにログインし、「EC2」を選択する。一覧にない場合は、�
 - 任意の場所にアプリを移動する
     - EC2へ接続しているCUIとは別のCUIを起動し、.pemファイルが存在する階層へ移動したのち、`scp -r -i {pem_file} {local_directory} {user}@{ec2_public_dns}:{remote_path}`を実行する。成功すると、EC2側へ指定したファイルが移動する。ファイルの格納場所はmkdirなどで予め作成しておく。<p>
         - 例：`scp -r -i key.pem "アプリフォルダーまでの絶対パス" ec2-user@ec2-nn-nn-nn-nn.us-east-2.compute.amazonaws.com:EC2側の保存先パス`<p>
+        - Ubuntuで `WARNING: UNPROTECTED PRIVATE KEY FILE!` の表示が出た場合は、`sudo chmod 600 キーペア名.pem`を実行し、実行権限を狭める。
 
 <br>
 
@@ -109,7 +110,8 @@ AWSにログインし、「EC2」を選択する。一覧にない場合は、�
 ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/f10a8134-e853-4c7c-9303-9c1f5eed201e)<p>
 ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/7b0ddc39-3298-49ff-88b1-f670123b84ec)<p>
 
-        - 特定環境の場合、パソコン側でプロキシ設定をしていないとアクセスが出来ない場合がある。例として、京大環境の場合ではプロキシ設定を行わなければ上記アプリにアクセスできなかった。
+        - 特定環境の場合、パソコン側でプロキシ設定をしていないとアクセスが出来ない場合がある。例として、京大環境の場合ではプロキシ設定を行わなければ上記アプリにアクセスできなかった。プロキシ設定は、PCの全体設定かブラウザーの設定から行える。
+
 
 <br>
 <br>
