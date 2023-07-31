@@ -13,5 +13,5 @@
 
 2. [Web上で動作するTodoアプリを作成する：その2](https://github.com/yuki-hakozaki/SE_Learning/wiki/%E8%AA%B2%E9%A1%8C2_Web%E4%B8%8A%E3%81%A7%E5%8B%95%E4%BD%9C%E3%81%99%E3%82%8BTodo%E3%82%A2%E3%83%97%E3%83%AA%E3%82%92%E4%BD%9C%E6%88%90%E3%81%99%E3%82%8B%EF%BC%9A%E3%81%9D%E3%81%AE2)
 
-3.[課題3_作成したアプリをAWSのEC2にデプロイする](https://github.com/yuki-hakozaki/SE_Learning/wiki/%E8%AA%B2%E9%A1%8C3_%E4%BD%9C%E6%88%90%E3%81%97%E3%81%9F%E3%82%A2%E3%83%97%E3%83%AA%E3%82%92AWS%E3%81%AEEC2%E3%81%AB%E3%83%87%E3%83%97%E3%83%AD%E3%82%A4%E3%81%99%E3%82%8B)
+3. [課題3_作成したアプリをAWSのEC2にデプロイする](https://github.com/yuki-hakozaki/SE_Learning/wiki/%E8%AA%B2%E9%A1%8C3_%E4%BD%9C%E6%88%90%E3%81%97%E3%81%9F%E3%82%A2%E3%83%97%E3%83%AA%E3%82%92AWS%E3%81%AEEC2%E3%81%AB%E3%83%87%E3%83%97%E3%83%AD%E3%82%A4%E3%81%99%E3%82%8B)
 
