@@ -41,6 +41,7 @@ AWSにログインし、「EC2」を選択する。一覧にない場合は、�
     - シェルまたはターミナルを起動し、.pemファイルが存在するディレクトリに移動する
     - コマンドで`ssh -i "ダウンロードしたキーペア名" EC2のパブリック IPv4 DNS`と入力し実行する。パブリック IPv4 DNSは、インスタンスのIDをクリックすると表示される「インスタンス概要」の画面右辺りで確認できる。成功すると、接続を確認する文字が出るので、「yes」を入力する。
         - 例：`ssh -i "learning-key.pem" ec2-user@ec2-43-206-111-50.ap-northeast-1.compute.amazonaws.com`<p>
+        - Ubuntuの場合は、sudo権限で実行する。
 ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/27ac4c7f-108b-426e-8c5a-d73714da40c8)
     - 接続すると、以下のような画面が表示される。<p>
 ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/ad7357d3-1439-4a41-bdb4-b43a9e2d2e89)
