@@ -7,7 +7,7 @@ SQLの記述および実行方法を習得し、データベースの操作や�
 
 
 ## 実施環境、ツール
-- Ubuntu 22.04.2 OS (WSL、実機どちらでも可)
+- Windows10 x64 OS　または　Ubuntu 22.04.2 OS
 - Visual Studio Code 1.80.1 
 - DB Browser for SQLite　3.12.2
 
