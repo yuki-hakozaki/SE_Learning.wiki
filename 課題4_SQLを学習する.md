@@ -45,8 +45,12 @@ SQLの記述および実行方法を習得し、データベースの操作や�
 ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/b28e9030-155c-4508-954f-e712a62da2eb)
 
 <details><summary>テーブルの一例</summary><div>
-![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/6a8335ec-8551-40ac-ae2e-6e430fcde092) <p>
-![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/7070d3ee-41af-49a4-85e0-dd570d9c8051) <p>
+
+![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/6a8335ec-8551-40ac-ae2e-6e430fcde092)<p>
+![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/7070d3ee-41af-49a4-85e0-dd570d9c8051)<p>
+![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/ee1ca229-d595-44d0-b244-d964bd264358)<p>
+![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/4870735c-3696-4a15-9534-6eac0f9a561b)<p>
+
 
 
 </div></details>
@@ -57,7 +61,9 @@ SQLの記述および実行方法を習得し、データベースの操作や�
 ### 3. sqlite3のインストール
 SQLを実行するため、sqlite3をインストールする。
 - Windowsの場合
-    - sqlite3の公式サイト(https://www.sqlite.org/download.html)に行き、「Precompiled Binaries for Windows」の「A bundle of command-line tools」と表示されているものを探す。それをクリックするとzipファイルがインストールされるので、任意の場所で回答する。中身はexeファイルなので、そのまま実行可能である。<p>
+    - sqlite3の公式サイト(https://www.sqlite.org/download.html) に行き、「Precompiled Binaries for Windows」の「A bundle of command-line tools」と表示されているものを探す。それをクリックするとzipファイルがインストールされるので、任意の場所で解凍する。中身はexeファイルなので、そのまま実行可能である。<p>
+![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/31c326a8-d275-4b0d-8845-fb888365efae)
+
 - Ubuntuの場合
     - ターミナルを開き、`sudo apt install sqlite3`を実行する。インストールできたかどうかを確認するには、`sqlite3 --version`を実行する。
 
