@@ -17,7 +17,7 @@ SQLの記述および実行方法を習得し、データベースの操作や�
 ### 1. DB Browser for SQLiteのインストール
 課題2にてDB Browser for SQLiteをインストールしていない場合は、これをインストールする。
 - windowsの場合
-    - 公式サイト(https://sqlitebrowser.org/dl/)にアクセスし、インストーラーをダウンロードして画面の指示に従ってインストールする。ビット数は使用するWindowsのOSのものに合わせる。
+    - 公式サイト(https://sqlitebrowser.org/dl/) にアクセスし、インストーラーをダウンロードして画面の指示に従ってインストールする。ビット数は使用するWindowsのOSのものに合わせる。
 
 <br>
 
