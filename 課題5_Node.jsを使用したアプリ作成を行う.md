@@ -24,31 +24,30 @@ Node.jsはJavascriptの実行・開発環境であり、主にフロントエン
 - windowsの場合
     - Node.jsの公式サイト(https://nodejs.org/ja/download) へアクセスし、Windows用の推奨版(LTS)をダウンロード、インストールする。
     - インストール途中に出てくる「Tools for Native Modules」については、チェックを入れなくて良い。
+
 <br>
 
 - Ubuntuの場合
     - ターミナルを開き、`sudo apt install nodejs`および`sudo apt install npm`を実行する。
     - `npm`は`Node Package Manager`の略であり、Node環境に様々なモジュールをインストールする際に使われる。基本的にNodeをインストールした際に併せてインストールされるが、稀にそうでないことがある。
 
-<p>
-
 どちらの場合でも、手順完了後に`node --version`および`npm --version`を実行すると、インストールできたかどうかを確認できる。
 
 <br>
 
-### 2. 開発環境の構築
-ターミナルを開き、`npm install -g yarn `を実行する。Ubuntuの場合はsudoで実行する。
-- `yarn`は`npm`と同じく、Nodeのパッケージマネージャーである。しかし、ダウンロード速度が早く、各モジュールのバージョン違いによる依存関係を自動で修正してくれる上位互換のため、基本的にはこちらを使ってモジュールをインストールする。
-- ここでは、`yarn`をグローバルパッケージとしてインストールした。そのため、全てのディレクトリで`yarn`を使用可能になる。モジュールのインストールには、ローカルの開発環境に行うものと、`yarn`のようにグローバルに行うものの2種類があるが、それについては後述する。
+### 2. yarnのインストール
 
+`yarn`は`npm`と同じく、Nodeのパッケージマネージャーである。しかし、ダウンロード速度が早く、各モジュールのバージョン違いによる依存関係を自動で修正してくれる上位互換のため、基本的にはこちらを使ってモジュールをインストールする。
+
+- ターミナルを開き、`npm install -g yarn `を実行することで、`yarn`をインストールする。Ubuntuの場合はsudoで実行する。
+- `-g`オプションをつけることで、グローバルパッケージとしてインストールする。これにより、全てのディレクトリで`yarn`を実行可能になる。
+- モジュールのインストールには、ローカルの開発環境に行うものと、`yarn`のようにグローバルに行うものの2種類があるが、それについては後述する。
 
 <br>
 
-__バックエンド環境の構築__
-
-
+### 3. バックエンド環境の構築
 任意の場所に開発用のディレクトリを作成する。今回は「React」というフォルダーを作成し、さらにそこへ「back」というフォルダーを作成する。
-- 初めにCUIで「back」ディレクトリに行き、そこで`yarn init -y`をコマンドで実行する。それにより、そのディレクトリをNodeのバックエンド開発環境として初期化する。
+- CUIで「back」ディレクトリに行き、そこで`yarn init -y`をコマンドで実行する。それにより、そのディレクトリをNodeのバックエンド開発環境として初期化する。
 - コマンド実行後、nodeのパッケージを管理する「package.json」が、以下の内容で生成される。`name`の欄は、ディレクトリ名に準ずる。
 
 ```JSON
@@ -59,13 +58,7 @@ __バックエンド環境の構築__
   "license": ""
 }
 ```
-
-<br>
-
-この環境に、NodeモジュールとしてTypescriptをインストールする。
-- CUIで`yarn add typescript`を実行する。すると、package.jsonに「dependencies」という項目が追加され、その下に「typescript」が追加される。
-- また、backディレクトリに「node_modules」というファイルが新たに作成されており、中にTypescriptの設定ファイルが追加されている。これにより、バックエンド開発環境にTypescriptを導入することができた。
-    - Ubuntuで、古いバージョンのNodeがインストールされたことでTypescriptのインストールに失敗することがある。その場合は`sudo npm install -g n`を実行し、次いで`sudo n latest`を実行する。それにより最新版のNodeがインストールされるので、一旦ターミナルを再起動し、`node -v`でバージョンが新しくなっていることを確認する。
+- 次に、NodeモジュールとしてTypescriptをインストールする。CUIで`yarn add typescript`を実行すると、package.jsonに「dependencies」という項目が追加され、その下に「typescript」が追加される。
 
 ```JSON
 {
@@ -78,43 +71,37 @@ __バックエンド環境の構築__
   }
 }
 ```
-<br>
+- 同時に、backディレクトリに「node_modules」というフォルダが新たに作成される。これは、インストールしたNodeのモジュールの設定ファイルを格納するフォルダであり、この時点では中にTypescriptのファイルのみが追加されている。
 
-上記のように、yarnを用いてモジュールをインストールする際は、`yarn add モジュール名`をコマンドで実行する。
+- 最後に、Typescriptの初期設定を行う。CUIを開き、`npx tsc --init`を実行する。すると、「tsconfig.json」というファイルが生成される。これはTypescriptの設定ファイルで、tsファイルをjsファイルにコンパイルする際のモジュールのインポート方法などに関わる。以上で、バックエンドの環境構築が完了する。
 
+---
+__モジュールのインストールについて__
+
+- 上記のように、yarnを用いてモジュールをインストールする際は、`yarn add モジュール名`をコマンドで実行する。
 - この時、`yarn global add モジュール名` のようにグローバル指定オプションをつけると、yarn自身をインストールした時のようにグローバルモジュールとして使用可能になる。
-- ただしグローバルインストールをすると、開発環境によってモジュールのバージョンを使い分けることが出来なくなり、意図的に過去のバージョンを使いたい場合などに不便になるので、基本は行わない。
+- モジュールをグローバル化すると、全てのディレクトリでそのモジュールを使用可能になるので、開発環境ごとにそのモジュールをインストールする手間が省ける。
+- 裏を返せば、グローバル化したモジュールは基本的に単一のバージョンしか使用することが出来なくなるため、異なるバージョンのモジュールを開発環境ごとに使い分けたい場合などは適さない。そのため、基本的にモジュールは各開発環境ごとにインストールするのがセオリーとなる。
 
+---
 <br>
 
-最後に、Typescriptの初期設定を行う。CUIを開き、`npx tsc --init`を実行する。すると、「tsconfig.json」というファイルが生成される。これはTypescriptの設定ファイルで、tsファイルをjsファイルにコンパイルする際のモジュールのインポート方法などに関わる。以上で、バックエンドの環境構築が完了する。
-
-
-<br>
-
-__フロントエンド環境の構築__
+### 4. フロントエンド環境の構築
 
 ターミナルを開き、「React」ディレクトリに移動する。そこで`npx create-react-app front --template typescript`を実行する。
 - これにより「front」というフォルダーが生成され、そこにReactを使用する上で必要となるモジュールが自動でインストールされる。またpackage.jsonやtsconfig.jsonも自動生成される。
-- `npx`コマンドは`npm`の派生形で、「モジュールをインストールせずに一度だけ実行したい」時に使用する。なので、`npm install create-react-app`を実行した後に`reate-react-app front --template typescript`を実行しても同じことが起こるが、今回のように一度だけ使用したい場合はnpxの方が手っ取り早い。
+- `npx`コマンドは`npm`の派生形で、「モジュールをインストールせずに一度だけ実行したい」時に使用する。
 - また、今回はオプションで`--template typescript`を指定している。これはReactによる開発で「tsxファイル」を使用できるようにする為である。(後述)
-
-<p>
-
-最後に、frontディレクトリでCUIを起動し、`npm start` を実行する。その後、localhost:3000でReactのデモ画面が起動すれば、フロントエンドの環境構築が完了する。
+- 最後に、frontディレクトリでCUIを起動し、`npm start` を実行する。その後、localhost:3000でReactのデモ画面が起動すれば、フロントエンドの環境構築が完了する。
 
 <br>
 
-### 3. アプリ開発
+### 5. API形式のアプリ開発
+__i. 乱数生成アプリ__
 
-<br>
+APIとは「Application Programming Interface」の略称であり、一般的にはソフトウェア間の通信を容易にするためのツールやプロトコルを指す。アプリ開発の文脈で言えば、APIはWeb APIを指すことが多い。これは、フロント・サーバー間でデータをやり取りするためのインターフェースであり、データ形式にはJSONやXMLが一般的に用いられる。
 
-__基本的な概念__
-
-実際にAPI形式のアプリを作成していく。APIとは「Application Programming Interface」の略称であり、一般的にはソフトウェア間の通信を容易にするためのツールやプロトコルを指す。アプリ開発の文脈で言えば、APIはWeb APIを指すことが多い。これは、フロント・サーバー間でデータをやり取りするためのインターフェースであり、データ形式にはJSONやXMLが一般的に用いられる。<p>
-
-まずは簡単な例として、乱数生成アプリを作成する。このアプリでは、フロントからリクエストを受けたサーバーが乱数を生成し、それをJSONデータに変換してフロントエンドに返す仕組みとなっている。
-
+- 概念の理解のため、まずは簡単な例として乱数生成アプリを作成する。4.で作成した開発環境は一旦使わない。
 - 適当な階層に「number」というフォルダーを作成し、そこで`yarn init -y`を実行する。
 - 続けて、`yarn add express`を実行する。expressはWebアプリ作成のためのフレームワークであり、Pythonで言う所のFlaskに相当する。
 - 同じ階層で、サーバーサイド、フロントエンドとして以下の2つのコードを作成し、保存する。
@@ -194,346 +181,347 @@ app.listen(3000, () => {
 <p>
 
 - ターミナルを開き、`node index.js`を実行する。Javascriptで作成されたサーバーは、`node ファイル名.js`を実行することで起動できる。
-- アプリがlocalhost:3000で起動するので、アクセスする。生成ボタンを押すと、ランダムに数字が表示される。<p>
+- アプリがlocalhost:3000で起動するので、アクセスする。生成ボタンを押すと、ランダムに数字が表示される。
+- このアプリでは、フロントからリクエストを受けたサーバーが乱数を生成し、それをJSONデータに変換してフロントエンドに返す仕組みとなっている。
+- ブラウザのコンソール(F12キー)を開き、「ネットワーク」をタブを選択して生成ボタンを押すと、「random」という名のファイルが生成される。それをクリックし、右側の「Responce/応答」タブを表示すると、現在の乱数が保存されているJSONデータを閲覧することが出来る。<p>
 
-この時、ブラウザのコンソール(F12キー)を開き、「ネットワーク」をタブを選択して生成ボタンを押すと、「random」という名のファイルが生成される。それをクリックし、右側の「Responce/応答」タブを表示すると、現在の乱数が保存されているJSONデータを閲覧することが出来る。<p>
+---
 
 
 <br>
-<br>
 
-__API形式を用いたTodoアプリの作成__
+__ii. Todoアプリ(React未使用)__
 
-次に、実際にAPI形式のTodoアプリを作成する。このアプリでは、フロントでタスクの生成や削除をサーバーにリクエストし、サーバーはそれに基づいてタスクデータの生成、削除をJSONに対して行う。
+次に、実際にAPI形式のTodoアプリを作成する。
 
 - 適当な階層に「Todo_API」というフォルダーを作成し、そこで`yarn init -y`を実行する。
 - モジュールとして、`express`, `multer`, `uuid`, `typescript`をインストールし、`npx tsc --init`を実行する。
-- 続けて、`@types/express`, `@types/multer`, `@types/uuid` をインストールする。
-  - これは各モジュールのTypescriptにおける型定義であり、TypescriptからJavascriptにコンパイルする際に必要となる。本番環境では使用しない(サーバーはJavascriptで稼働する)ため、`--save-dev`オプションをつけてインストールする。例：`yarn add --save-dev @types/express`
+- 続けて、`@types/express`, `@types/multer`, `@types/uuid` をインストールする。これは各モジュールのTypescriptにおける型定義であり、TypescriptからJavascriptにコンパイルする際に必要となる。本番環境では使用しない(サーバーはJavascriptで稼働する)ため、`--dev`オプションをつけてインストールする。例：`yarn add @types/express --dev`
+- 「Web」というフォルダーを作成し、その中にフロントエンドとして「index.html」ファイルを作成。以下のコードを記述する。
 
-<br>
-フロントの作成
 
-- 「Web」というフォルダーを作成し、その中に「index.html」ファイルを作成。以下のコードを記述する。<br>
 <details><summary>index.html(フロントエンド)</summary><div>
 
-```HTML
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-    <meta charset="UTF-8">
-    <title>TODOリスト</title>
-<body>
-    <h1>TODO List</h1>
-    <div>
-        <ul id="todo-container"></ul>
-        <input id="new-todo-item-title"><button id="new-todo-item-add-button">Add</button>
-    </div>
+  ```HTML
+  <!DOCTYPE html>
+  <html lang="ja">
+  <head>
+      <meta charset="UTF-8">
+      <title>TODOリスト</title>
+  <body>
+      <h1>TODO List</h1>
+      <div>
+          <ul id="todo-container"></ul>
+          <input id="new-todo-item-title"><button id="new-todo-item-add-button">Add</button>
+      </div>
 
-    <script>
-        // APIからTODOリストを取得して描画する関数
-        async function fetchTodoList() {
-            // 非同期関数 fetchTodoListを定義
-            return fetch('./api/v1/list') 
-            // fetch関数を使って、指定されたURL（'./api/v1/list'）にリクエスト。メソッドの指定が無い場合はGETでアクセスする。
-                .then((response) => response.json()) 
-            // アクセスに成功すると、サーバーが現在のTodoリストをJSON形式で返してくるので、それをJSONとして解析する。
-                .then((todoList) => {
-                    renderTodoList(todoList);
-            // 引数todoListでrenderTodoList関数を呼び出し、前の行で受け取ったJSONデータを画面に描画
-                })
-        }
+      <script>
+          // APIからTODOリストを取得して描画する関数
+          async function fetchTodoList() {
+              // 非同期関数 fetchTodoListを定義
+              return fetch('./api/v1/list') 
+              // fetch関数を使って、指定されたURL（'./api/v1/list'）にリクエスト。メソッドの指定が無い場合はGETでアクセスする。
+                  .then((response) => response.json()) 
+              // アクセスに成功すると、サーバーが現在のTodoリストをJSON形式で返してくるので、それをJSONとして解析する。
+                  .then((todoList) => {
+                      renderTodoList(todoList);
+              // 引数todoListでrenderTodoList関数を呼び出し、前の行で受け取ったJSONデータを画面に描画
+                  })
+          }
 
-     // TODOリストを描画する機能
-        function renderTodoList(todoList) {
-        // renderTodoList関数を引数todoListで定義。todoListは、サーバーから送られてきたタスク一覧のJSON。
-            const todoContainer = document.querySelector('#todo-container');  
-            //IDが"todo-container"であるHTML要素を取得(<ul id="todo-container"></ul>つまりタスクリスト)し、todoContainer変数に格納
+      // TODOリストを描画する機能
+          function renderTodoList(todoList) {
+          // renderTodoList関数を引数todoListで定義。todoListは、サーバーから送られてきたタスク一覧のJSON。
+              const todoContainer = document.querySelector('#todo-container');  
+              //IDが"todo-container"であるHTML要素を取得(<ul id="todo-container"></ul>つまりタスクリスト)し、todoContainer変数に格納
 
-            const deleteButtonList = todoContainer.querySelectorAll('.delete-button');
-            // 表示されている全てのタスク削除ボタンを選択し、deleteButtonListとして定義
-            deleteButtonList.forEach((button) => button.removeEventListener('click', deleteButtonListener));
-            // 削除ボタンと「deleteButtonListener」関数の紐づけを解除する。
- 
-            const checkboxList = todoContainer.querySelectorAll('.checkbox');
-            // 表示されているすべてのチェックボックスを選択し、checkboxListとして定義
-            checkboxList.forEach((checkbox) => checkbox.removeEventListener('change', checkboxListener));
-            // チェックボックスと「checkboxListener」関数の紐づけを解除する。
-   
-            todoContainer.innerHTML = '';
-            // todoContainer(タスクリスト)の中身を空にする。ここまでのメソッドで、以前のtodoListを一旦消去する。
+              const deleteButtonList = todoContainer.querySelectorAll('.delete-button');
+              // 表示されている全てのタスク削除ボタンを選択し、deleteButtonListとして定義
+              deleteButtonList.forEach((button) => button.removeEventListener('click', deleteButtonListener));
+              // 削除ボタンと「deleteButtonListener」関数の紐づけを解除する。
+  
+              const checkboxList = todoContainer.querySelectorAll('.checkbox');
+              // 表示されているすべてのチェックボックスを選択し、checkboxListとして定義
+              checkboxList.forEach((checkbox) => checkbox.removeEventListener('change', checkboxListener));
+              // チェックボックスと「checkboxListener」関数の紐づけを解除する。
+    
+              todoContainer.innerHTML = '';
+              // todoContainer(タスクリスト)の中身を空にする。ここまでのメソッドで、以前のtodoListを一旦消去する。
 
-            // サーバーから送られてきたtodoListを元に、HTMLを(再)構築する。
-            for(const item of todoList) { 
-                // todoList内のアイテムを定義
-                const li = document.createElement('li');               // ここではリスト<li>を作成
+              // サーバーから送られてきたtodoListを元に、HTMLを(再)構築する。
+              for(const item of todoList) { 
+                  // todoList内のアイテムを定義
+                  const li = document.createElement('li');               // ここではリスト<li>を作成
 
-                const label = document.createElement('label');         // 同様に、<label>を作成
+                  const label = document.createElement('label');         // 同様に、<label>を作成
 
-                const checkbox = document.createElement('input');      // 同様に、<input>を作成
-                checkbox.classList.add('checkbox');                    // <input>にclass='checkbox'を付与
-                checkbox.type = 'checkbox';                            // <input>にtype="checkbox"を付与。これによりチェックボックスを表示。
-                checkbox.checked = item.done;                          // チェックボックスの状態と、タスクのdoneプロパティを関連付ける。チェックが入っている場合はtrue。
-                checkbox.dataset.id = item.id;                         // チェックボックスとタスクのidを関連付ける。
-                checkbox.addEventListener('change', checkboxListener); // チェックボックスにイベントリスナーを登録する。チェックボックスが押され、状態が変化すると、checkboxListener関数が実行される
+                  const checkbox = document.createElement('input');      // 同様に、<input>を作成
+                  checkbox.classList.add('checkbox');                    // <input>にclass='checkbox'を付与
+                  checkbox.type = 'checkbox';                            // <input>にtype="checkbox"を付与。これによりチェックボックスを表示。
+                  checkbox.checked = item.done;                          // チェックボックスの状態と、タスクのdoneプロパティを関連付ける。チェックが入っている場合はtrue。
+                  checkbox.dataset.id = item.id;                         // チェックボックスとタスクのidを関連付ける。
+                  checkbox.addEventListener('change', checkboxListener); // チェックボックスにイベントリスナーを登録する。チェックボックスが押され、状態が変化すると、checkboxListener関数が実行される
 
-                const text = new Text(item.title);                     // タスク内容をテキストとして定義
+                  const text = new Text(item.title);                     // タスク内容をテキストとして定義
 
-                const deleteButton = document.createElement('button'); // 削除ボタンの為の<button>を作成
-                deleteButton.innerText = 'Delete';                     // ボタンの内部テキストを`Delete`に設定
-                deleteButton.classList.add('delete-button');           // ボタンにclass="delete-button"を付与
-                deleteButton.dataset.id = item.id;                     // ボタンとタスクのidを関連付ける。
-                deleteButton.addEventListener('click', deleteButtonListener); // ボタンにイベントリスナーを登録する。ボタンを押すとdeleteButtonListener関数が実行される。
+                  const deleteButton = document.createElement('button'); // 削除ボタンの為の<button>を作成
+                  deleteButton.innerText = 'Delete';                     // ボタンの内部テキストを`Delete`に設定
+                  deleteButton.classList.add('delete-button');           // ボタンにclass="delete-button"を付与
+                  deleteButton.dataset.id = item.id;                     // ボタンとタスクのidを関連付ける。
+                  deleteButton.addEventListener('click', deleteButtonListener); // ボタンにイベントリスナーを登録する。ボタンを押すとdeleteButtonListener関数が実行される。
 
-                label.appendChild(checkbox);
-                label.appendChild(text);
-                label.appendChild(deleteButton);
-                // ラベルタグ内部にチェックボックス、タスク内容、削除ボタンを従属させる
-
-
-                li.appendChild(label);
-                // リストタグに先ほどのラベルを追加する
+                  label.appendChild(checkbox);
+                  label.appendChild(text);
+                  label.appendChild(deleteButton);
+                  // ラベルタグ内部にチェックボックス、タスク内容、削除ボタンを従属させる
 
 
-                todoContainer.appendChild(li);
-                // TODOリストにリスト要素を追加する
-            }
-        }        
-
-        // チェックボックスが押され、値が変わったときに呼ばれる関数
-        function checkboxListener(event) {
-        //checkboxListener関数を引数eventで定義
-            const checkbox = event.currentTarget;
-            //event.currentTargetは、イベントが発生した要素、つまりチェックボックスそのものを指す。
-            const id = checkbox.dataset.id;
-            //checkbox.dataset.idはitem.idなので、変更されたチェックボックスのidを取得しidとして定義
-
-            const body = new FormData();
-            //定数 body という名前で FormDataを作成
-            body.append('done', checkbox.checked.toString());
-            //bodyに`done`というキーでcheckbox.checkedの値を文字列で挿入する。
-            //checkbox.checkedは、アイテムのdoneプロパティ(item.done)。ただしこの引数はブール型なので、文字列型に変換する。
-            //初めはitem.doneはfalseで生成されるが、チェックボックスが押された時点でitem.doneはtrueになる。
+                  li.appendChild(label);
+                  // リストタグに先ほどのラベルを追加する
 
 
-            fetch(`./api/v1/item/${id}`, { method: 'PUT', body })
-            //指定されたIDを有するURLに対して、bodyをPUTで送信する。
-                .then(() => fetchTodoList());
-                //リクエストが成功したら、fetchTodoList関数実行し、最新のTODOリストを再取得して表示を更新する
-        }
+                  todoContainer.appendChild(li);
+                  // TODOリストにリスト要素を追加する
+              }
+          }        
 
-        // Deleteボタンを押したときに呼ばれる関数
-        function deleteButtonListener(event) { 
-        //deleteButtonListener関数を引数eventで定義
-            const button = event.currentTarget;
-            //event.currentTargetは、イベントが発生した要素、ここでは削除ボタンを表す。
-            const id = button.dataset.id;
-            //削除ボタンが押されたアイテムのitem.idを参照し、idとして定義
+          // チェックボックスが押され、値が変わったときに呼ばれる関数
+          function checkboxListener(event) {
+          //checkboxListener関数を引数eventで定義
+              const checkbox = event.currentTarget;
+              //event.currentTargetは、イベントが発生した要素、つまりチェックボックスそのものを指す。
+              const id = checkbox.dataset.id;
+              //checkbox.dataset.idはitem.idなので、変更されたチェックボックスのidを取得しidとして定義
 
-            fetch(`./api/v1/item/${id}`, { method: 'DELETE' })
-            // DELETEメソッドでサーバーにアクセス
-                .then(() => fetchTodoList());
-                // 削除後にリスト更新
-        }
-
-        // Addボタンを押した際の機能
-        async function postNewTodoItem(todoItem) {
-        // 非同期関数 postNewTodoItemを定義する。引数todoItemだが、ここにはnewTodoAddButtonで取得したテキストボックスの内容(title)が代入される。
-
-            const body = new FormData(); 
-            //定数 body という名前で FormDataを作成。
-            //FormData...サーバーにデータを送信する際に使用するオブジェクト。ユーザーが入力するフォームデータや、任意のデータをサーバーに送信可能。
-            body.append('title', todoItem.title);
-            //bodyに`title`というキーでtodoItemの値を挿入する。todoItemはテキストボックスの内容である。'title', todoItem.titleという表記は、todoItemの値は'title'というキーに紐づくことを意味する。
-            return fetch('./api/v1/add', { 
-                method: 'POST', 
-                body
-            //./api/v1/addのURLに対して、POSTでリクエストしbodyを送信する。
-            // ただし、ここではbodyプロパティを”body”という変数で定義したために、例外的に変数を直接プロパティとして使用している。
-            // 例えば、const foo = new FormData();　foo.append('title', todoItem.title);とした場合は、method: 'POST', body: 'foo'と書く必要がある。
-            // この省略は、他のHTTPリクエストにおいても同様である。
-            }).then((response) => response.json()); 
-            //送信が成功したら、サーバーから送られてきたレスポンスをJSON形式で受け取る。
-        }
-
-        const newTodoItemTitleInput = document.querySelector('#new-todo-item-title');
-        // 定数 newTodoItemTitleInput を定義。document.querySelectorは、HTMLのタグや、その中で定義されるクラス、idを参照し、
-        // その要素を取得する構文である。ここではidが'new-todo-item-title'である要素を取得するので、
-        // HTMLの<input>、すなわちタスク登録用テキストボックスとその内容を取得し、newTodoItemTitleInputに代入する。        
-
-        const newTodoAddButton = document.querySelector('#new-todo-item-add-button');
-        // 分かりにくいが、アプリの機能はここからスタートする。
-        // 定数 newTodoAddButton を定義。idが'new-todo-item-add-button'である要素、つまりHTMLのAddボタンを要素として取得し、newTodoAddButton定数に代入する。
-        // ただし、new-todo-item-add-buttonそのものはボタンであり、そのままでは機能を有さないので、下のaddEventListenerで機能を定義する。
-
-        newTodoAddButton.addEventListener('click', (event) => {
-            const title = newTodoItemTitleInput.value;
-        // newTodoAddButtonに対し、addEventListenerで機能を追加する。今回は、Addボタンをクリックしたときに関数eventを実行する。
-        // eventでは、まず定数 title に　newTodoItemTitleInputの内容(value)を代入する。            
+              const body = new FormData();
+              //定数 body という名前で FormDataを作成
+              body.append('done', checkbox.checked.toString());
+              //bodyに`done`というキーでcheckbox.checkedの値を文字列で挿入する。
+              //checkbox.checkedは、アイテムのdoneプロパティ(item.done)。ただしこの引数はブール型なので、文字列型に変換する。
+              //初めはitem.doneはfalseで生成されるが、チェックボックスが押された時点でitem.doneはtrueになる。
 
 
-            if(title) {
-                postNewTodoItem({title}).then((item) => fetchTodoList());
-            // 内容が空欄でなければ、titleを引数としてpostNewTodoItem関数を実行する。関数が実行成功したら、fetchTodoList関数を実行し、更新されたリストを表示する。                
-            }
-        });
+              fetch(`./api/v1/item/${id}`, { method: 'PUT', body })
+              //指定されたIDを有するURLに対して、bodyをPUTで送信する。
+                  .then(() => fetchTodoList());
+                  //リクエストが成功したら、fetchTodoList関数実行し、最新のTODOリストを再取得して表示を更新する
+          }
 
-        // 初回データ読み込み
-        fetchTodoList();
-    </script>
-</body>
-</html>
-```
-</div></details>
+          // Deleteボタンを押したときに呼ばれる関数
+          function deleteButtonListener(event) { 
+          //deleteButtonListener関数を引数eventで定義
+              const button = event.currentTarget;
+              //event.currentTargetは、イベントが発生した要素、ここでは削除ボタンを表す。
+              const id = button.dataset.id;
+              //削除ボタンが押されたアイテムのitem.idを参照し、idとして定義
+
+              fetch(`./api/v1/item/${id}`, { method: 'DELETE' })
+              // DELETEメソッドでサーバーにアクセス
+                  .then(() => fetchTodoList());
+                  // 削除後にリスト更新
+          }
+
+          // Addボタンを押した際の機能
+          async function postNewTodoItem(todoItem) {
+          // 非同期関数 postNewTodoItemを定義する。引数todoItemだが、ここにはnewTodoAddButtonで取得したテキストボックスの内容(title)が代入される。
+
+              const body = new FormData(); 
+              //定数 body という名前で FormDataを作成。
+              //FormData...サーバーにデータを送信する際に使用するオブジェクト。ユーザーが入力するフォームデータや、任意のデータをサーバーに送信可能。
+              body.append('title', todoItem.title);
+              //bodyに`title`というキーでtodoItemの値を挿入する。todoItemはテキストボックスの内容である。'title', todoItem.titleという表記は、todoItemの値は'title'というキーに紐づくことを意味する。
+              return fetch('./api/v1/add', { 
+                  method: 'POST', 
+                  body
+              //./api/v1/addのURLに対して、POSTでリクエストしbodyを送信する。
+              // ただし、ここではbodyプロパティを”body”という変数で定義したために、例外的に変数を直接プロパティとして使用している。
+              // 例えば、const foo = new FormData();　foo.append('title', todoItem.title);とした場合は、method: 'POST', body: 'foo'と書く必要がある。
+              // この省略は、他のHTTPリクエストにおいても同様である。
+              }).then((response) => response.json()); 
+              //送信が成功したら、サーバーから送られてきたレスポンスをJSON形式で受け取る。
+          }
+
+          const newTodoItemTitleInput = document.querySelector('#new-todo-item-title');
+          // 定数 newTodoItemTitleInput を定義。document.querySelectorは、HTMLのタグや、その中で定義されるクラス、idを参照し、
+          // その要素を取得する構文である。ここではidが'new-todo-item-title'である要素を取得するので、
+          // HTMLの<input>、すなわちタスク登録用テキストボックスとその内容を取得し、newTodoItemTitleInputに代入する。        
+
+          const newTodoAddButton = document.querySelector('#new-todo-item-add-button');
+          // 分かりにくいが、アプリの機能はここからスタートする。
+          // 定数 newTodoAddButton を定義。idが'new-todo-item-add-button'である要素、つまりHTMLのAddボタンを要素として取得し、newTodoAddButton定数に代入する。
+          // ただし、new-todo-item-add-buttonそのものはボタンであり、そのままでは機能を有さないので、下のaddEventListenerで機能を定義する。
+
+          newTodoAddButton.addEventListener('click', (event) => {
+              const title = newTodoItemTitleInput.value;
+          // newTodoAddButtonに対し、addEventListenerで機能を追加する。今回は、Addボタンをクリックしたときに関数eventを実行する。
+          // eventでは、まず定数 title に　newTodoItemTitleInputの内容(value)を代入する。            
+
+
+              if(title) {
+                  postNewTodoItem({title}).then((item) => fetchTodoList());
+              // 内容が空欄でなければ、titleを引数としてpostNewTodoItem関数を実行する。関数が実行成功したら、fetchTodoList関数を実行し、更新されたリストを表示する。                
+              }
+          });
+
+          // 初回データ読み込み
+          fetchTodoList();
+      </script>
+  </body>
+  </html>
+  ```
+  </div></details>
 
 <br>
 <br>
-サーバーの作成
 
 - 1つ上の階層に戻り、サーバーサイドとして「index.ts」ファイルを作成し、以下のコードを記述する。
-
+- このコードは、JavascriptではなくTypescriptであり、拡張子も.jsではなく.tsとなっている。書き方はほぼJavascriptと同じだが、`interface TodoItem`の行で型指定を行う点が異なる。型指定を行うことで、エラーの早期発見や可読性・メンテナンス性の向上につながる。<br>
 <details><summary>index.ts(サーバーサイド)</summary><div>
 
-```Typescript
+  ```Typescript
 
-import express, { Request, Response } from 'express'; // expressモジュールを読み込む
-import multer from 'multer'; // multerモジュールを読み込む
-import { v4 as uuid } from 'uuid'; // v4バージョン(ランダムID生成)でuuidモジュールを読み込む。
+  import express, { Request, Response } from 'express'; // expressモジュールを読み込む
+  import multer from 'multer'; // multerモジュールを読み込む
+  import { v4 as uuid } from 'uuid'; // v4バージョン(ランダムID生成)でuuidモジュールを読み込む。
 
-const app = express(); // expressアプリを生成する
-app.use(multer().none()); // multerの使用宣言。ブラウザから送信されたデータを解釈する
-app.use(express.static('web')); // webフォルダの中身を公開する
-// リクエストとレスポンスの処理過程に必要となるモジュールは、app.useによる宣言が必要になる。
+  const app = express(); // expressアプリを生成する
+  app.use(multer().none()); // multerの使用宣言。ブラウザから送信されたデータを解釈する
+  app.use(express.static('web')); // webフォルダの中身を公開する
+  // リクエストとレスポンスの処理過程に必要となるモジュールは、app.useによる宣言が必要になる。
 
-interface TodoItem { // 各引数の型指定を行う。フロント側で型指定しているので、サーバー側で行う必要がなくなる。
-    id: string;
-    title: string;
-    done: boolean;
-}
+  interface TodoItem { // 各引数の型指定を行う。フロント側で型指定しているので、サーバー側で行う必要がなくなる。
+      id: string;
+      title: string;
+      done: boolean;
+  }
 
-const todoList: TodoItem[] = []; 
-// 定数 todoList を 型指定 TodoItem に従って定義
-
-
-app.get('/api/v1/list', (req: Request, res: Response) => {
-// http://localhost:3000/api/v1/list にアクセスしてきたときの処理。現在のTodoリストを渡す。
-    res.json(todoList);
-        // todoListをJSON形式で送信する
-});
+  const todoList: TodoItem[] = []; 
+  // 定数 todoList を 型指定 TodoItem に従って定義
 
 
-app.post('/api/v1/add', (req: Request, res: Response) => {
-    // http://localhost:3000/api/v1/add にデータを伴ってアクセスしてきたときの処理。
-    // テキストボックスの内容に固有idとdoneステータスを付与し、todoアイテムを作成する。その後、アイテムをリストに追加する。
-
-    const todoData = req.body;
-    // 変数todoDataにreq.body(HTTPリクエストのbodyデータのみ)を代入。.body指定することで主要なデータのみを取得する。
-    // 指定なしだとメタデータなど余分な情報も含まれる。
-    // ちなみにこのbodyは、フロント側でconstしたbodyとは異なる概念であるので注意。
-    const todoTitle = todoData.title;
-    //todoData(req.body)の中から、さらにtitleキーに紐づくデータ(タスクの内容)のみを抽出する。
-    //このtitleは、フロント側の.append('title', todoItem.title);で定義したtitleと同じもの。    
-
-    const id = uuid();
-    // 各タスクごとに固有のidを生成する    
-
-    const todoItem: TodoItem = {
-    // 定数todoItemをリストとして定義し、型指定TodoItemに従って作成する。内容は、id、テキスト内容、状態の3つ。
-        id,
-        title: todoTitle,
-        done: false,
-    };
-     
-    todoList.push(todoItem);
-    // 作成したtodoItemをtodoListに追加する。
-    console.log('Add: ' + JSON.stringify(todoItem));
-    // コンソールに追加した内容を出力する
-    res.json(todoItem);
-    // 追加した項目をJSON形式でクライアントに返す
-});
+  app.get('/api/v1/list', (req: Request, res: Response) => {
+  // http://localhost:3000/api/v1/list にアクセスしてきたときの処理。現在のTodoリストを渡す。
+      res.json(todoList);
+          // todoListをJSON形式で送信する
+  });
 
 
-app.delete('/api/v1/item/:id', (req: Request, res: Response) => {
-// http://localhost:3000/api/v1/item/:id にDELETEで送信してきたときに項目を削除する。:idの部分にはIDが入る
-// 例えば、http://localhost:3000/api/v1/item/cc7cf63c-ccaf-4401-a611-f19daec0f74eにDELETEメソッドでアクセスすると、
-// idがcc7cf63c-ccaf-4401-a611-f19daec0f74eのものが削除される。
-    const index = todoList.findIndex((item) => item.id === req.params.id);
-    // .findIndexメソッドにより、URLの:idと同じIDを持つ行をtodoListから検索。flaskのilocと似ている。
-    if (index >= 0) {
-    // 項目が見つかった場合の処理(見つからなかった場合は-1を返すので、0以上となっている)        
-        const deleted = todoList.splice(index, 1);
-        // .spliceメソッドにより、todoListのindexの位置にある項目を1つ削除。
-        // ここでは、deletedを定義するだけでなく、その先の処理も実行している。つまりdeletedをどこかで呼び出さなくとも、ここで項目の削除が行われる。
-        console.log('Delete: ' + JSON.stringify(deleted[0]));
-        // 削除した項目をコンソールで表示
-    }
-    // ステータスコード200:OKを送信
-    res.sendStatus(200);
-});
+  app.post('/api/v1/add', (req: Request, res: Response) => {
+      // http://localhost:3000/api/v1/add にデータを伴ってアクセスしてきたときの処理。
+      // テキストボックスの内容に固有idとdoneステータスを付与し、todoアイテムを作成する。その後、アイテムをリストに追加する。
 
-app.put('/api/v1/item/:id', (req: Request, res: Response) => {
-// http://localhost:3000/api/v1/item/:id にPUTで送信してきたときに項目を編集する。:idの部分にはIDが入る
-    const index = todoList.findIndex((item) => item.id === req.params.id);
-    // DELETE同様に、URLの:idと同じIDを持つ行をtodoListから検索
-    if (index >= 0) {
-        const item = todoList[index];
-        // 項目が見つかった場合、URLと同じidを持つ行のデータを取得し、引数itemに代入する        
-        if (req.body.done) {
-            item.done = req.body.done === 'true';
-        // フロントから送られてきた'req.body.done'プロパティと、'true'を厳密に評価する。(左からではない)
-        // もしreq.body.doneがtrueだった場合、item.doneもtrueになり、その状態がサーバー側でも保存される。
-        // 仮にチェックボックスが外れ、req.body.doneがfalseになった場合は、item.doneもfalseになる。            
-        }
-        console.log('Edit: ' + JSON.stringify(item));
-        // 編集後の項目をコンソールに出力
-    }
-    // レスポンスとしてHTTPステータスコード200を送信
-    res.sendStatus(200);
-});
+      const todoData = req.body;
+      // 変数todoDataにreq.body(HTTPリクエストのbodyデータのみ)を代入。.body指定することで主要なデータのみを取得する。
+      // 指定なしだとメタデータなど余分な情報も含まれる。
+      // ちなみにこのbodyは、フロント側でconstしたbodyとは異なる概念であるので注意。
+      const todoTitle = todoData.title;
+      //todoData(req.body)の中から、さらにtitleキーに紐づくデータ(タスクの内容)のみを抽出する。
+      //このtitleは、フロント側の.append('title', todoItem.title);で定義したtitleと同じもの。    
 
-app.listen(3000, () => console.log('Listening on port 3000'));
-// サーバーをローカルホストのポート3000で起動。
+      const id = uuid();
+      // 各タスクごとに固有のidを生成する    
 
-```
+      const todoItem: TodoItem = {
+      // 定数todoItemをリストとして定義し、型指定TodoItemに従って作成する。内容は、id、テキスト内容、状態の3つ。
+          id,
+          title: todoTitle,
+          done: false,
+      };
+      
+      todoList.push(todoItem);
+      // 作成したtodoItemをtodoListに追加する。
+      console.log('Add: ' + JSON.stringify(todoItem));
+      // コンソールに追加した内容を出力する
+      res.json(todoItem);
+      // 追加した項目をJSON形式でクライアントに返す
+  });
 
-</div></details>
 
-このコードは、JavascriptではなくTypescriptであり、拡張子も.jsではなく.tsとなっている。書き方はほぼJavascriptと同じだが、`interface TodoItem`の行で型指定を行う点が異なる。型指定を行うことで、エラーの早期発見や可読性・メンテナンス性の向上につながる。実際にこのファイルを用いてサーバーを起動する際には、jsファイルにコンパイルし、Javascriptとして実行する必要がある。
-- ターミナルを開き、`npx tsc index.ts`を実行する。このコマンドにより、.tsファイルを.jsファイルへコンパイルする。
-<p>
+  app.delete('/api/v1/item/:id', (req: Request, res: Response) => {
+  // http://localhost:3000/api/v1/item/:id にDELETEで送信してきたときに項目を削除する。:idの部分にはIDが入る
+  // 例えば、http://localhost:3000/api/v1/item/cc7cf63c-ccaf-4401-a611-f19daec0f74eにDELETEメソッドでアクセスすると、
+  // idがcc7cf63c-ccaf-4401-a611-f19daec0f74eのものが削除される。
+      const index = todoList.findIndex((item) => item.id === req.params.id);
+      // .findIndexメソッドにより、URLの:idと同じIDを持つ行をtodoListから検索。flaskのilocと似ている。
+      if (index >= 0) {
+      // 項目が見つかった場合の処理(見つからなかった場合は-1を返すので、0以上となっている)        
+          const deleted = todoList.splice(index, 1);
+          // .spliceメソッドにより、todoListのindexの位置にある項目を1つ削除。
+          // ここでは、deletedを定義するだけでなく、その先の処理も実行している。つまりdeletedをどこかで呼び出さなくとも、ここで項目の削除が行われる。
+          console.log('Delete: ' + JSON.stringify(deleted[0]));
+          // 削除した項目をコンソールで表示
+      }
+      // ステータスコード200:OKを送信
+      res.sendStatus(200);
+  });
+
+  app.put('/api/v1/item/:id', (req: Request, res: Response) => {
+  // http://localhost:3000/api/v1/item/:id にPUTで送信してきたときに項目を編集する。:idの部分にはIDが入る
+      const index = todoList.findIndex((item) => item.id === req.params.id);
+      // DELETE同様に、URLの:idと同じIDを持つ行をtodoListから検索
+      if (index >= 0) {
+          const item = todoList[index];
+          // 項目が見つかった場合、URLと同じidを持つ行のデータを取得し、引数itemに代入する        
+          if (req.body.done) {
+              item.done = req.body.done === 'true';
+          // フロントから送られてきた'req.body.done'プロパティと、'true'を厳密に評価する。(左からではない)
+          // もしreq.body.doneがtrueだった場合、item.doneもtrueになり、その状態がサーバー側でも保存される。
+          // 仮にチェックボックスが外れ、req.body.doneがfalseになった場合は、item.doneもfalseになる。            
+          }
+          console.log('Edit: ' + JSON.stringify(item));
+          // 編集後の項目をコンソールに出力
+      }
+      // レスポンスとしてHTTPステータスコード200を送信
+      res.sendStatus(200);
+  });
+
+  app.listen(3000, () => console.log('Listening on port 3000'));
+  // サーバーをローカルホストのポート3000で起動。
+
+  ```
+
+  </div></details>
+
+<br>
+<br>
+
+- 実際にこのファイルを用いてサーバーを起動する際には、jsファイルにコンパイルし、Javascriptとして実行する必要がある。ターミナルを開き、`npx tsc index.ts`を実行すると、.tsファイルを.jsファイルへコンパイルできる。
+- 最後に、`node index.js`を実行する。ターミナル画面に`Listening on port 3000`が表示されればサーバーの起動に成功しており、ブラウザからlocalhost:3000にアクセスすることでアプリを起動できる。
+
+<br>
 <details><summary>コンパイルエラーが起きた場合</summary><div>
 <br>
 
-上記コマンドを実行する際、恐らく高確率で`This module is declared with 'export =', and can only be used with a default import when using the 'esModuleInterop' flag.`というエラーが発生する。多くの記事では、これはtsconfig.jsonの`esModuleInterop`フラグをTrueにすることで解決できると記されているが、何故かこの環境では既に当該項目がTrueになっているにも関わらず上記エラーが頻出した。その場合は、一次的な解決策として`tsc`コマンド実行時に直接`esModuleInterop`フラグを指定することでコンパイルできる。しかし、根本的な原因は不明。例：`npx tsc --esModuleInterop index.ts`
+- 上記コマンドを実行する際、恐らく高確率で`This module is declared with 'export =', and can only be used with a default import when using the 'esModuleInterop' flag.`というエラーが発生する。多くの記事では、これはtsconfig.jsonの`esModuleInterop`フラグをTrueにすることで解決できると記されているが、何故かこの環境では既に当該項目がTrueになっているにも関わらず上記エラーが頻出した。その場合は、一次的な解決策として`tsc`コマンド実行時に直接`esModuleInterop`フラグを指定することでコンパイルできる。しかし、根本的な原因は不明。例：`npx tsc --esModuleInterop index.ts`
 </div></details>
 
 <br>
 
-最後に、`node index.js`を実行する。ターミナル画面に`Listening on port 3000`が表示されればサーバーの起動に成功しており、ブラウザからlocalhost:3000にアクセスすることでアプリを起動できる。
+---
 
 <br>
-<br>
 
-__フロントエンドをReactで再構成する__
+__iii. Todoアプリ(React使用)__
 
-続いて、Reactを使用して上記のアプリを再構成する。
-- 「開発環境の構築」で作成した`React/front/src`フォルダを開き、「App.tsx」「index.tsx」「reportWebVitals.ts」以外のフォルダを削除する(それら以外は、今回は使用しない)。
+続いて、Reactを使用して上記のアプリを再構成する。Reactの特徴は、フロントエンドの機能をいくつかのコンポーネント(構成部分)に分割し、それを入れ子構造にして使う事が出来る点にある。それにより、コードの開発単位を機能ごとにブロック化することができ、可動性や保守性の向上に繋がる。
+- 「開発環境の構築」で作成した「front」のpackage.jsonに、`multer`, `uuid`, `cors`, `sqlite3`を`yarn add`でインストールする。
+- `React/front/src`フォルダを開き、「App.tsx」「index.tsx」「reportWebVitals.ts」以外のフォルダを削除する(それら以外は、今回は使用しない)。
 - 「index.tsx」を開き、`import './index.css';`の行を削除する。index.cssは削除したため、この行を削除しないとインポートエラーが起こる。
-- srcフォルダの中に、新たに「Todolist.tsx」「TodoItem.tsx」「NewTodoItemForm.tsx」ファイルを作成する。
-- 「front」のpackage.jsonに、`multer`, `uuid`, `cors`, `sqlite3`を`yarn add`でインストールする。
+- srcフォルダの中に新たに「Todolist.tsx」「TodoItem.tsx」「NewTodoItemForm.tsx」ファイルを作成し、以下のコードを記述する。「App.tsx」に関しては、既存のものを上書きする。
+- 下記の4つのコードは、ii.のindex.htmlを機能ごとに4つのコンポーネントに分割したものである。
+
+
+
 
 <br>
 
-Reactの特徴は、フロントエンドの機能をいくつかのコンポーネント(構成部分)に分割し、それを入れ子構造にして使う事が出来る点にある。それにより、コードの開発単位を機能ごとにブロック化することができ、可動性や保守性の向上に繋がる。ここでは、上記のindex.htmlを以下の4つのコンポーネントに分割した。
-- App.tsx：<br>
-各URLのエンドポイントにそれぞれのメソッドでアクセスする機能、および各ボタン、チェックボックスを押した際の処理<br>
-<details><summary></summary><div>
+<details><summary>App.tsx：<p>&nbsp;&nbsp;&nbsp;&nbsp;各URLのエンドポイントにそれぞれのメソッドでアクセスする機能、および各ボタン、チェックボックスを押した際の処理</summary><div>
 
 ```tsx
 import React, { useState, useEffect } from 'react';
 import ReactDOM from 'react-dom';
-import TodoList from './TodoList.tsx';
-import NewTodoItemForm from './NewTodoItemForm.tsx';
+import TodoList from './TodoList';
+import NewTodoItemForm from './NewTodoItemForm';
 // 初めに、使用するモジュールと子コンポーネントをインポートする。
 
 interface TodoItem {
@@ -691,11 +679,11 @@ export default App;
 ```
 
 </div></details>
+
 <br>
 
-- TodoItem.tsx：<br>
-renderTodoList関数のうち、createElementによるHTMLタグの生成とクラスの付与に関する部分
-<details><summary></summary><div>
+
+<details><summary>TodoItem.tsx：<p>&nbsp;&nbsp;&nbsp;&nbsp;renderTodoList関数のうち、createElementによるHTMLタグの生成とクラスの付与に関する部分</summary><div>
 
 ```tsx
 import React, { useState } from 'react';
@@ -746,13 +734,11 @@ interface TodoItemProps {
 <br>
 
 
-- TodoList.tsx：<br>
-renderTodoList関数のうち、appendchildによるHTMLタグの連結とforループによる繰り返しに関する部分
-<details><summary></summary><div>
+<details><summary>TodoList.tsx：<p>&nbsp;&nbsp;&nbsp;&nbsp;renderTodoList関数のうち、appendchildによるHTMLタグの連結とforループによる繰り返しに関する部分</summary><div>
 
 ```tsx
 import React, { useState } from 'react';
-import TodoItem from './TodoItem.tsx';
+import TodoItem from './TodoItem';
 
 interface Todo {
 // 型指定Todo
@@ -799,9 +785,7 @@ export default TodoList;
 </div></details>
 <br>
 
-- NewTodoItemForm.tsx：<br>
-postNewTodoItem関数の機能
-<details><summary></summary><div>
+<details><summary>NewTodoItemForm.tsx：<p>&nbsp;&nbsp;&nbsp;&nbsp;postNewTodoItem関数の機能</summary><div>
 
 ```tsx
 import React, { useState } from 'react';
@@ -854,15 +838,16 @@ export default NewTodoItemForm;
 </div></details>
 <br>
 
-各ファイルにそれぞれのコードを記述したのち、Frontディレクトリで`npm start`を実行する。すると、Reactによるフロントサーバーの起動が自動で行われ、既定のブラウザでアプリが起動、1つ前のセクションで作成したアプリと同じ画面が開かれる。
-- 子コンポーネントのインポートエラー`An import path can only ...`が出た場合は、インポートする子コンポーネントの拡張子`.tsx`を消す。<p>例：`import TodoList from './TodoList.tsx';` → `import TodoList from './TodoList';`
+- それぞれのコードを記述したのち、Frontディレクトリで`npm start`を実行する。すると、Reactによるフロントサーバーの起動が自動で行われ、既定のブラウザでアプリが起動、ii.で作成したアプリと同じ画面が開かれる。
+
+<br>
 <br>
 
-ただし、今回はフロントとバックエンドが分離されているので、この時点ではアプリの機能はまだ実装されていない。タスクの登録や削除といった機能を利用するには、バックエンド側のサーバーを立てる必要がある。
+今回はフロントとバックエンドが分離されているので、この時点ではアプリの機能はまだ実装されていない。タスクの登録や削除といった機能を利用するには、バックエンド側のサーバーを別途立てる必要がある。
 - 「back」のpackage.jsonに`cors`, `express`, `multer`, `path`, `sqlite3`, `uuid`を`yarn add`でインストールする。
 - モジュールの型定義ファイルとして、`@types/cors`, `@types/express`, `@types/multer`, `@types/node`, `@types/uuid`を`yarn add`でインストールする。
-- 「server.ts」というファイルを作成し、以下のコードを記述する。
-<details><summary></summary><div>
+- 「server.ts」というファイルを作成し、以下のコードを記述する。機能はii.におけるindex.tsとほぼ同じだが、データベースファイルにタスクデータを保管する機能を追加しているので、アプリを再起動してもタスクデータが失われないようになっている。
+<details><summary>server.ts</summary><div>
 
 ```typescript
 import express, { Request, Response } from 'express';// expressモジュールを読み込む
@@ -990,11 +975,10 @@ app.listen(3001, () => console.log('Listening on port 3001'));
 ```
 </div></details>
 
+<br>
 
-- 機能は上のセクションにおけるindex.tsとほぼ同じだが、データベースファイルにタスクデータを保管する機能を追加しているので、アプリを再起動してもタスクデータが失われない。
 - `npx tsc --esModuleInterop server.ts`を実行し、tsファイルをjsファイルにコンパイルする。その後、`tsc server.js`を実行すると、バックエンド側のサーバーが起動する。
-<p>
-バックエンド側のサーバーを起動した後、ブラウザのアプリを操作すると、タスクの登録や削除などの機能が使えるようになっていることが確認できる。これにより、Reactを用いたアプリの作成が完了した。
+- その後ブラウザのアプリを操作すると、タスクの登録や削除などの機能が使えるようになっていることが確認できる。これにより、Reactを用いたアプリの作成が完了した。
 
 <br>
 
