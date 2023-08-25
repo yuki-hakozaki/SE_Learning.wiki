@@ -29,7 +29,7 @@ Node.jsはJavascriptの実行・開発環境であり、主にフロントエン
 
 - Ubuntuの場合
     - ターミナルを開き、`sudo apt install nodejs`および`sudo apt install npm`を実行する。
-    - `npm`は`Node Package Manager`の略であり、Node環境に様々なモジュールをインストールする際に使われる。基本的にNodeをインストールした際に併せてインストールされるが、稀にそうでないことがある。
+    - `npm`は`Node Package Manager`の略であり、Node環境に様々なモジュールをインストールする際に使われる。基本的にNodeをインストールした際に併せてインストールされるが、稀にそうでないことがあるので、念のため手動でもインストールする。
 
 どちらの場合でも、手順完了後に`node --version`および`npm --version`を実行すると、インストールできたかどうかを確認できる。
 
