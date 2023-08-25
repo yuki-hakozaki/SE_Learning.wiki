@@ -57,6 +57,7 @@ WSLは、Windows OS上でLinuxカーネルインターフェースをエミュ�
 2.	"https://sourceforge.net/projects/vcxsrv/" にアクセスし、DownloadをクリックしてVcXservをダウンロード、インストールする。
 
 3.	VcXservのソフトウェアを起動し、以下の設定でサーバーを立ち上げる。
+
 　- Multiple windowsを選択して次へ
   - Start no client を選択して次へ
   - Disable access controlにチェックを入れて次へ(他はデフォルト)
