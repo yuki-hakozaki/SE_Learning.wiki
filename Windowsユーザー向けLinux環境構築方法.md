@@ -58,13 +58,13 @@ WSLは、Windows OS上でLinuxカーネルインターフェースをエミュ�
 
 3.	VcXservのソフトウェアを起動し、以下の設定でサーバーを立ち上げる。
 
-　- Multiple windowsを選択して次へ
-  - Start no client を選択して次へ
-  - Disable access controlにチェックを入れて次へ(他はデフォルト)
-  - 最後の画面で完了を押す
-  - ファイアウォールの警告画面が出るので、プライベート、パブリック両方にチェックをつけてアクセス許可を押す<p>  
+    - Multiple windowsを選択して次へ
+    - Start no client を選択して次へ
+    - Disable access controlにチェックを入れて次へ(他はデフォルト)
+    - 最後の画面で完了を押す
+    - ファイアウォールの警告画面が出るので、プライベート、パブリック両方にチェックをつけてアクセス許可を押す<p>  
 4.	UbuntuのCUIを起動し、`sudo apt-get update`、`sudo apt-get install xrdp`　および　`sudo apt-get install lxde`を実行する。
-  - この時、システムの日時が正確でないとapt-getのアップデートに失敗するので注意。dateコマンドで現在日時を確認し、もし異なっているようであれば、`sudo date -s "YYYY-MM-DD HH:MM:SS"(ここは現在の年月日時を入れる)`コマンドにより、手動で日付を合わせる。例えば、MMに現在の分の1分後、SSに00秒をあらかじめ入力しておき、分が切り替わった瞬間にエンターを押すなどするとよい。<p>
+    - この時、システムの日時が正確でないとapt-getのアップデートに失敗するので注意。dateコマンドで現在日時を確認し、もし異なっているようであれば、`sudo date -s "YYYY-MM-DD HH:MM:SS"(ここは現在の年月日時を入れる)`コマンドにより、手動で日付を合わせる。例えば、MMに現在の分の1分後、SSに00秒をあらかじめ入力しておき、分が切り替わった瞬間にエンターを押すなどするとよい。<p>
 
 5.	`sudo sed -i -e 's/^port=3389/port=3390/g' /etc/xrdp/xrdp.ini`をCUIで実行する。
 6.	`echo "export LANG=ja_JP.UTF-8" > ~/.xsessionrc`および`echo "startlxde" >>~/.xsessionrc`をCUIで実行する。
@@ -90,7 +90,7 @@ https://scratchpad.jp/ubuntu-on-windows11-9/#toc3
 
 
 ### __GUIへのWebブラウザの導入__
-1.	UbuntuのCUIを起動し適当な場所にインストーラーをダウンロードするディレクトリを作成する。もしくはcdコマンドでDownloadsなどに移動する。
+1.	UbuntuのCUIを起動し、適当な場所にインストーラーをダウンロードするディレクトリを作成する。もしくはcdコマンドでDownloadsなどに移動する。
 
 2.	`wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb` を実行し、インストーラーをダウンロードする。
 3.	同じディレクトリ(インストーラーがあるディレクトリ)で`sudo apt install ./google-chrome-stable_current_amd64.deb` を実行する。
