@@ -504,17 +504,12 @@ __ii. Todoアプリ(React未使用)__
 
 __iii. Todoアプリ(React使用)__
 
-続いて、Reactを使用して上記のアプリを再構成する。Reactの特徴は、フロントエンドの機能をいくつかのコンポーネント(構成部分)に分割し、それを入れ子構造にして使う事が出来る点にある。それにより、コードの開発単位を機能ごとにブロック化することができ、可動性や保守性の向上に繋がる。
+続いて、Reactを使用して上記のアプリを再構成する。Reactの特徴は、フロントエンドの機能をいくつかのコンポーネント(構成部分)に分割し、それを入れ子構造にして使う事が出来る点にある。それにより、コードの開発単位を機能ごとにブロック化することができ、可読性や保守性の向上に繋がる。
 - 「開発環境の構築」で作成した「front」のpackage.jsonに、`multer`, `uuid`, `cors`, `sqlite3`を`yarn add`でインストールする。
 - `React/front/src`フォルダを開き、「App.tsx」「index.tsx」「reportWebVitals.ts」以外のフォルダを削除する(それら以外は、今回は使用しない)。
 - 「index.tsx」を開き、`import './index.css';`の行を削除する。index.cssは削除したため、この行を削除しないとインポートエラーが起こる。
 - srcフォルダの中に新たに「Todolist.tsx」「TodoItem.tsx」「NewTodoItemForm.tsx」ファイルを作成し、以下のコードを記述する。「App.tsx」に関しては、既存のものを上書きする。
 - 下記の4つのコードは、ii.のindex.htmlを機能ごとに4つのコンポーネントに分割したものである。
-
-
-
-
-<br>
 
 <details><summary>App.tsx：<p>&nbsp;&nbsp;&nbsp;&nbsp;各URLのエンドポイントにそれぞれのメソッドでアクセスする機能、および各ボタン、チェックボックスを押した際の処理</summary><div>
 
@@ -841,8 +836,81 @@ export default NewTodoItemForm;
 
 - それぞれのコードを記述したのち、Frontディレクトリで`npm start`を実行する。すると、Reactによるフロントサーバーの起動が自動で行われ、既定のブラウザでアプリが起動、ii.で作成したアプリと同じ画面が開かれる。
 
+
+---
+
+__JSXとTSXについて__
+
+- JSXはJavaScriptの拡張構文であり、主にReactでフロントエンドを作成する際に使用される。TSXはJSXのTypescript版であり、型指定のできるJSXである。
+- 通常のフロントエンドは、HTMLの中に"script"タグを埋め込み、その中にJavascriptを記述するのが一般的だが、JSXでは反対にJavascript関数の実行結果としてHTML(厳密にはXML)を出力する。
+<details><summary>例：HTML</summary><div>
+
+```HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Adder</title>
+</head>
+<body>
+    <input type="text" id="inputText">
+    <button onclick="addText()">Add</button>
+    <div id="output"></div>
+
+    <script>
+        function addText() {
+            const inputElem = document.getElementById("inputText");
+            const outputElem = document.getElementById("output");
+            outputElem.textContent = inputElem.value;
+        }
+    </script>
+</body>
+</html>
+```
+</div></details>
+
+<details><summary>例：JSX</summary><div>
+
+```JSX
+import React, { useState } from 'react';
+
+function App() {
+  const [text, setText] = useState('');
+  const [output, setOutput] = useState('');
+
+  const handleAddClick = () => {
+    setOutput(text);
+  }
+
+  return (
+    <div className="App">
+      <input 
+        type="text" 
+        value={text} 
+        onChange={(e) => setText(e.target.value)}
+      />
+      <button onClick={handleAddClick}>Add</button>
+      <div>{output}</div>
+    </div>
+  );
+}
+
+export default App;
+
+```
+</div></details>
+
 <br>
+
+- 上記2つのコードの出力結果は同じスタイルと機能を有するが、前者はHTML→Javascriptという方向性なのに対し、後者はJavascript→HTMLという方向性であることが分かる。(JSXのコードは[Reactのチュートリアルページ](https://ja.react.dev/learn)でシミュレートできる。)
+- JSXおよびTSXを使用すると、「そのJavascriptがHTMLのどこで機能するか」が分かりやすくなり、またその機能と描画を関数として丸ごと外部へエクスポートできる。これがReactの高い可読性および保守性の本質である。
+
+
+---
+
 <br>
+
 
 今回はフロントとバックエンドが分離されているので、この時点ではアプリの機能はまだ実装されていない。タスクの登録や削除といった機能を利用するには、バックエンド側のサーバーを別途立てる必要がある。
 - 「back」のpackage.jsonに`cors`, `express`, `multer`, `path`, `sqlite3`, `uuid`を`yarn add`でインストールする。
