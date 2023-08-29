@@ -98,7 +98,7 @@ __モジュールのインストールについて__
 <br>
 
 ### 5. API形式のアプリ開発
-__i. 乱数生成アプリ__
+__i. [乱数生成アプリ](https://github.com/yuki-hakozaki/SE_Learning/tree/main/%E8%AA%B2%E9%A1%8C5/%E4%B9%B1%E6%95%B0%E7%94%9F%E6%88%90%E3%82%A2%E3%83%97%E3%83%AA)__
 
 APIとは「Application Programming Interface」の略称であり、一般的にはソフトウェア間の通信を容易にするためのツールやプロトコルを指す。アプリ開発の文脈で言えば、APIはWeb APIを指すことが多い。これは、フロント・サーバー間でデータをやり取りするためのインターフェースであり、データ形式にはJSONやXMLが一般的に用いられる。
 
@@ -191,7 +191,7 @@ app.listen(3000, () => {
 
 <br>
 
-__ii. Todoアプリ(React未使用)__
+__ii. [Todoアプリ(React未使用)](https://github.com/yuki-hakozaki/SE_Learning/tree/main/%E8%AA%B2%E9%A1%8C5/API%E5%BD%A2%E5%BC%8F%E3%81%AETodo%E3%82%A2%E3%83%97%E3%83%AA(React%E6%9C%AA%E4%BD%BF%E7%94%A8))__
 
 次に、実際にAPI形式のTodoアプリを作成する。
 
@@ -502,7 +502,7 @@ __ii. Todoアプリ(React未使用)__
 
 <br>
 
-__iii. Todoアプリ(React使用)__
+__iii. [Todoアプリ(React使用)](https://github.com/yuki-hakozaki/SE_Learning/tree/main/%E8%AA%B2%E9%A1%8C5/API%E5%BD%A2%E5%BC%8F%E3%81%AETodo%E3%82%A2%E3%83%97%E3%83%AA(React))__
 
 続いて、Reactを使用して上記のアプリを再構成する。Reactの特徴は、フロントエンドの機能をいくつかのコンポーネント(構成部分)に分割し、それを入れ子構造にして使う事が出来る点にある。それにより、コードの開発単位を機能ごとにブロック化することができ、可読性や保守性の向上に繋がる。
 - 「開発環境の構築」で作成した「front」のpackage.jsonに、`multer`, `uuid`, `cors`, `sqlite3`を`yarn add`でインストールする。
