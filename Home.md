@@ -17,4 +17,6 @@
 
 4. [SQLを学習する](https://github.com/yuki-hakozaki/SE_Learning/wiki/%E8%AA%B2%E9%A1%8C4_SQL%E3%82%92%E5%AD%A6%E7%BF%92%E3%81%99%E3%82%8B)
 
-4. [Node.jsを使用したアプリ作成を行う](https://github.com/yuki-hakozaki/SE_Learning/wiki/%E8%AA%B2%E9%A1%8C5_Node.js%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%97%E3%81%9F%E3%82%A2%E3%83%97%E3%83%AA%E4%BD%9C%E6%88%90%E3%82%92%E8%A1%8C%E3%81%86)
+5. [Node.jsを使用したアプリ作成を行う](https://github.com/yuki-hakozaki/SE_Learning/wiki/%E8%AA%B2%E9%A1%8C5_Node.js%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%97%E3%81%9F%E3%82%A2%E3%83%97%E3%83%AA%E4%BD%9C%E6%88%90%E3%82%92%E8%A1%8C%E3%81%86)
+
+6. [アプリのデプロイ設定を自動化する](https://github.com/yuki-hakozaki/SE_Learning/wiki/%E8%AA%B2%E9%A1%8C6_%E3%82%A2%E3%83%97%E3%83%AA%E3%81%AE%E3%83%87%E3%83%97%E3%83%AD%E3%82%A4%E8%A8%AD%E5%AE%9A%E3%82%92%E8%87%AA%E5%8B%95%E5%8C%96%E3%81%99%E3%82%8B)
