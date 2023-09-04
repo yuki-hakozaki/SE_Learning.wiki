@@ -24,6 +24,8 @@ Node.jsはJavascriptの実行・開発環境であり、主にフロントエン
 - windowsの場合
     - Node.jsの公式サイト(https://nodejs.org/ja/download) へアクセスし、Windows用の推奨版(LTS)をダウンロード、インストールする。
     - インストール途中に出てくる「Tools for Native Modules」については、チェックを入れなくて良い。
+![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/77c77ef4-ba44-44d3-8fa7-1a7d3bef925c)
+
 
 <br>
 
@@ -93,7 +95,9 @@ __モジュールのインストールについて__
 - これにより「front」というフォルダーが生成され、そこにReactを使用する上で必要となるモジュールが自動でインストールされる。またpackage.jsonやtsconfig.jsonも自動生成される。
 - `npx`コマンドは`npm`の派生形で、「モジュールをインストールせずに一度だけ実行したい」時に使用する。
 - また、今回はオプションで`--template typescript`を指定している。これはReactによる開発で「tsxファイル」を使用できるようにする為である。(後述)
-- 最後に、frontディレクトリでCUIを起動し、`npm start` を実行する。その後、localhost:3000でReactのデモ画面が起動すれば、フロントエンドの環境構築が完了する。
+- 最後に、frontディレクトリでCUIを起動し、`npm start` を実行する。localhost:3000でReactのデモ画面が起動すれば、フロントエンドの環境構築が完了する。<p>
+![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/64920cc0-a66d-4dbb-9fff-4a4f5aaa178b)
+
 
 <br>
 
@@ -103,7 +107,7 @@ __i. [乱数生成アプリ](https://github.com/yuki-hakozaki/SE_Learning/tree/m
 APIとは「Application Programming Interface」の略称であり、一般的にはソフトウェア間の通信を容易にするためのツールやプロトコルを指す。アプリ開発の文脈で言えば、APIはWeb APIを指すことが多い。これは、フロント・サーバー間でデータをやり取りするためのインターフェースであり、データ形式にはJSONやXMLが一般的に用いられる。
 
 - 概念の理解のため、まずは簡単な例として乱数生成アプリを作成する。4.で作成した開発環境は一旦使わない。
-- 適当な階層に「number」というフォルダーを作成し、そこで`yarn init -y`を実行する。
+- 適当な場所に「number」というフォルダーを作成し、そこで`yarn init -y`を実行する。
 - 続けて、`yarn add express`を実行する。expressはWebアプリ作成のためのフレームワークであり、Pythonで言う所のFlaskに相当する。
 - 同じ階層で、サーバーサイド、フロントエンドとして以下の2つのコードを作成し、保存する。
 
@@ -185,8 +189,11 @@ app.listen(3000, () => {
 - アプリがlocalhost:3000で起動するので、アクセスする。生成ボタンを押すと、ランダムに数字が表示される。
 - このアプリでは、フロントからリクエストを受けたサーバーが乱数を生成し、それをJSONデータに変換してフロントエンドに返す仕組みとなっている。
 - ブラウザのコンソール(F12キー)を開き、「ネットワーク」をタブを選択して生成ボタンを押すと、「random」という名のファイルが生成される。それをクリックし、右側の「Responce/応答」タブを表示すると、現在の乱数が保存されているJSONデータを閲覧することが出来る。<p>
+![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/3b44b532-4dc9-4db7-b9b5-c56c4c0fbb5d)
 
 ---
+
+
 
 
 <br>
@@ -195,7 +202,7 @@ __ii. [Todoアプリ(React未使用)](https://github.com/yuki-hakozaki/SE_Learni
 
 次に、実際にAPI形式のTodoアプリを作成する。
 
-- 適当な階層に「Todo_API」というフォルダーを作成し、そこで`yarn init -y`を実行する。
+- 適当な場所に「Todo_API」というフォルダーを作成し、そこで`yarn init -y`を実行する。
 - モジュールとして、`express`, `multer`, `uuid`, `typescript`をインストールし、`npx tsc --init`を実行する。
 - 続けて、`@types/express`, `@types/multer`, `@types/uuid` をインストールする。これは各モジュールのTypescriptにおける型定義であり、TypescriptからJavascriptにコンパイルする際に必要となる。本番環境では使用しない(サーバーはJavascriptで稼働する)ため、`--dev`オプションをつけてインストールする。例：`yarn add @types/express --dev`
 - 「Web」というフォルダーを作成し、その中にフロントエンドとして「index.html」ファイルを作成。以下のコードを記述する。
@@ -484,17 +491,19 @@ __ii. [Todoアプリ(React未使用)](https://github.com/yuki-hakozaki/SE_Learni
   </div></details>
 
 <br>
-<br>
 
 - 実際にこのファイルを用いてサーバーを起動する際には、jsファイルにコンパイルし、Javascriptとして実行する必要がある。ターミナルを開き、`npx tsc index.ts`を実行すると、.tsファイルを.jsファイルへコンパイルできる。
-- 最後に、`node index.js`を実行する。ターミナル画面に`Listening on port 3000`が表示されればサーバーの起動に成功しており、ブラウザからlocalhost:3000にアクセスすることでアプリを起動できる。
 
-<br>
 <details><summary>コンパイルエラーが起きた場合</summary><div>
 <br>
 
 - 上記コマンドを実行する際、恐らく高確率で`This module is declared with 'export =', and can only be used with a default import when using the 'esModuleInterop' flag.`というエラーが発生する。多くの記事では、これはtsconfig.jsonの`esModuleInterop`フラグをTrueにすることで解決できると記されているが、何故かこの環境では既に当該項目がTrueになっているにも関わらず上記エラーが頻出した。その場合は、一次的な解決策として`tsc`コマンド実行時に直接`esModuleInterop`フラグを指定することでコンパイルできる。しかし、根本的な原因は不明。例：`npx tsc --esModuleInterop index.ts`
 </div></details>
+
+- 最後に、`node index.js`を実行する。ターミナル画面に`Listening on port 3000`が表示されればサーバーの起動に成功しており、ブラウザからlocalhost:3000にアクセスすることでアプリを起動できる。
+
+<br>
+
 
 <br>
 
