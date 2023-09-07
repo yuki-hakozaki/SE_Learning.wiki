@@ -3,7 +3,7 @@
 
 
 ## 課題の狙い
-SQLの記述および実行方法を習得し、データベースの操作や管理方法について学ぶ。問題文は、リポジトリの"課題_SQLの学習.pdf"を参照。
+SQLの記述および実行方法を習得し、データベースの操作や管理方法について学ぶ。問題文は、リポジトリの[課題_SQLの学習.pdf](https://github.com/yuki-hakozaki/SE_Learning/blob/branch1/%E8%AA%B2%E9%A1%8C4/%E8%AA%B2%E9%A1%8C_SQL%E3%81%AE%E5%AD%A6%E7%BF%92.pdf)を参照。
 
 
 ## 実施環境、ツール
