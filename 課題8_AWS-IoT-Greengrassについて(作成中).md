@@ -20,7 +20,7 @@ AWS Greengrassは、IoT機器そのものにインストールするIoT Coreの�
 
 <br>
 
-今回は、左記のIoT機器へのデプロイ機能について着目し、その手法について[公式ハンズオン](https://catalog.us-east-1.prod.workshops.aws/workshops/5ecc2416-f956-4273-b729-d0d30556013f/ja-JP)の流れに沿って学習する。
+今回は、上記のIoT機器へのデプロイ機能について着目し、その手法について[公式ハンズオン](https://catalog.us-east-1.prod.workshops.aws/workshops/5ecc2416-f956-4273-b729-d0d30556013f/ja-JP)の流れに沿って学習する。
 
 ## 実施環境、ツール
 - Windows 10 x64 OS または Ubuntu 22.04.2 OS
