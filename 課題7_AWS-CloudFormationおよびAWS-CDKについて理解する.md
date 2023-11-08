@@ -393,7 +393,7 @@ if __name__ == "__main__":
 <br>
 
 - SCPコマンドを使い、上記2つのスクリプトをインスタンスの適当なディレクトリへ転送する。
-- pipおよびboto3をインストールする。boto3はAWSのリソースやサービスにプログラムからアクセスするためのPythonライブラリである。
+- EC2上でpipおよびboto3をインストールする。boto3はAWSのリソースやサービスにプログラムからアクセスするためのPythonライブラリである。
 ```
 sudo yum install python-pip
 pip install boto3
