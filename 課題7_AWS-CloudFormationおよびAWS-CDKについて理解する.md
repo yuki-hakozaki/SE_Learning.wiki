@@ -57,7 +57,7 @@ AWS CLIは、AWSの各種サービスをコマンドラインから操作する�
 <br>
 
 ### 認証情報の設定
-- `aws configure`を実行し、以下の認証情報を入力する。これにより、awsコマンドは登録したアカウントに対して実行される。<p>
+- `aws configure`を実行し、以下の認証情報を入力する。これにより、登録したアカウントに対してawsコマンドを実行することができる。<p>
   - AWS Access Key ID：&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AWSサービスにアクセスするためのアクセスキー。不明な場合は下記のメモ参照。
   - AWS Secret Access Key：&emsp;アクセスキーIDに関連付けられたシークレットアクセスキー。パスワードのようなもの。
   - Default region name：&emsp;&emsp;使用するリージョン。東京であればap-northeast-1を入力する。
