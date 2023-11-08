@@ -342,7 +342,7 @@ aws dynamodb list-tables
 
 ### データの取得
 S3およびDynamoDBからデータを取得する。
-- 作成したS3のバケットに適当なファイルをアップロードする。今回はsample.txtを用意した。
+- 作成したS3のバケットに適当なファイルをアップロードする。以下の例では、sample.txtを事前にS3へアップロードしている。
 - 以下のスクリプトをPythonで記述する。
 ```python
 import boto3
