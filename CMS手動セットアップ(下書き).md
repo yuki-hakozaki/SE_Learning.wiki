@@ -1,0 +1,209 @@
+## 実施環境・準備物・ツール
+- Windows 10 バージョン22H2
+    - SDカードのフォーマットやラズパイOSの書き込みに使用するが、同様の操作はMacでも可能なので、Macでの方法を知っている場合は必ずしも必須ではない。
+
+<p>
+
+- Mac PC macOS sonoma 14.1.2
+    - 有線LANケーブルおよびコネクターを用意しておくと良い。
+
+<p>
+
+- AWSアカウント
+    - 3324~ で始まるアカウントは、CMS開発用アカウント(α版)
+    - 5675~ で始まるアカウントは、Mi-MAP開発環境アカウント(β版)
+    - 7473~ で始まるアカウントは、Mi-MAP本番環境アカウント(正式版)
+    - CMS開発に携わる場合は、上記全てを所持していた方が良い。
+
+<p>
+
+- 64GB Micro SDカード
+
+<br>
+
+## 実施内容
+### SDカードのフォーマット(Windows)
+- 1つ下のRaspberry Pi ImagerでのOS書き込み時にSDカードは自動フォーマットされるが、念のため手動でのフォーマットとパーティション統合を行う。
+- その際、SDカード内のデータは全て消去されるので、必要に応じて別途バックアップを作成したり、データが消えても良いSDカードを使用する。
+
+<br>
+
+1. Windowsボタンを右クリックし、「ディスクの管理」を開く。
+1. SDカードのディスク領域が認識されていることを確認する。図の場合、ディスク1として認識されており、Dドライブが割り当てられている。<p>
+<img src="https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/356b6017-f70a-458d-803f-5b36a250c563" width="50%"><p>
+1. それぞれのパーティションをクリックし、右クリック→「ボリュームの削除」を実行する。これを全てのパーティションについて実行し、以下の図のように全てのボリュームが「未割り当て」になればOK。
+    - ただし、図におけるディスク0はWindowsのシステムファイルなので、こちらのパーティションは絶対に削除してはいけない。<p>
+<img src="https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/f90951b5-ff7d-4459-9fd7-376bf95deb66" width="50%">
+
+
+<br>
+
+### SDカードへのカスタムイメージの書き込み(Windows or Mac)
+
+1. ラズベリーパイ公式サイトから、[Raspberry Pi Imager](https://www.raspberrypi.com/software/)をダウンロード、インストールする。インストーラーはOSに合ったものを使用する。
+1. [Googleドライブ](https://drive.google.com/drive/folders/1_vZ87XZKNcgRoXOR7rBd06Je8Z8kn6wG)から、ラズベリーパイOSのカスタムイメージ「image_2023-01-11-cms.img.xz」をダウンロードする。
+1. Raspberry Pi Imagerを起動し、左の「OSを選ぶ」ボタンをクリックする。最下部に「カスタムイメージを使う」という項目があるので、上記でダウンロードしたカスタムイメージを選択する。<p>
+![image-8](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/5615ba17-8f9d-4ddc-b497-3c03e9418490)<p>
+1. 中央の「ストレージを選ぶ」ボタンをクリックする。フォーマットしたSDカードが認識されている事を確認し、選択する。<p>
+![image-9](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/a2b80730-6a77-4e44-a844-362d8de1a549)<p>
+1. OS、ストレージが選択されていることを確認し、右の「書き込む」をクリックする。ディスクの中身が削除される旨の警告が出るので、「はい」をクリックすると、書き込みが始まる。プログレスバーが進行し、下の図のように「書き込みが正常に終了しました」のウィンドウ現れれば、書き込みに成功している。<p>
+    - Windowsの場合、この後に「ドライブ○○を使うにはフォーマットする必要があります。フォーマットしますか？」というポップアップが出ることがあるが、これには従わずにキャンセルし、そのままSDカードを取り外す。
+<br>
+
+### Macのセットアップ
+1. Homebrewをインストールする。HomebrewはMacやLinuxなどで使われるパッケージマネージャーである。[Homebrewの公式サイト](https://brew.sh/)にアクセスし、インストールコマンドをコピーしてそのままターミナルで実行する。<p>
+![image-11](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/6f9443db-1700-4d73-9f90-72d4aed19978)<p>
+
+1. Homebrewを用いてpyenvをインストールする。pyenvはPythonのバージョン管理ツールで、ユーザーレベルで複数のバージョンのPythonをインストールしたり、切り替えたりすることができる。
+    ```
+    brew install pyenv
+    ```
+    - pyenvのインストール後、任意のバージョンのPythonをインストールする。マニュアル時点では3.8.5 だが、これでないと動かない？要確認。
+    ```
+    pyenv install 3.8.5
+    ```
+    <details><summary>備忘録</summary><div><br>
+
+    - インストール可能なPythonバージョンの一覧表示
+    ```
+    pyenv install --list
+    ```
+
+    - インストール済のPythonバージョンの一覧表示
+    ```
+    pyenv versions
+    ```
+    - システム全体のPythonバージョンの切り替え
+    ```
+    pyenv global 3.x.x
+    ```
+    - 特定のディレクトリで特定のバージョンのPythonを使用。この場合、そのディレクトリに.python-versionファイルが作成される。
+    ```
+    pyenv local 3.x.x
+    ```
+    </div></details><br><br>
+
+1. GitHubデスクトップをインストールする。詳細は[GitとGitHubについて](https://github.com/yuki-hakozaki/SE_Learning/wiki/Git%E3%81%A8GitHub%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)を参照。
+1. chitose-aiの「[cts-sensor](https://github.com/chitose-ai/cts-sensor)」リポジトリをローカルにクローンする。
+1. cts-sensorディレクトリ直下の`requirement.txt`をテンプレートに、必要なPythonモジュールをインストールする。下記は一例で、実行の際は実際のディレクトリパスを入力する。
+    ```
+    pip install -r /Users/sdsetup/Documents/Git/cts-sensor/requirements.txt
+    ```
+    <br><br>
+1. ansible --versionを実行し、Ansibleがインストールされていることを確認する。その後、Ansibleのモジュールをインストールする。テンプレートファイルは`cts-sensor/setup/device/ansible/requirements.yml`を指定する。
+    ```
+    ansible --version　
+    ansible-galaxy install -r /Users/sdsetup/Documents/Git/cts-sensor/setup/device/ansible/requirements.yml
+    ```
+    <br><br>
+1. Homebrewを用いてnodenvをインストールする。nodenvはNode.jsのバージョン管理ツールである。
+    ```
+    brew install nodenv
+    ```
+    - nodenvのインストール後、任意のバージョンのNode.jsをインストールする。マニュアル時点では18.18.1。
+    ```
+    nodenv install 18.18.1
+    ```
+    - その後、yarnをグローバルインストールする。
+    ```
+    npm install -g yarn
+    ```
+    - yarnをインストールしたのち、`cts-sensor/greengrass/frontend`を開く。package.jsonがあるので、Nodeモジュールをインストールする。
+    ```
+    yarn install
+    ```
+
+    <details><summary>備忘録</summary><div><br>
+
+    - インストール可能なNodeバージョンの一覧表示
+    ```
+    nodenv install --list
+    ```
+
+    - インストール済のNodeバージョンの一覧表示
+    ```
+    nodenv versions
+    ```
+    - システム全体のPythonバージョンの切り替え
+    ```
+    nodenv global 3.x.x
+    ```
+    - 特定のディレクトリで特定のバージョンのPythonを使用。この場合、そのディレクトリに.python-versionファイルが作成される。
+    ```
+    pyenv local 3.x.x
+    ```
+    </div></details><br><br>
+1. AWS CLI をインストールする。[AWSの公式サイト](https://docs.aws.amazon.com/ja_jp/cli/latest/userguide/getting-started-install.html)にアクセスし、macOSのタブから任意の方法でインストールする(ユーザー権限を気にしないのであれば、Command line installer - All usersが一番楽かと思われる)。
+1. `aws configure`を実行し、使用するAWSアカウントのリージョンとアクセスキーの設定を行う。[課題7の認証情報の設定](https://github.com/yuki-hakozaki/SE_Learning/wiki/%E8%AA%B2%E9%A1%8C7_AWS-CloudFormation%E3%81%8A%E3%82%88%E3%81%B3AWS-CDK%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E7%90%86%E8%A7%A3%E3%81%99%E3%82%8B)も参照されたい。
+1. `cts-sensor/setup/device/.teams/example`をGUI上で開く。.teamsはGUIでは隠しフォルダになっているので、'command + Shift + .' を入力して見れるようにしておく。
+    - 中には、`inventory.yml`, `vars.yml`と`things`フォルダがあり、thingsの中には`cms--example-thing1.yml`がある。これらはテンプレートファイルである。
+    - `cms--example-thing1.yml`がAnsibleのプレイブックであり、残り二つが環境変数ファイルである。これらは別のディレクトリにコピーして編集すると良い。
+    - プレイブックは、`host:`および `thing_name:`の欄、そしてファイル名そのものを、CMSに設定したい任意のデバイス名にする。例えば「cms--chitose-cmsv1220612-practice」など。
+    - ただし既にAWS上に登録されている名前を指定してしまうと設定が上書きされてしまうので、新しくセットアップする場合は重複しない名前にする。
+    - type: について、ここで`cms`を記述すると通常のCMSアプリが、`cmsrgb`を記述するとRGB特化版のCMSアプリがインストールされる(2023/12/07現在)。
+    - `dev-thing`の項目がtrueの時は、開発モードでインストールされる。falseの場合は、本番モードでインストールされる。
+    - 前者の場合、AWS公式のコンポーネントのみがインストールされる。後者の場合、CMS用のカスタムコンポーネントまで含めてインストールされる。
+    - inventory.ymlは、`host:`の直下にあるデバイス名、そして`ansible_host:`の変数名を、プレイブックで設定した物と同じにする。
+    - vars.ymlは、`ggc_account_id`の部分に使用するAWSのアカウントIDを入力する。IDに応じて、`s3_bucket_name`で指定するバケット名が変化する。
+        - 3324~ (α版)の場合、`cms.chitose.dev`
+        - 5675~ (β版)の場合、`cms.chitose.mimap.dev`
+        - 7473~ (正式版)の場合、`cms.chitose.mimap`
+    - 全てのファイルを設定したら、exampleと同じ階層に任意の名前でフォルダを作成(大抵はchitose-mimap)し、そこにexampleと同じ構成でファイルを格納する。
+
+<br>
+
+### MacとCMSの接続とセットアップ
+1. カスタムイメージをインストールしたSDカードをCMSの筐体に差し込み、電源をつける。何回か再起動したのちに、ラズパイのデスクトップ画面が起動する。
+1. Macが接続しているWi-fiと同じWi-fiにCMSを接続させる。
+1. MacとCMSを有線LANで接続する。
+1. Mac側でSSH鍵を生成し、ラズパイに転送したのち、SSH接続を試みる。
+    - パスワードを求められた時は、この時点でのデフォルトパスワードである`raspberry`を入力する。
+    ```
+    鍵の生成
+    ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa_任意の名前
+
+    鍵の転送
+    ssh-copy-id -i ~/.ssh/id_rsa_任意の名前 pi@raspberrypi.local
+
+    SSH接続
+    ssh -i ~/.ssh/id_rsa_任意の名前 pi@raspberrypi.local
+    ```
+1. `cts-sensor/setup/device`でターミナルを開き、デプロイを実行する。team-nameにはプレイブックを格納したフォルダ名を、device-nameには自らが設定したCMSのデバイス名を記述する。
+    ```
+    python3 deploy.py execute [team-name] [device-name] 
+
+    例：
+    python3 deploy.py execute chitose-mimap cms--chitose-cmsv1220612-practice
+    ```
+1. 何度か再起動したのち、`dev-thing: ture`の場合はパブリックコンポーネントのインストールが完了する。
+    - AWSマネジメントコンソールを開き、IoT Core → Greengrassデバイス → コアデバイスを開き、自分が指定した名前のデバイス名が正常に登録されているかを確認する。
+    - 京大学内LAN内など、ファイヤーウォールの厳しい特定のネットワーク上でこの設定を行おうとすると失敗する事がある。<p>
+    ![image-12](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/89498a22-8782-4251-a5ac-a65200df7ee9)<p>
+
+    - デプロイの項目から、自分が指定した名前のデバイス名に対し正常にデプロイが行われたかを確認する。プレイブックの設定時に、`host: cms`および`dev-thing: true`に設定している場合は、`CMSv1_Deploy_Dev`を確認する。<p>
+![image-14](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/818da68c-6c64-418d-9421-5d10d5066424)
+
+    
+<br>
+
+<details><summary>暫定的な対応メモ</summary><div>
+
+<p>
+
+- Ansibleのタスクのうち、`greengrass : Get Credentials`について以下のようなエラーが出る。
+
+```
+User: arn:aws:iam::332479865586:user/"ユーザー名" is not authorized to perform: sts:AssumeRole on resource:
+```
+
+- これは、実行しているアカウントにおいて、IAMロールのうち「GreengrassInstallerRole」についての権限が無いためである。四方さんからのメモによると、
+
+```
+// セットアップの権限付与の都合で、デバイスのセットアップについて、それぞれのIAMユーザーを使用するのではなく特定のIAMユーザーを使用して実行するように変更しました。
+// IAMユーザー CMSDeviceSetUpUser からアクセスキーを取得、設定し、デバイスのデプロイコマンドを実行してみてください。
+```
+
+- との事なので、本来は個別のアカウントを用いてデプロイを実行することを想定していない。今回は、上記IAMロールの信頼関係JSONに直接アカウント名を記述してしまったが、暫定的な対応のためいずれ削除する必要がある。<p>
+![image-15](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/4a4d6360-65c9-4519-8efd-c3982f5d0c28)<p>
+
+</div></details>
