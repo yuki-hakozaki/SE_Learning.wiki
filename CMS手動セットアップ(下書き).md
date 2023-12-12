@@ -148,6 +148,7 @@
         - 3324~ (α版)の場合、`cms.chitose.dev`
         - 5675~ (β版)の場合、`cms.chitose.mimap.dev`
         - 7473~ (正式版)の場合、`cms.chitose.mimap`
+    - ggc_install_profile には、aws configure で設定したプロファイル名を記述する。
     - 全てのファイルを設定したら、exampleと同じ階層に任意の名前でフォルダを作成(大抵はchitose-mimap)し、そこにexampleと同じ構成でファイルを格納する。
 
 <br>
