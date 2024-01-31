@@ -260,6 +260,9 @@ sudo /greengrass/v2/bin/greengrass-cli deployment create \
 - 全てのjsonをスキャンするという性質上、レシピファイルの数が増えるにつれデプロイに時間がかかるようになるらしい。<p>
 - デプロイ先は、マシンの`/greengrass/v2/packages/artifacts`および`recipes`である。編集した`~/environment/GreengrassCore`以下のコードが動いている訳ではない。
   - このハンズオンでは、開発環境そのものにコンポーネントをデプロイしているので分かりづらい。通常は、開発環境とデプロイ環境は別であることが多い。
+
+<br>
+
 - Cloud9で当該ディレクトリを開き、指定したコンポーネントが存在していればデプロイ成功。(何故かハンズオンにはこのことが書いていない。)
 
 <br>
