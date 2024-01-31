@@ -84,7 +84,7 @@
     ```
     </div></details><br><br>
 
-1. GitHubデスクトップをインストールする。詳細は[GitとGitHubについて](https://github.com/yuki-hakozaki/SE_Learning/wiki/Git%E3%81%A8GitHub%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)を参照。
+1. (任意)GitHubデスクトップをインストールする。詳細は[GitとGitHubについて](https://github.com/yuki-hakozaki/SE_Learning/wiki/Git%E3%81%A8GitHub%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)を参照。ただし、CMS開発に関するリポジトリをGithubデスクトップでクローンしようとすると、原因不明のエラーが発生することがあるので、ここでは非推奨。
 1. chitose-aiの「[cts-sensor](https://github.com/chitose-ai/cts-sensor)」リポジトリをローカルにクローンする。
 1. cts-sensorディレクトリ直下の`requirement.txt`をテンプレートに、必要なPythonモジュールをインストールする。下記は一例で、実行の際は実際のディレクトリパスを入力する。
     ```
