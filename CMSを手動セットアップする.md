@@ -86,11 +86,7 @@
 
 1. (任意)GitHubデスクトップをインストールする。詳細は[GitとGitHubについて](https://github.com/yuki-hakozaki/SE_Learning/wiki/Git%E3%81%A8GitHub%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)を参照。ただし、CMS開発に関するリポジトリをGithubデスクトップでクローンしようとすると、原因不明のエラーが発生することがあるので、ここでは非推奨。
 1. chitose-aiの「[cts-sensor](https://github.com/chitose-ai/cts-sensor)」リポジトリをローカルにクローンする。
-1. cts-sensorディレクトリ直下の`requirement.txt`をテンプレートに、必要なPythonモジュールをインストールする。下記は一例で、実行の際は実際のディレクトリパスを入力する。
-    ```
-    pip install -r /Users/sdsetup/Documents/Git/cts-sensor/requirements.txt
-    ```
-    <br><br>
+1. cts-sensorディレクトリ直下で`pip install .`を実行する。これにより、pyproject.toml によって定義されている依存パッケージがインストールされる。
 1. ansible --versionを実行し、Ansibleがインストールされていることを確認する。その後、Ansibleのモジュールをインストールする。テンプレートファイルは`cts-sensor/setup/device/ansible/requirements.yml`を指定する。
     ```
     ansible --version　
@@ -109,7 +105,7 @@
     ```
     npm install -g yarn
     ```
-    - yarnをインストールしたのち、`cts-sensor/greengrass/frontend`を開く。package.jsonがあるので、Nodeモジュールをインストールする。
+    - yarnをインストールしたのち、`cts-sensor/greengrass/components/frontend_cms`および`frontend_cmsrgb`を開く。package.jsonがあるので、Nodeモジュールをインストールする。
     ```
     yarn install
     ```
@@ -155,7 +151,8 @@
     - 次にファイルを開き、typeの部分にインストールしたいCMSのモデルを入力する。現在想定されている変数は「cms」「cmsrgb」「cls」「cmsunite」の4つ(これは将来的にcmsuniteに統合される)。
     - hostとthing_nameについては、ファイル名と同一にする。例えば、ファイル名をcms--chitose-practice1に変更したのであれば、それを記述する。
     - app_user_passwordおよびadmin_user_passwordは、ラズパイにログインする際のパスワードになる。特に変更が無ければchitose2021のままでよい。
-    - dev_thingは、trueに設定すると開発モードでセットアップされ、パブリックコンポーネントのみがインストールされる。falseに設定すると本番モードでセットアップされ、カスタムコンポーネントとパブリックコンポーネントの両方がインストールされる。trueにした場合、カスタムコンポーネントは手動でインストールするする必要がある(コンポーネント開発のページにて説明する)。
+    - dev_thingは、trueに設定すると開発モードでセットアップされ、パブリックコンポーネントのみがインストールされる。falseに設定すると本番モードでセットアップされ、カスタムコンポーネントとパブリックコンポーネントの両方がインストールされる。
+    - カスタムコンポーネントを手動でインストールするため、ここでは一旦trueに設定する。
 
 <br>
 
@@ -179,7 +176,7 @@
 <br>
 <br>
 
-### MacとCMSの接続とセットアップ
+### MacとCMSの接続、およびセットアップ
 1. CMSにキーボード、マウス、ディスプレイを接続する。
 1. 天板を開き、カスタムイメージをインストールしたSDカードをCMSの筐体に差し込み、電源をつける。何回か再起動したのちに、ラズパイのデスクトップ画面が起動する。
 1. Macが接続しているWi-fiと同じWi-fiにCMSを接続させる。この時、ロケーション設定をしないとWi-fiがオンにならないので、設定する。
@@ -196,7 +193,7 @@
     SSH接続
     ssh -i ~/.ssh/id_rsa_任意の名前 pi@raspberrypi.local
     ```
-1. `cts-sensor/setup/device`でターミナルを開き、デプロイを実行する。team-nameにはプレイブックを格納したフォルダ名を、device-nameには自らが設定したCMSのデバイス名を記述する。
+1. Mac側の`cts-sensor/setup/device`でターミナルを開き、デプロイを実行する。team-nameにはプレイブックを格納したフォルダ名を、device-nameには自らが設定したCMSのデバイス名を記述する。
     ```
     python3 deploy.py execute [team-name] [device-name] 
 
@@ -217,7 +214,7 @@
 
 <p>
 
-- Ansibleのタスクのうち、`greengrass : Get Credentials`について以下のようなエラーが出る。
+- Ansibleのタスクのうち、`greengrass : Get Credentials`について以下のようなエラーが出た。
 
 ```
 User: arn:aws:iam::332479865586:user/"ユーザー名" is not authorized to perform: sts:AssumeRole on resource:
@@ -236,3 +233,23 @@ User: arn:aws:iam::332479865586:user/"ユーザー名" is not authorized to perf
 - 正しい対応としては、IAMの「ユーザーグループ」の画面において、「CMSDeviceSetUpGroup」に自分のユーザーを追加する。
 
 </div></details>
+
+<br>
+<br>
+
+### カスタムコンポーネントのローカルデプロイ
+1. cts-sensor/greengrassディレクトリで、以下のコマンドを実行する。IPアドレスは、CMSの前面に表示されているものを入力する。
+```
+python -m deploy (cms または cmsrgb または cmsunite) local merge --host={ip_addr} --password={cms_admin_password} --profile={aws_profile}
+
+例：
+python -m deploy cmsrgb local merge --host=192.168.2.2 --password=chitose2021 --profile=chitose-cms-dev
+```
+2. 問題が発生せずにデプロイが完了した場合、Completedの文字が表示される。
+    - エラーが発生した場合は、CMS内の`greengrass/v2/logs/greengrass.log`からエラーログを確認する。
+    - これまでにあったエラーとしては、「LAN内のファイヤーウォールが厳しく、通信が制限されていた」「LAN内のDNSサーバーが古かった」等がある。
+
+<br>
+ 
+3. CMSと同じLANに接続した状態で、ブラウザから「192.168.n.n:5000 (nには実際の数字を入力)」、もしくはCMS本体のブラウザから「localhost:5000」にアクセスし、CMSのアプリケーションが起動したら、セットアップ完了。
+4. CMS内の`/greengrass/v2/packages`内を確認し、各コンポーネントがデプロイされていることを確認する。
