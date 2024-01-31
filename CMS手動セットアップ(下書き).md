@@ -136,22 +136,46 @@
     </div></details><br><br>
 1. AWS CLI をインストールする。[AWSの公式サイト](https://docs.aws.amazon.com/ja_jp/cli/latest/userguide/getting-started-install.html)にアクセスし、macOSのタブから任意の方法でインストールする(ユーザー権限を気にしないのであれば、Command line installer - All usersが一番楽かと思われる)。
 1. `aws configure`を実行し、使用するAWSアカウントのリージョンとアクセスキーの設定を行う。[課題7の認証情報の設定](https://github.com/yuki-hakozaki/SE_Learning/wiki/%E8%AA%B2%E9%A1%8C7_AWS-CloudFormation%E3%81%8A%E3%82%88%E3%81%B3AWS-CDK%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E7%90%86%E8%A7%A3%E3%81%99%E3%82%8B)も参照されたい。
-1. `cts-sensor/setup/device/.teams/example`をGUI上で開く。.teamsはGUIでは隠しフォルダになっているので、'command + Shift + .' を入力して見れるようにしておく。
-    - 中には、`inventory.yml`, `vars.yml`と`things`フォルダがあり、thingsの中には`cms--example-thing1.yml`がある。これらはテンプレートファイルである。
-    - `cms--example-thing1.yml`がAnsibleのプレイブックであり、残り二つが環境変数ファイルである。これらは別のディレクトリにコピーして編集すると良い。
-    - プレイブックは、`host:`および `thing_name:`の欄、そしてファイル名そのものを、CMSに設定したい任意のデバイス名にする。例えば「cms--chitose-cmsv1220612-practice」など。
-    - ただし既にAWS上に登録されている名前を指定してしまうと設定が上書きされてしまうので、新しくセットアップする場合は重複しない名前にする。
-    - type: について、ここで`cms`を記述すると通常のCMSアプリが、`cmsrgb`を記述するとRGB特化版のCMSアプリがインストールされる(2023/12/07現在)。
-    - `dev-thing`の項目がtrueの時は、開発モードでインストールされる。falseの場合は、本番モードでインストールされる。
-    - 前者の場合、AWS公式のコンポーネントのみがインストールされる。後者の場合、CMS用のカスタムコンポーネントまで含めてインストールされる。
-    - inventory.ymlは、`host:`の直下にあるデバイス名、そして`ansible_host:`の変数名を、プレイブックで設定した物と同じにする。
-    - vars.ymlは、`ggc_account_id`の部分に使用するAWSのアカウントIDを入力する。IDに応じて、`s3_bucket_name`で指定するバケット名が変化する。
-        - 3324~ (α版)の場合、`cms.chitose.dev`
-        - 5675~ (β版)の場合、`cms.chitose.mimap.dev`
-        - 7473~ (正式版)の場合、`cms.chitose.mimap`
-    - `ggc_install_profile` には、aws configure で設定したプロファイル名を記述する。
-    - 全てのファイルを設定したら、exampleと同じ階層に任意の名前でフォルダを作成(大抵はchitose-mimap)し、そこにexampleと同じ構成でファイルを格納する。
 
+<br>
+<br>
+
+
+### デプロイ設定ファイルのセットアップ
+- 設定ファイルを作る
+    - `cts-sensor/setup/device/.teams/`をGUIで開く。.teamsはGUIでは隠しフォルダになっているので、'command + Shift + .' を入力して見れるようにしておく。
+    - 中にexampleというテンプレートファイルがあるので、それを同じ階層に丸ごとコピー。
+    - コピーしたら、ファイル名を変更。これは会社名またはAWSアカウントに準ずるグループの名前にする。例：chitose-mimap
+    - ファイルの中には、`inventory.yml`, `vars.yml`という2つのファイルと、`things`フォルダがあり、thingsの中には`cms--example-thing1.yml`というファイルがある。
+
+<br>
+
+- cms--example-thing1.ymlについて
+    - まずこのファイル名そのものを、CMSに設定したい任意のホスト名に変更する。例：cms--chitose-practice1.yml など
+    - 次にファイルを開き、typeの部分にインストールしたいCMSのモデルを入力する。現在想定されている変数は「cms」「cmsrgb」「cls」「cmsunite」の4つ(これは将来的にcmsuniteに統合される)。
+    - hostとthing_nameについては、ファイル名と同一にする。例えば、ファイル名をcms--chitose-practice1に変更したのであれば、それを記述する。
+    - app_user_passwordおよびadmin_user_passwordは、ラズパイにログインする際のパスワードになる。特に変更が無ければchitose2021のままでよい。
+    - dev_thingは、trueに設定すると開発モードでセットアップされ、パブリックコンポーネントのみがインストールされる。falseに設定すると本番モードでセットアップされ、カスタムコンポーネントとパブリックコンポーネントの両方がインストールされる。trueにした場合、カスタムコンポーネントは手動でインストールするする必要がある(コンポーネント開発のページにて説明する)。
+
+<br>
+
+- inventory.ymlについて
+    - hosts:の下にあるcms--example-thing1、およびその下のcms--example-thing1.localを、thingsファイル内で設定したホスト名と同じにする。上記の例でいうと、cms--chitose-practice1に変更したのであれば、それを記述する。
+
+<br>
+
+- vars.ymlについて
+    - ggc_account_idは、デプロイに使用するAWSアカウントのIDを入力する。
+	    - 3324~ で始まるアカウントは、CMS開発用アカウント(α版)
+	    - 5675~ で始まるアカウントは、Mi-MAP開発環境アカウント(β版)
+	    - 7473~ で始まるアカウントは、Mi-MAP本番環境アカウント(正式版)<p>
+    - ggc_install_profileは、aws configureコマンドで予め設定したプロファイル名を記述する。特にプロファイル名を指定しなかった場合はdefault、名前を指定した場合はそれを記述する。<p>
+    - s3_bucket_nameは、使用するAWSアカウントに基づいて以下のように入力する。
+	    - 3324~ (α版)の場合、cms.chitose.dev
+	    - 5675~ (β版)の場合、cms.chitose.mimap.dev
+	    - 7473~ (正式版)の場合、cms.chitose.mimap
+
+<br>
 <br>
 
 ### MacとCMSの接続とセットアップ
@@ -177,18 +201,17 @@
     例：
     python3 deploy.py execute chitose-mimap cms--chitose-cmsv1220612-practice
     ```
-1. 何度か再起動したのち、`dev-thing: ture`の場合はパブリックコンポーネントのインストールが完了する。
+1. 何度か再起動したのち、`dev-thing: ture`の場合はパブリックコンポーネントのインストールが完了する。<p>
     - AWSマネジメントコンソールを開き、IoT Core → Greengrassデバイス → コアデバイスを開き、自分が指定した名前のデバイス名が正常に登録されているかを確認する。
     - 京大学内LAN内など、ファイヤーウォールの厳しい特定のネットワーク上でこの設定を行おうとすると失敗する事がある。<p>
-    ![image-12](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/89498a22-8782-4251-a5ac-a65200df7ee9)<p>
-
+    ![image-12](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/89498a22-8782-4251-a5ac-a65200df7ee9)
     - デプロイの項目から、自分が指定した名前のデバイス名に対し正常にデプロイが行われたかを確認する。プレイブックの設定時に、`host: cms`および`dev-thing: true`に設定している場合は、`CMSv1_Deploy_Dev`を確認する。<p>
 ![image-14](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/818da68c-6c64-418d-9421-5d10d5066424)
 
     
 <br>
 
-<details><summary>暫定的な対応メモ</summary><div>
+<details><summary>メモ</summary><div>
 
 <p>
 
@@ -207,5 +230,7 @@ User: arn:aws:iam::332479865586:user/"ユーザー名" is not authorized to perf
 
 - との事なので、本来は個別のアカウントを用いてデプロイを実行することを想定していない。今回は、上記IAMロールの信頼関係JSONに直接アカウント名を記述してしまったが、暫定的な対応のためいずれ削除する必要がある。<p>
 ![image-15](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/4a4d6360-65c9-4519-8efd-c3982f5d0c28)<p>
+
+- 正しい対応としては、IAMの「ユーザーグループ」の画面において、「CMSDeviceSetUpGroup」に自分のユーザーを追加する。
 
 </div></details>
