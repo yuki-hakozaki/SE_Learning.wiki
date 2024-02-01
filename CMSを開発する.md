@@ -36,15 +36,17 @@
 - CMSのフロントエンドにはReactが使用されており、基本的には.tsxを使用して開発していく。
 - 通常、新たに開発したコンポーネントを検証するには、そのつどローカルデプロイを実行する必要があるが、フロントエンドに限っては、既に起動しているCMSのコンポーネントを借りることで、デプロイせずとも即座に変更点を確認することができる。(詳細はオリジン間リソース共有、CORSを参照。)
 
+<br>
+
 ### 準備
 1. デプロイが完了しているCMSを起動し、任意のLANに接続する。
 1. 開発環境のMacを同じLANに接続する。ここでMacのブラウザからCMSのアプリが開けるかを確認すると良い。
-1. `cts-sensor/greengrass/components/artifacts/com.chitose-bio.cms.Web`コンポーネントを開き、.envファイルを作成、以下を記述しローカルデプロイする。
+1. `cts-sensor/greengrass/components/artifacts/com.chitose-bio.cms.Web`コンポーネントを開き、.envファイルを作成、以下を記述しローカルデプロイする。<p>
     - これはCORSを許可するための環境変数である。現在のリポジトリには既に存在するかも知れないので、その場合は新規作成不要。
     ```
     CORS_ORIGINS=http://localhost:3001
     ```
-1. `cts-sensor/greengrass/components/frontend_cms`でCUIを開き、以下を実行する。
+1. `cts-sensor/greengrass/components/frontend_cms`でCUIを開き、以下を実行する。<p>
     - IPアドレスは実際のものに合わせる。「PORT=」のポート番号は、.envで許可した番号と同じである必要がある。
     ```
     REACT_APP_API_HOST=http://192.168.n.n:5000 PORT=3001 yarn start
