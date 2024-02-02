@@ -165,7 +165,7 @@ print("Hello, World!")
 - `AWS の認証情報を設定するために必要な情報が含まれている CSV ファイルをダウンロードします。`の部分は、アクセスキーおよびシークレットアクセスキーの取得を意味している。「ユーザー→ユーザー名→セキュリティ認証情報→アクセスキー」の順にクリックし、アクセスキーを手動で作成する必要がある。
 
 
-- 「Greengrass の Service Role を作成する」では、そのアカウントIDのAWS Greengrassが他のAWSサービス(S3やLambdaなど)にアクセスできるように権限設定をしている。具体的には、「Greengrass_ServiceRole」という名前のロールを作成し、ここに「AWSGreengrassResourceAccessRolePolicy」というポリシーを付与している。<p>
+- 「Greengrass の Service Role を作成する」では、そのアカウントIDのAWS Greengrassが他のAWSサービス(S3やLambdaなど)にアクセスできるように権限設定をしている。具体的には、「Greengrass_ServiceRole」という名前のロールを作成し、ここに「AWSGreengrassResourceAccessRolePolicy」というAWS公式ポリシーを付与している。このポリシーが具体的に何のサービスへのアクセスを許可しているかは、IAM → ポリシーで名前を検索し表示することで確認できる。<p>
     - ハンズオン終了後にロールを解除する場合は「AWS IoT→設定→ロールをデタッチ(最下部)」を選択する必要がある。ロールそのものを削除する必要性は不明だが、ハンズオンには削除する記述は無いので、一旦残したままでよい。
 
 
