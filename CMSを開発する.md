@@ -46,21 +46,26 @@
     ```
     CORS_ORIGINS=http://localhost:3001
     ```
+
+    <br>
+
 1. `cts-sensor/greengrass/components/frontend_cms`でCUIを開き、以下を実行する。<p>
-    - IPアドレスは実際のものに合わせる。「PORT=」のポート番号は、.envで許可した番号と同じである必要がある。
     ```
     REACT_APP_API_HOST=http://192.168.n.n:5000 PORT=3001 yarn start
     ```
+    - IPアドレスは実際のものに合わせる。「PORT=」のポート番号は、.envで許可した番号と同じである必要がある。
 1. ブラウザでCMSのアプリが起動すれば成功。稀にブラウザのキャッシュが原因でロード画面のまま変化しない場合があるので、その場合はプライベートウィンドウからアクセスするとよい。
 
 <br>
 <br>
 
 ### 開発
-- イメージとして、「設定」のタブに図のようなUIを作成する。
+「設定」のタブに図のようなUIを作成する。
+- 開発前<p>
+![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/7127020b-bba3-40b1-9db3-70bb387b099f)
 
-<ここに画像1>
+- 開発後<p>
+![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/5ef8e4c0-4cb1-44e9-b88f-95580a1a8848)
 
-<ここに画像2>
 
 
