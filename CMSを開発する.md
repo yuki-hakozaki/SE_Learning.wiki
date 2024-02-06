@@ -55,18 +55,14 @@
     REACT_APP_API_HOST=http://192.168.n.n:5000 PORT=3001 yarn start
     ```
     - IPアドレスはCMSが実際に示す番号に合わせる。「PORT=」のポート番号は、.envで許可した番号と同じである必要がある。
-
-    <br>
-
-1. ブラウザでCMSのアプリが起動すれば成功。ここで表示されているアプリは、「バックエンドはCMS本体のものが動いているが、フロントエンドはローカルのものが動いている」という状態にある。そのため、ローカルでReactのコードを編集すると、Reactの性質に従ってその変更が即座にWeb UI上でも反映される。
-    - 稀にブラウザのキャッシュが原因でロード画面のまま変化しない場合があるので、その場合はプライベートウィンドウからアクセスするとよい。
+1. ブラウザでCMSのアプリが起動すれば成功。稀にブラウザのキャッシュが原因でロード画面のまま変化しない場合があるので、その場合はプライベートウィンドウからアクセスするとよい。
 
 <br>
 <br>
 
 ### chakraUIについて
 - CMSのUIには、[chakraUI](https://chakra-ui.com/getting-started)というReactライブラリが使用されている。これは一言で言えば、「CSSを使用しなくても、直感的かつ簡単に画一的なスタイルを有するHTMLを作成できる」ライブラリである。<p>
-- 例として、以下の2つのコードを示す。<p>
+- 例として、以下の3つのコードを示す。<p>
     <details><summary>sample.html</summary><div>
 
     ```html
@@ -110,7 +106,29 @@
 
     <br>
 
-    <details><summary>sample.tsx</summary><div>
+    <details><summary>sample.tsx (chakraUIなし)</summary><div>
+
+    ```tsx
+    import React from 'react';
+
+    export const App = () => {
+    return (
+        <div style={{ margin: "20px", padding: "20px", border: "1px solid #E2E8F0", borderRadius: "8px" }}>
+        <p style={{ marginBottom: "20px" }}>サンプルテキスト</p>
+        <button style={{ backgroundColor: "#3182CE", color: "white", padding: "8px 16px", border: "none", borderRadius: "4px", cursor: "pointer" }}>
+            ボタン
+        </button>
+        </div>
+    );
+    }
+
+    export default App;
+    ```
+    </div></details>
+
+    <br>
+
+    <details><summary>sample.tsx (chakraUIあり)</summary><div>
 
     ```tsx
     import React from 'react';
@@ -125,13 +143,12 @@
     )}
 
     export default App;
-
     ```
     </div></details>
 
-    <br>
+    <br>    
 
-- 上記2つのコードそれぞれを[HTMLのプレイグラウンド](https://seleniumbase.io/w3schools/)と[chakraUIのプレイグラウンド](https://play.chakra-ui.com/playground?code=)に貼り付けてシミュレートすると、両者はほとんど同じUIを表示する。しかし、見ての通りchakraUIを使用する方が大幅にコードがシンプル化されているため、Reactでフロントエンドを開発する際に便利である。
+- 上記3つのコードそれぞれを[HTMLのプレイグラウンド](https://seleniumbase.io/w3schools/)および[chakraUIのプレイグラウンド](https://play.chakra-ui.com/playground?code=)に貼り付けてシミュレートすると、全て同じUIを表示する。しかし、chakraUIを使用した.tsxコードが最もシンプルであることが分かる。このように、Reactでフロントエンドを開発する際にchakraUIは便利である。
 - 一方で、chakraUIのマークアップをHTMLにそのまま使用することはできず、React内でのみ使用可能なため、その点は注意が必要である。
 
 <br>
