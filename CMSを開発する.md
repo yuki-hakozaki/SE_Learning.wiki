@@ -20,7 +20,8 @@
 <p>
 
 - CMSv1
-    - 今回は「feature/cmsunite」ブランチのコンポーネントをインストールしたものを使用する。
+    - 今回は「feature/cmsunite」ブランチ、かつハッシュ値が「4bf84ba...」であるコンポーネントをインストールしたものを使用する。これはセンサーテスト実装直前のコミットである。
+    - `cts-sensor`リポジトリをクローンし、`git switch feature/cmsunite`でブランチを切り替え、`git switch --detach 4bf84ba`でコミットを表示し、これをCMSにインストールする。
 
 <br>
 
@@ -34,7 +35,7 @@
 
 ## フロントエンド開発
 - CMSのフロントエンドにはReactが使用されており、基本的には.tsxを使用して開発していく。
-- 通常、新たに開発したコンポーネントを検証するには、そのつどローカルデプロイを実行する必要があるが、フロントエンドに限っては、既に起動しているCMSのコンポーネントを借りることで、デプロイせずとも即座に変更点を確認することができる。(詳細はオリジン間リソース共有、CORSを参照。)
+- 通常、新たに開発したコンポーネントを検証するには、そのつどローカルデプロイを実行する必要があるが、フロントエンドに限っては、既に起動しているCMSのコンポーネントを借りることで、デプロイせずとも即座に変更点を確認することができる。(詳細は[オリジン間リソース共有、CORS](https://zenn.dev/syo_yamamoto/articles/445ce152f05b02)を参照。)
 
 <br>
 
@@ -42,7 +43,7 @@
 1. デプロイが完了しているCMSを起動し、任意のLANに接続する。
 1. 開発環境のMacを同じLANに接続する。ここでMacのブラウザからCMSのアプリが開けるかを確認すると良い。
 1. `cts-sensor/greengrass/components/artifacts/com.chitose-bio.cms.Web`コンポーネントを開き、.envファイルを作成、以下を記述しローカルデプロイする。<p>
-    - これはCORSを許可するための環境変数である。現在のリポジトリには既に存在するかも知れないので、その場合は新規作成不要。
+    - これはCORSを許可するための環境変数である。
     ```
     CORS_ORIGINS=http://localhost:3001
     ```
@@ -53,19 +54,321 @@
     ```
     REACT_APP_API_HOST=http://192.168.n.n:5000 PORT=3001 yarn start
     ```
-    - IPアドレスは実際のものに合わせる。「PORT=」のポート番号は、.envで許可した番号と同じである必要がある。
+    - IPアドレスはCMSが実際に示す番号に合わせる。「PORT=」のポート番号は、.envで許可した番号と同じである必要がある。
 1. ブラウザでCMSのアプリが起動すれば成功。稀にブラウザのキャッシュが原因でロード画面のまま変化しない場合があるので、その場合はプライベートウィンドウからアクセスするとよい。
 
 <br>
 <br>
 
+### chakraUIについて
+- CMSのUIには、[chakraUI](https://chakra-ui.com/getting-started)というReactライブラリが使用されている。これは一言で言えば、「CSSを使用しなくても、直感的かつ簡単に画一的なスタイルを有するHTMLを作成できる」ライブラリである。<p>
+- 例として、以下の2つのコードを示す。<p>
+    <details><summary>sample.html</summary><div>
+
+    ```html
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Simple UI Example</title>
+        <style>
+        .container {
+            margin: 20px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+        .button {
+            background-color: blue;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .text {
+            margin-bottom: 20px;
+        }
+        </style>
+        </head>
+        <body>
+
+        <div class="container">
+        <div class="text">サンプルテキスト</div>
+        <button class="button">ボタン</button>
+        </div>
+
+        </body>
+        </html>
+    ```
+    </div></details>
+
+    <br>
+
+    <details><summary>sample.tsx</summary><div>
+
+    ```tsx
+    import React from 'react';
+    import { Box, Button, Text } from '@chakra-ui/react';
+
+    export const App = () => {
+    return (
+        <Box margin="20px" padding="20px" border="1px" borderColor="gray.200" borderRadius="8px">
+        <Text marginBottom="20px">サンプルテキスト</Text>
+        <Button colorScheme="blue">ボタン</Button>
+        </Box>
+    )}
+
+    export default App;
+
+    ```
+    </div></details>
+
+    <br>
+
+- 上記2つのコードそれぞれを[HTMLのプレイグラウンド](https://seleniumbase.io/w3schools/)と[chakraUIのプレイグラウンド](https://play.chakra-ui.com/playground?code=)に貼り付けてシミュレートすると、両者はほとんど同じUIを表示する。しかし、見ての通りchakraUIを使用する方が大幅にコードがシンプル化されているため、Reactでフロントエンドを開発する際に便利である。
+- 一方で、chakraUIのマークアップをHTMLにそのまま使用することはできず、React内でのみ使用可能なため、その点は注意が必要である。
+
+<br>
+<br>
+
 ### 開発
-「設定」のタブに図のようなUIを作成する。
-- 開発前<p>
-![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/7127020b-bba3-40b1-9db3-70bb387b099f)
+1. 「設定」のタブに図のようなUIを作成する。
+    - 開発前<p>
+    ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/7127020b-bba3-40b1-9db3-70bb387b099f)
 
-- 開発後<p>
-![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/5ef8e4c0-4cb1-44e9-b88f-95580a1a8848)
+    - 開発後(イメージ)<p>
+    ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/5ef8e4c0-4cb1-44e9-b88f-95580a1a8848)
+
+1. `/cts-sensor/greengrass/components/frontend_cms/src/components/pages/Settings/Settings.tsx`を開き、コードを編集する。
+
+    <details><summary>編集前のコード</summary><div>
+
+    ```tsx
+    import { Box, Container, Flex } from "@chakra-ui/react";
+    import React from "react";
+    import { Card } from "../../atoms/Card";
+    import { MainTemplate } from "../../templates/MainTemplate";
+    import { Routes, Route, Link, useLocation } from "react-router-dom";
+    import { SoftwareUpdate } from "./SoftwareUpdate/SoftwareUpdate";
+    import { SwitchMode } from "./SwitchMode/SwitchMode";
+
+    type Props = {};
+
+    const NAVI = [
+    {
+        label: "ソフトウェアの更新",
+        to: "/settings/software_update",
+    },
+    {
+        label: "計測モードの切替",
+        to: "/settings/switch_mode",
+    },
+    ];
+
+    export const Settings: React.FC<Props> = (props) => {
+    const location = useLocation();
+    console.log(location.pathname);
+    return (
+        <MainTemplate>
+        <Box p="4">
+            <Container maxW="container.xl">
+            <Flex>
+                {/* メニューが必要になったら使用する */}
+                <Box width="300px">
+                <Box
+                    backgroundColor="white"
+                    boxShadow="base"
+                    rounded="md"
+                    py="2"
+                    px="2"
+                >
+                    {NAVI.map((navi, index) => (
+                    <Link key={navi.to} to={navi.to}>
+                        <Box
+                        px="4"
+                        py="4"
+                        borderTop={index === 0 ? 0 : "1px"}
+                        borderColor="gray.200"
+                        backgroundColor={
+                            navi.to === location.pathname ? "gray.50" : "inherit"
+                        }
+                        fontWeight={
+                            navi.to === location.pathname ? "bold" : "normal"
+                        }
+                        >
+                        {navi.label}
+                        </Box>
+                    </Link>
+                    ))}
+                </Box>
+                </Box>
+                <Box flex="1" ml="8">
+                <Card>
+                    <Routes>
+                    <Route path="/software_update" element={<SoftwareUpdate />} />
+                    <Route path="/switch_mode" element={<SwitchMode />} />
+                    <Route path="/" element={<SoftwareUpdate />} />
+                    </Routes>
+                </Card>
+                </Box>
+            </Flex>
+            </Container>
+        </Box>
+        </MainTemplate>
+    );
+    };
+
+    ```
+    </div></details>
+
+    <br>
+
+    <details><summary>編集後のコード</summary><div>
+
+    ```tsx
+    import { Box, Container, Flex } from "@chakra-ui/react";
+    import React from "react";
+    import { Card } from "../../atoms/Card";
+    import { MainTemplate } from "../../templates/MainTemplate";
+    import { Routes, Route, Link, useLocation } from "react-router-dom";
+    import { SoftwareUpdate } from "./SoftwareUpdate/SoftwareUpdate";
+    import { SwitchMode } from "./SwitchMode/SwitchMode";
+    import { CheckRGB } from "./CheckRGB/CheckRGB"; // 新しいモジュールをインポートする。この時点ではまだ存在しない。
+
+    type Props = {};
+
+    const NAVI = [
+    {
+        label: "ソフトウェアの更新",
+        to: "/settings/software_update",
+    },
+    {
+        label: "実行モードの切替",
+        to: "/settings/switch_mode",
+    },
+    {
+        label: "RGBセンサーの点灯テスト",　// 項目を追加。これにより左端の選択項目が増える。
+        to: "/settings/check_rgb",     // 選択項目をクリックした際のURL
+    },
+    ];
+
+    export const Settings: React.FC<Props> = (props) => {
+    const location = useLocation();
+    return (
+        <MainTemplate>
+        <Box p="4">
+            <Container maxW="container.xl">
+            <Flex>
+                {/* メニューが必要になったら使用する */}
+                <Box width="300px">
+                <Box
+                    backgroundColor="white"
+                    boxShadow="base"
+                    rounded="md"
+                    py="2"
+                    px="2"
+                >
+                    {NAVI.map((navi, index) => {
+                    const isCurrrent =
+                        navi.to === location.pathname ||
+                        (location.pathname.match(`^/settings/?$`) && index === 0);
+                    return (
+                        <Link key={navi.to} to={navi.to}>
+                        <Box
+                            px="4"
+                            py="4"
+                            borderTop={index === 0 ? 0 : "1px"}
+                            borderColor="gray.200"
+                            backgroundColor={isCurrrent ? "gray.50" : "inherit"}
+                            fontWeight={isCurrrent ? "bold" : "normal"}
+                        >
+                            {navi.label}
+                        </Box>
+                        </Link>
+                    );
+                    })}
+                </Box>
+                </Box>
+                <Box flex="1" ml="8">
+                <Card>
+                    <Routes>
+                    <Route path="/software_update" element={<SoftwareUpdate />} />
+                    <Route path="/switch_mode" element={<SwitchMode />} />
+                    <Route path="/check_rgb" element={<CheckRGB />} />
+                    /* check_rgbのURLを開くと、CheckRGB.tsxモジュールを読み込むよう追記 */
+                    <Route path="/" element={<SoftwareUpdate />} />
+                    </Routes>
+                </Card>
+                </Box>
+            </Flex>
+            </Container>
+        </Box>
+        </MainTemplate>
+    );
+    };
+    ```
+    </div></details>
+
+    <br>
+
+1. 次に、「Settings.tsx」と同じ階層に「CheckRGB」というフォルダーを作り、中に「CheckRGB.tsx」を作成する。
+
+    <details><summary>CheckRGB.tsx</summary><div>
+
+    ```tsx
+    import React from "react";
+    import { useMutation } from "react-query";
+    import { Heading, HStack, Text, Switch } from "@chakra-ui/react";
+    import { client } from "../../../../libs/api-client";
+
+    export const CheckRGB: React.FC = () => {
+    const toggleSensorMutation = useMutation((sensorState: boolean) => {
+        const endpoint = sensorState
+        ? "/api/sensors/rgb_light_on"
+        : "/api/sensors/rgb_light_off";
+        return client.post(endpoint);
+    });
+    //　sensorStateがTrueの時はrgb_light_on, Falseの時はrgb_light_offへPOSTリクエストを送る。
+
+    const handleToggle = (event: React.ChangeEvent<HTMLInputElement>) => {
+        toggleSensorMutation.mutate(event.target.checked);
+    };
+    //　toggleSensorMutationのブール値を反転させる。
+
+    return (
+        <div>
+        <Heading as="h2" size="md" pb="2" mb="4" borderBottomWidth="1px">
+            RGBセンサーの点灯テスト
+        </Heading>
+        <HStack spacing="120px">
+            <Text fontSize="16px">
+            右のスイッチをオンにすると、接続されているRGBセンサーが点灯します。
+            <br />
+            うまく点灯しない場合は、センサーとケーブルの接続状況を再確認してください。
+            </Text>
+            <Switch onChange={handleToggle} />
+            <!--　スイッチを操作すると、handleToggle関数を呼び出す。 -->
+        </HStack>
+        </div>
+    );
+    };
+    ```
+    </div></details>
+
+    <br>
 
 
+1. 「localhost:3001」を開いているブラウザから、CMSの設定タブを表示する。<p>
+    - 左端の選択項目に「RGBセンサーの点灯テスト」という項目が増えており、それをクリックしてテキスト、スイッチが表示されればフロントエンドの開発は完了。
+    - フロントエンドのみなので、この時点でスイッチを押しても当然何も起こらない。
 
+    <p>
+
+    <img width="1000" alt="スクリーンショット 2024-02-05 15 59 16" src="https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/5fd9ea60-6721-4458-b698-de95c6a27aef">
+
+<br>
+<br>
+
+## バックエンド開発
