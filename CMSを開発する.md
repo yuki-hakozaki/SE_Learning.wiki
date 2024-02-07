@@ -393,3 +393,104 @@
 <br>
 
 ## バックエンド開発
+- CMSのバックエンドには、pythonのflaskが主に使用されている。
+- バックエンドの動作検証には、毎回のローカルデプロイが必要となる。
+- 加えて、「pubsub」という仕組みによって、各コンポーネントが疎結合している設計となっている。
+
+<br>
+<br>
+
+### pubsubについて
+- pubsubの正しい定義と解説は他のドキュメントに譲る。([参考サイト1](https://future-architect.github.io/articles/20230613a/)、[参考サイト2](https://laboratory.kiyono-co.jp/69/gcp/))、
+- pubsubを簡単に説明すると、「複数の処理を緩やかに連携させつつ、連続的、または同時に実行するための手法」と考えることができる。
+
+    <details><summary>pubsubの概念を示すデモコード</summary><div>
+
+    ```python
+    class PubSub:
+        def __init__(self):
+            self.subscribers = dict()
+            # 空の辞書　self.subscribersを作成
+
+        def subscribe(self, topic, callback):
+        # トピックと関数を紐づける(サブスクライブする)処理
+            if topic not in self.subscribers:
+                self.subscribers[topic] = []
+            self.subscribers[topic].append(callback)
+            # 辞書が空だった場合、self.subscribersにtopic名をキーにした空のリストを作成
+            # そのリストに、引数から与えられるcallback関数を追加
+
+        def publish(self, topic, message=None):
+            for callback in self.subscribers.get(topic, []):
+                callback(message)
+            # topicに紐づくcallback関数を全て取得し、引数messageを与えて実行する処理
+            # ここではメッセージが発行されたかどうかが重要なので、messageの内容自体は空でもよい
+            # 指定したtopicが存在しない場合は空のリスト[]を返す
+            
+
+    # デモメソッド:足し算
+    def calculate_addition(message):
+        result = 10 + 5 + 0
+        print(f"Addition result: {result}")
+
+    # デモメソッド:引き算
+    def calculate_subtraction(message):
+        result = 10 - 5 - 0
+        print(f"Subtraction result: {result}")
+
+    # デモメソッド:掛け算
+    def calculate_multiplication(message):
+        result = 10 * 5 * 0
+        print(f"Multiplication result: {result}")
+
+    # PubSubシステムのインスタンスを作成
+    pubsub = PubSub()
+
+    # トピック名を指定し、それに対するサブスクライバーとして2つのデモメソッドを登録
+    pubsub.subscribe("calculation_topic", calculate_addition)
+    pubsub.subscribe("calculation_topic", calculate_subtraction)
+    pubsub.subscribe("calculation_topic", calculate_multiplication)
+
+    # トピックに空のメッセージをパブリッシュして、トピックに紐づくメソッドをトリガー
+    pubsub.publish("calculation_topic")
+    ```
+    </div></details>
+
+    <br>
+
+- デモコードでは、「calculation_topic」のパブリッシュがトリガーとなり、3つの計算メソッドが実行される。実際のアプリケーションでは、この計算メソッドが各種サービスを提供する機能にあたる。
+- メッセージを送る側は、「メッセージを送る」以上の動作には関与せず、またメッセージを受け取る側は「メッセージを受け取る」以上の動作を期待していない。これにより、各機能が疎に連携する仕組みが実現し、仮にどこかのサービスで局所的なエラーが発生したとしても、それによりシステム全体がダウンするという可能性が低くなる。
+- 下記のコードのように、pubsubを使わずにメソッドを直接呼び出す場合、各コードが密に連携してしまう。この状態でエラーハンドリングが適切に実装されていない場合、その例外が呼び出し元のコードに波及し、システム全体がダウンするリスクが高まる。
+
+    <details><summary>pubsubを使わないコードの例</summary><div>
+
+    ```python
+    # デモメソッド:足し算
+    def calculate_addition():
+        result = 10 + 5
+        print(f"Addition result: {result}")
+
+    # デモメソッド:引き算
+    def calculate_subtraction():
+        result = 10 - 5
+        print(f"Subtraction result: {result}")
+
+    # デモメソッド:掛け算
+    def calculate_multiplication():
+        result = 10 * 5
+        print(f"Multiplication result: {result}")
+
+    # すべての計算メソッドを直接実行するメイン関数
+    def execute_calculations():
+        calculate_addition()
+        calculate_subtraction()
+        calculate_multiplication()
+
+    # メイン関数を実行して、すべての計算メソッドをトリガー
+    execute_calculations()
+    ```
+    </div></details>
+
+    <br>
+
+- なお上記のデモコードでは、pubsubの定義、実際のメソッド、サブスクライブ操作、パブリッシュ操作が1つのコードに収まっているが、CMSではそれぞれ分別して開発されている。
