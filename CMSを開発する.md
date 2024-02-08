@@ -447,7 +447,7 @@
     # PubSubシステムのインスタンスを作成
     pubsub = PubSub()
 
-    # トピック名を指定し、それに対するサブスクライバーとして2つのデモメソッドを登録
+    # トピック名を指定し、それに対するサブスクライバーとして3つのデモメソッドを登録
     pubsub.subscribe("calculation_topic", calculate_addition)
     pubsub.subscribe("calculation_topic", calculate_subtraction)
     pubsub.subscribe("calculation_topic", calculate_multiplication)
