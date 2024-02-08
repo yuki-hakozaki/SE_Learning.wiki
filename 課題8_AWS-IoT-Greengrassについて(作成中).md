@@ -283,5 +283,11 @@ cd /home/ubuntu/environment/GreengrassCore/recipes && aws greengrassv2 create-co
 <br>
 <br>
 
+## 作成中のメモ
+
 ローカルMQTTブローカーのセクションは、原因不明のエラーにより実行不可。
 - 具体的にはmosquitto クライアントのインストールとCA 証明書の取得までは実行できたが、「トピックのサブスクライブ」以下のコマンドを実行すると「Error: A TLS error occurred.」のエラーが発生。ポリシー権限の不足か、または京大環境との相性の問題か？原因を調査中。
+
+<br>
+
+最低限CMSを扱う上で理解しておくべきラインを四方さんに尋ねて、そこまで書いた後に片付け(ユーザーやCloud9の削除)手順を書いて完成というイメージ。
