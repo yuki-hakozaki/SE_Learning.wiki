@@ -602,6 +602,7 @@
 
 1. `cts-sensor/greengrass/components/artifacts/com.chitose-bio.cms.Web/controllers/api/sensors.py`を開く。
     - sensors.pyは、各種センサー機能をトリガーするAPIエンドポイントをまとめたファイルである。
+    - ここでは、各エンドポイントにリクエストが送られると、指定したトピックにメッセージを送る。つまりpubsubにおけるパブリッシャーの機能が記述されている。
     - フロントエンド側で、スイッチの状態により`/api/sensors/rgb_light_on`と`/api/sensors/rgb_light_off`にPOSTリクエストを送る仕組みを作成したので、それを受ける側の仕組みをここに作成する。
     - sensors.pyの末尾に以下を追記する。
 
@@ -751,3 +752,19 @@
     subscribes.check_light_off.subscribe()
     # subscribes.change_display_gain.subscribe(sensor)の下あたりに挿入するとよい。
     ```
+    - rgb_sensor_main.pyは、デプロイ後にレシピファイルによって自動で起動するように指定されているので、これまでに作成したRGBテスト機能も自動で起動する。
+    - これにより、バックエンド側の実装が完了した。
+
+<br>
+<br>
+
+## デプロイ
+
+- すべての変更を保存し、ローカルデプロイを実行する。デプロイ完了後、CMSのアプリを起動する。
+    ```
+    再掲：ローカルデプロイは、cts-sensor/greengrassディレクトリで、以下のコマンドを実行する。
+
+    python -m deploy cmsunite local merge --host={ip_addr} --password={cms_admin_password} --profile={aws_profile}
+    ```
+- RGBセンサーをCMSに接続し、通常の手順に従って「センサーを読み込み」ボタンを押してRGBセンサーを読み込む。
+- 「設定」タブから「RGBセンサーの点灯テスト」を選択し、スイッチを切り替える。RGBセンサーが点灯したら、実装完了。
