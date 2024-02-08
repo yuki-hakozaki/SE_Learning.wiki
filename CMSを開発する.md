@@ -20,8 +20,8 @@
 <p>
 
 - CMSv1
-    - 今回は「feature/cmsunite」ブランチ、かつハッシュ値が「4bf84ba...」であるコンポーネントをインストールしたものを使用する。これはセンサーテスト実装直前のコミットである。
-    - `cts-sensor`リポジトリをクローンし、`git switch feature/cmsunite`でブランチを切り替え、`git switch --detach 4bf84ba`でコミットを表示し、これをCMSにインストールする。
+    - 今回は「feature/cmsunite」ブランチ、かつハッシュ値が「0ae7270...」であるコンポーネントをインストールしたものを使用する。これはセンサーテスト実装直前のコミットである。
+    - `cts-sensor`リポジトリをクローンし、`git switch feature/cmsunite`でブランチを切り替え、`git switch --detach 0ae7270`でコミットを表示し、これをCMSにインストールする。
 
 <br>
 
@@ -383,6 +383,7 @@
 
 1. 「localhost:3001」を開いているブラウザから、CMSの設定タブを表示する。<p>
     - 左端の選択項目に「RGBセンサーの点灯テスト」という項目が増えており、それをクリックしてテキスト、スイッチが表示されればフロントエンドの開発は完了。
+    - スイッチをオンにすると`/api/sensors/rgb_light_on`に、オフにすると`/api/sensors/rgb_light_off`にPOSTリクエストを送る。
     - フロントエンドのみなので、この時点でスイッチを押しても当然何も起こらない。
 
     <p>
@@ -460,7 +461,7 @@
 
 - デモコードでは、「calculation_topic」のパブリッシュがトリガーとなり、3つの計算メソッドが実行される。実際のアプリケーションでは、この計算メソッドが各種サービスを提供する機能にあたる。
 - メッセージを送る側は、「メッセージを送る」以上の動作には関与せず、またメッセージを受け取る側は「メッセージを受け取る」以上の動作を期待していない。これにより、各機能が疎に連携する仕組みが実現し、仮にどこかのサービスで局所的なエラーが発生したとしても、それによりシステム全体がダウンするという可能性が低くなる。
-- 下記のコードのように、pubsubを使わずにメソッドを直接呼び出す場合、各コードが密に連携してしまう。この状態でエラーハンドリングが適切に実装されていない場合、その例外が呼び出し元のコードに波及し、システム全体がダウンするリスクが高まる。
+- 下記のコードのように、pubsubを使わずにメソッドを直接呼び出す場合、各コードが密に連携してしまう。この状態で、各サービス内でエラーハンドリングが適切に実装されていない場合、その例外が呼び出し元のコードに波及し、システム全体がダウンするリスクが高まる。
 
     <details><summary>pubsubを使わないコードの例</summary><div>
 
@@ -500,8 +501,253 @@
 
 ### 開発
 - バックエンドで想定される流れは以下の通り。<p>
-    - RGBセンサー点灯に使用する新しいトピックを作成する。(本来、トピックを作成するという概念はないが、CMSでは設計上のルールを設けている。)
+    - RGBセンサー点灯に使用する新しいトピックを作成する。
+        - 本来、トピックを作成するという概念はないが、CMSでは設計上のルールとして各トピックを環境変数として設定している。<p>
     - RGBセンサーを点灯・消灯させるコードを作成する。
     - フロントエンドからのリクエストを受ける、APIエンドポイントを作成する。
     - エンドポイントへのリクエストをトリガーとして、トピックのメッセージを発行する仕組みを作成する。
     - トピックをサブスクライブし、RGBセンサーの点灯・消灯メソッドを呼び出す仕組みを作成する。
+
+<br>
+<br>
+
+1. `cts-sensor/greengrass/components/common_cms/constants/local_topics.py`を開き、トピックとして末尾に以下を追記する。
+    ```python
+    CMD_RGB_LIGHT_CHECK_ON = "cmd/cms/web/rgb/light_on"
+    CMD_RGB_LIGHT_CHECK_OFF = "cmd/cms/web/rgb/light_off"
+    ```
+    - トピックの作成規則は以下に従う。
+        - cmd/{package}/{component}/{target}/{action} <p>
+            - package: パッケージ名。現状はcmsかcmsrgb。
+            - component: メッセージの発行元のコンポーネント。今回は「com.chitose-bio.cms.Web」から発行するので、webとなっている。
+            - target: メッセージの送信先のコンポーネント。今回は「com.chitose-bio.cms.RGBSensor」で受けるので、rgbとなっている。
+            - action: 実行操作。ここではlight_onかlight_offになっている。
+        - 左側の変数名は、分かりやすい範囲で自由に記述する。
+        - なお、トピックそのものは単なる文字列でしかなく、本来は何らかの意味を持つ必要はない(極論、"abcdefg"などでも機能はする)。pubsubが動作する上で重要なのは、そのトピック=文字列を、パブリッシャーとサブスクライバーの間で共有していることである。
+
+    <br>
+    <br>
+
+1. `cts-sensor/greengrass/components/artifacts/com.chitose-bio.cms.RGBSensor`を開き、「rgb_check.py」というファイルを作成する。
+    - このアーティファクトディレクトリは、RGBセンサーの機能提供に関するコードが格納されている。
+    - rgb_check.pyには、以下を記述する。
+    <details><summary>rgb_check.py</summary><div>
+
+    ```python
+    import time
+    import serial
+    import configparser
+    import common_cms.constants
+    import logging
+    from enum import Enum
+
+    # 定数定義
+    BAUD_RATE = 500000
+
+    # 光源の強度
+    LIGHT_INTENSITY_ON = 70
+    LIGHT_INTENSITY_OFF = 0
+    GAIN_MODE = "0"
+
+
+    class LightState(Enum):
+        ON = 1
+        OFF = 0
+
+
+    def change_light_state(state: LightState):
+        config = configparser.ConfigParser()
+        config.read(common_cms.constants.devices.RGB_SENSOR_CONFIG_FILE)
+        value = config[common_cms.constants.devices.RGB_SENSOR_CONFIG_SECTION][
+            common_cms.constants.devices.DEVICE_CONFIG_KEY_INTERFACE
+        ]
+        # いくつかの環境変数を経由し、RGBセンサーが接続しているUSBポート番号を取得してvalueに代入している。
+        # ポート番号は、CMS本体内の/cms/devices/rgb.confに記されている。これはRGB含め、いくつかのセンサーを読み込んだ順番によってUSB0〜USB3の間で変化する。
+
+        usb_port_name = "/dev/tty" + value
+        # CMS本体の/devにあるシリアルデバイスとの接続を行うファイルを読み込む
+
+        light_intensity = (
+            LIGHT_INTENSITY_ON if state == LightState.ON else LIGHT_INTENSITY_OFF
+        )
+        # change_light_stateを呼び出す時の引数LightStateがONかOFFかによって、光源の強度を変える
+
+        sensor_serial = None
+        # sensor_serialの初期化
+
+        try:
+            sensor_serial = serial.Serial(usb_port_name, BAUD_RATE)
+            # シリアル通信を行うための構文
+            time.sleep(2)
+            command = f"S,{light_intensity},{GAIN_MODE},\r".encode("utf-8")
+            # センサーにコマンドを送るための構文
+            sensor_serial.write(command)
+            # センサーに書き込み
+            time.sleep(0.5)
+            response = sensor_serial.read(3).decode("utf-8")
+            return response.startswith("OK")
+
+        except Exception as e:
+            logging.error(f"センサーの接続に失敗しました: {e}")
+            raise
+        finally:
+            if sensor_serial:
+                sensor_serial.close()
+
+    ```
+    </div></details>
+
+    <br>
+    <br>
+
+1. `cts-sensor/greengrass/components/artifacts/com.chitose-bio.cms.Web/controllers/api/sensors.py`を開く。
+    - sensors.pyは、各種センサー機能をトリガーするAPIエンドポイントをまとめたファイルである。
+    - フロントエンド側で、スイッチの状態により`/api/sensors/rgb_light_on`と`/api/sensors/rgb_light_off`にPOSTリクエストを送る仕組みを作成したので、それを受ける側の仕組みをここに作成する。
+    - sensors.pyの末尾に以下を追記する。
+
+    ```python
+    @bp.route("/rgb_light_on", methods=["POST"])
+    def api_sensors_rgb_light_on():
+        common.pubsub.publish_message(
+            common_cms.constants.local_topics.CMD_RGB_LIGHT_CHECK_ON, {}
+        )
+        return jsonify({"result": True})
+
+
+    @bp.route("/rgb_light_off", methods=["POST"])
+    def api_sensors_rgb_light_off():
+        common.pubsub.publish_message(
+            common_cms.constants.local_topics.CMD_RGB_LIGHT_CHECK_OFF, {}
+        )
+        return jsonify({"result": True})
+    ```
+
+    <br>
+
+    - flaskでURLのルーティングを行う場合は、通常`@app.route("/endpointURL", methods=["POST"])`という構文を使用する。しかし、sensors.pyにはインポート文の直下に以下のような変数が定義されている。
+
+    ```python
+    bp = Blueprint("sensors", __name__, url_prefix="/api/sensors")
+
+    # ”変数名”(bpでなくてもよい) = Blueprint("識別名",__name__, url_prefix="URLの接頭辞")　という記述ルール
+    ```
+    - このため、「app.route」の代わりに「bp.route」と入力すると、その先でルーティングされたURLの先頭に、自動的に`url_prefix`で指定したURLが挿入されるようになる。
+    - 上記の例で言えば、`@bp.route("/rgb_light_on", methods=["POST"])`は、実際には`/api/sensors/rgb_light_on`に対するルーティングを行なっていることになる。
+
+    <br>
+    
+    - `/api/sensors/rgb_light_on`にリクエストが渡されると、`api_sensors_rgb_light_on`関数が実行される。これはcommon.pubsubモジュールの`publish_message`関数を呼び出し、1.で作成したトピック`CMD_RGB_LIGHT_CHECK_ON`に対して空のメッセージを発行している。つまり、この仕組みがpubsubにおける「パブリッシャー」の役割を果たす。
+    - `api_sensors_rgb_light_off`についても同様のことが起こる。
+    - CMSにおけるpubsubは、「メッセージが発行された」という情報そのものをトリガーとしているので、メッセージ内容は空でもよい。
+    
+    <br>
+    <br>
+
+1. `cts-sensor/greengrass/components/artifacts/com.chitose-bio.cms.RGBSensor/subscribes`を開き、「check_light_on.py」および「check_light_off.py」を作成する。
+    - このディレクトリには、RGBセンサーの機能に関するpubsubサブスクライバーの設定が記述されている。
+    - check_light_on.pyには、以下を記述する。
+
+    <details><summary>check_light_on.py</summary><div>
+
+    ```python
+    import awsiot.greengrasscoreipc.client as client
+    from awsiot.greengrasscoreipc.model import SubscriptionResponseMessage
+    import logging
+    import common_cms.constants
+    import common.pubsub
+    from rgb_check import change_light_state, LightState
+
+    logger = logging.getLogger(__name__)
+
+
+    class StreamHandler(client.SubscribeToTopicStreamHandler):
+        def __init__(self):
+            super().__init__()
+
+        def on_stream_event(self, event: SubscriptionResponseMessage) -> None:
+            logger.debug("on_stream_event")
+            change_light_state(LightState.ON)
+
+        def on_stream_error(self, error: Exception) -> bool:
+            logger.error("on_stream_error")
+            logger.error(error, exc_info=True)
+            return False
+
+        def on_stream_closed(self) -> None:
+            logging.debug("{}.on_stream_closed")
+
+
+    def subscribe():
+        handler = StreamHandler()
+        return common.pubsub.subscribe(
+            topic=common_cms.constants.local_topics.CMD_RGB_LIGHT_CHECK_ON,
+            handler=handler,
+        )
+
+    ```
+    </div></details>
+
+    - 初めに`StreamHandler`クラスを定義している。その中の`on_stream_event`メソッドにより、2.で作成した`rgb_check.py`の`change_light_state`メソッドが、引数`LightState.ON`で呼び出されている。<p>
+    - `subscribe`関数では、`CMD_RGB_LIGHT_CHECK_ON`トピックをサブスクライブし、メッセージを待ち受ける。トピックにメッセージが送られると、インスタンス化した`StreamHandler`クラスのメソッドが実行される。<p>
+    - 同様に、check_light_off.pyに以下を記述する。
+
+    <details><summary>check_light_off.py</summary><div>
+
+    ```python
+    import awsiot.greengrasscoreipc.client as client
+    from awsiot.greengrasscoreipc.model import SubscriptionResponseMessage
+    import logging
+    import common_cms.constants
+    import common.pubsub
+    from rgb_check import change_light_state, LightState
+
+    logger = logging.getLogger(__name__)
+
+
+    class StreamHandler(client.SubscribeToTopicStreamHandler):
+        def __init__(self):
+            super().__init__()
+
+        def on_stream_event(self, event: SubscriptionResponseMessage) -> None:
+            logger.debug("on_stream_event")
+            change_light_state(LightState.OFF)
+
+        def on_stream_error(self, error: Exception) -> bool:
+            logger.error("on_stream_error")
+            logger.error(error, exc_info=True)
+            return False
+
+        def on_stream_closed(self) -> None:
+            logging.debug("{}.on_stream_closed")
+
+
+    def subscribe():
+        handler = StreamHandler()
+        return common.pubsub.subscribe(
+            topic=common_cms.constants.local_topics.CMD_RGB_LIGHT_CHECK_OFF,
+            handler=handler,
+        )
+    ```
+    </div></details>
+
+    <br>
+
+    - パブリッシャーやサブスクライバーの機能は、「AWS IoT Device SDK v2」の「[awsiot.greengrasscoreipc](https://aws.github.io/aws-iot-device-sdk-python-v2/awsiot/greengrasscoreipc.html)」というモジュールによって提供されている。(ドキュメントが英語かつ膨大なので、全くまとめきれていない)
+
+    <br>
+    <br>
+
+1. `cts-sensor/greengrass/components/artifacts/com.chitose-bio.cms.RGBSensor/rgb_sensor_main.py`を編集する。
+    - このファイルは、RGBセンサーに関連する機能全般を管理している。
+    - まず4.で作成したサブスクライバーである「check_light_on.py」および「check_light_off.py」をインポートする。
+    ```python
+    import subscribes.check_light_on
+    import subscribes.check_light_off
+    # 上記二行を、rgb_sensor_main.pyのインポート文が列挙してあるブロックのどこかに挿入する。
+    ```
+    - 次に、サブスクライバーを起動するための行を追加する。
+    ```python
+    subscribes.check_light_on.subscribe()
+    subscribes.check_light_off.subscribe()
+    # subscribes.change_display_gain.subscribe(sensor)の下あたりに挿入するとよい。
+    ```
