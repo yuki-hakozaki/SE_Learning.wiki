@@ -93,7 +93,7 @@
     ansible-galaxy install -r /cts-sensor/setup/device/ansible/requirements.yml
     ```
     <br><br>
-1. Homebrewを用いてnodenvをインストールする。nodenvはNode.jsのバージョン管理ツールである。(CMSのフロントエンド開発に使用するので、単にローカルデプロイを実行する場合は不要)
+1. Homebrewを用いてnodenvをインストールする。nodenvはNode.jsのバージョン管理ツールである。(CMSのフロントエンド開発に使用するので、単にデプロイ作業を実行する場合は不要)
     ```
     brew install nodenv
     ```
