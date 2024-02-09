@@ -190,6 +190,12 @@
 1. CMSにキーボード、マウス、ディスプレイを接続する。
 1. 天板を開き、カスタムイメージをインストールしたSDカードをCMSの筐体に差し込み、電源をつける。何回か再起動したのちに、ラズパイのデスクトップ画面が起動する。
 1. Macが接続しているWi-fiと同じWi-fiにCMSを接続させる。この時、ロケーション設定をしないとWi-fiがオンにならないので、設定する。
+    - ラズパイのスタートメニューから「preferences」→「Raspberry Pi Configuration」を開く。
+    ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/9d54774a-5538-4361-b239-d280550f5e4c)
+    - 「Localisation」タブの一番下の「Set WLAN Country」をクリックし、countryを「JP Japan」に設定する。
+    ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/6fdf7582-b314-49ae-bf61-dbf9f02c7186)
+
+
 1. MacとCMSを有線LANで接続する。
 1. Mac側でSSH鍵を生成し、ラズパイに転送したのち、SSH接続を試みる。
     - パスワードを求められた時は、この時点でのデフォルトパスワードである`raspberry`を入力する。
