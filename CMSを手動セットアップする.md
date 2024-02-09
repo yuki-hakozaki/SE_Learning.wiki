@@ -174,13 +174,22 @@
     - ggc_account_idは、デプロイに使用するAWSアカウントのIDを入力する。
 	    - 3324~ で始まるアカウントは、CMS開発用アカウント(α版)
 	    - 5675~ で始まるアカウントは、Mi-MAP開発環境アカウント(β版)
-	    - 7473~ で始まるアカウントは、Mi-MAP本番環境アカウント(正式版)<p>
+	    - 7473~ で始まるアカウントは、Mi-MAP本番環境アカウント(正式版)
+
+    <br>
+
     - ggc_install_profileは、aws configure設定時に入力したプロファイル名を記述する。特にプロファイル名を指定しなかった場合はdefault、名前を指定した場合はそれを記述する。
         - プロファイル名を忘れた場合は、`~/.aws/`にあるconfigファイルを確認する。
+
+    <br>
+
     - s3_bucket_nameは、使用するAWSアカウントに基づいて以下のように入力する。
 	    - 3324~ (α版)の場合、cms.chitose.dev
 	    - 5675~ (β版)の場合、cms.chitose.mimap.dev
 	    - 7473~ (正式版)の場合、cms.chitose.mimap<p>
+
+    <br>
+
     - リージョンやその他の設定は、デフォルトでOK。
 
 <br>
@@ -216,7 +225,7 @@
     例：
     python3 deploy.py execute chitose-mimap cms--chitose-cmsv1220612-practice
     ```
-1. 何度か再起動したのち、`dev-thing: ture`の場合はパブリックコンポーネントのインストールが完了する。<p>
+1. ラズパイが何度か再起動したのち、`dev-thing: ture`の場合はパブリックコンポーネントのインストールが完了する。<p>
     - AWSマネジメントコンソールを開き、IoT Core → Greengrassデバイス → コアデバイスを開き、自分が指定した名前のデバイス名が正常に登録されているかを確認する。
     - 京大学内LAN内など、ファイヤーウォールの厳しい特定のネットワーク上でこの設定を行おうとすると失敗する事がある。<p>
     ![image-12](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/89498a22-8782-4251-a5ac-a65200df7ee9)
