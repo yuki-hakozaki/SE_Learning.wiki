@@ -220,56 +220,58 @@
     - AWSマネジメントコンソールを開き、IoT Core → Greengrassデバイス → コアデバイスを開き、自分が指定した名前のデバイス名が正常に登録されているかを確認する。
     - 京大学内LAN内など、ファイヤーウォールの厳しい特定のネットワーク上でこの設定を行おうとすると失敗する事がある。<p>
     ![image-12](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/89498a22-8782-4251-a5ac-a65200df7ee9)
-    - デプロイの項目から、自分が指定した名前のデバイス名に対し正常にデプロイが行われたかを確認する。
+    - デプロイの項目から、自分が指定した名前のデバイス名に対し正常にデプロイが行われたかを確認する。<p>
       - 2024年2月時点では、図のように「CMSv1」「CMSv1RGB」「CLSv1」「CMSv1Unite」と、およびその末尾に「Dev」がついた7つのデプロイ設定が存在する(この時点ではCLSv1の正式版はまだ開発完了していないので、Devなし版は存在しない)。
       ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/d69e57f1-7177-4535-bd39-11210ac3f342)
 
-      - 例として、プレイブックの設定時に、`host: cms`および`dev-thing: true`に設定している場合は、「CMSv1_Deploy_Dev」のデプロイが実行されているので、その項目を確認する。デプロイに成功している場合、自分が指定した名前のデバイス名が登録されている。<p>
+      - 例として、cms--example-thing1.yml設定時、`host: cms`および`dev-thing: true`に設定している場合は、「CMSv1_Deploy_Dev」のデプロイが実行されているので、その項目を確認する。デプロイに成功している場合、自分が指定した名前のデバイス名が登録されている。<p>
       ![image-14](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/818da68c-6c64-418d-9421-5d10d5066424)
+      - 同様に、`host: cmsunite`および`dev-thing: false`に設定した場合は、「CMSv1Unite_Deploy」を確認する。
 
-    
-<br>
+    <br>
 
-<details><summary>メモ</summary><div>
+- Ansibleのタスクのうち、`greengrass : Get Credentials`について以下のようなエラーが出た場合は、IAMの「ユーザーグループ」において、「CMSDeviceSetUpGroup」に自分のユーザーを追加する。
 
-<p>
-
-- Ansibleのタスクのうち、`greengrass : Get Credentials`について以下のようなエラーが出た。
-
-```
-User: arn:aws:iam::332479865586:user/"ユーザー名" is not authorized to perform: sts:AssumeRole on resource:
-```
-
-- これは、実行しているアカウントにおいて、IAMロールのうち「GreengrassInstallerRole」についての権限が無いためである。四方さんからのメモによると、
-
-```
-// セットアップの権限付与の都合で、デバイスのセットアップについて、それぞれのIAMユーザーを使用するのではなく特定のIAMユーザーを使用して実行するように変更しました。
-// IAMユーザー CMSDeviceSetUpUser からアクセスキーを取得、設定し、デバイスのデプロイコマンドを実行してみてください。
-```
-
-- との事なので、本来は個別のアカウントを用いてデプロイを実行することを想定していない。今回は、上記IAMロールの信頼関係JSONに直接アカウント名を記述してしまったが、暫定的な対応のためいずれ削除する必要がある。<p>
-![image-15](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/4a4d6360-65c9-4519-8efd-c3982f5d0c28)<p>
-
-- 正しい対応としては、IAMの「ユーザーグループ」の画面において、「CMSDeviceSetUpGroup」に自分のユーザーを追加する。
-
-</div></details>
+    ```
+    User: arn:aws:iam::332479865586:user/"ユーザー名" is not authorized to perform: sts:AssumeRole on resource:
+    ```
 
 <br>
 <br>
 
 ### カスタムコンポーネントのローカルデプロイ
-1. cts-sensor/greengrassディレクトリで、以下のコマンドを実行する。IPアドレスは、CMSの前面に表示されているものを入力する。
-```
-python -m deploy (cms または cmsrgb または cmsunite) local merge --host={ip_addr} --password={cms_admin_password} --profile={aws_profile}
+※このセクションは、CMSを`dev-thing: false`、つまり本番環境でデプロイした場合は不要である。
 
-例：
-python -m deploy cmsrgb local merge --host=192.168.2.2 --password=chitose2021 --profile=chitose-cms-dev
-```
-2. 問題が発生せずにデプロイが完了した場合、Completedの文字が表示される。
-    - エラーが発生した場合は、CMS内の`greengrass/v2/logs/greengrass.log`からエラーログを確認する。
-    - これまでにあったエラーとしては、「LAN内のファイヤーウォールが厳しく、通信が制限されていた」「LAN内のDNSサーバーが古かった」等がある。
+1. cts-sensor/greengrassディレクトリで、以下のコマンドを実行する。IPアドレスは、CMSの前面に表示されているものを入力する。
+    ```
+    python -m deploy (cms または cmsrgb または cmsunite または cls) local merge --host={ip_addr} --password={cms_admin_password} --profile={aws_profile}
+
+    例：
+    python -m deploy cmsrgb local merge --host=192.168.2.2 --password=chitose2021 --profile=chitose-cms-dev
+    ```
+2. 問題が発生せずにデプロイが完了した場合、最後にCompletedの文字が表示される。
+    - エラーが発生した場合は、CMS内の`greengrass/v2/logs/greengrass.log`を確認し、エラーの内容を読み取って対処する。(対処不能な場合は、四方さんか筥崎まで)
+    - これまでにあったエラーとしては、「LAN内のファイヤーウォールが厳しく、ローカルIP間の通信が制限されていた」「LAN内のDNSサーバーが古かった」等がある。
 
 <br>
  
 3. CMSと同じLANに接続した状態で、ブラウザから「192.168.n.n:5000 (nには実際の数字を入力)」、もしくはCMS本体のブラウザから「localhost:5000」にアクセスし、CMSのアプリケーションが起動したら、セットアップ完了。
 4. CMS内の`/greengrass/v2/packages`内を確認し、各コンポーネントがデプロイされていることを確認する。
+
+
+
+<br>
+<br>
+<br>
+
+<details><summary>メモ(修正後、削除する)</summary><div>
+
+<p>
+
+- `greengrass : Get Credentials`エラーについて、以前暫IAMロールの信頼関係JSONに直接アカウント名を記述することで解決したが、これは自動生成されたファイルに手動で権限を追加しているので、対処法として好ましくない。いずれ修正する必要がある。
+
+
+    ![image-15](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/4a4d6360-65c9-4519-8efd-c3982f5d0c28)<p>
+
+
+</div></details>
