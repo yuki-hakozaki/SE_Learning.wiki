@@ -220,8 +220,12 @@
     - AWSマネジメントコンソールを開き、IoT Core → Greengrassデバイス → コアデバイスを開き、自分が指定した名前のデバイス名が正常に登録されているかを確認する。
     - 京大学内LAN内など、ファイヤーウォールの厳しい特定のネットワーク上でこの設定を行おうとすると失敗する事がある。<p>
     ![image-12](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/89498a22-8782-4251-a5ac-a65200df7ee9)
-    - デプロイの項目から、自分が指定した名前のデバイス名に対し正常にデプロイが行われたかを確認する。プレイブックの設定時に、`host: cms`および`dev-thing: true`に設定している場合は、`CMSv1_Deploy_Dev`を確認する。<p>
-![image-14](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/818da68c-6c64-418d-9421-5d10d5066424)
+    - デプロイの項目から、自分が指定した名前のデバイス名に対し正常にデプロイが行われたかを確認する。
+      - 2024年2月時点では、図のように「CMSv1」「CMSv1RGB」「CLSv1」「CMSv1Unite」と、およびその末尾に「Dev」がついた7つのデプロイ設定が存在する(この時点ではCLSv1の正式版はまだ開発完了していないので、Devなし版は存在しない)。
+      ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/d69e57f1-7177-4535-bd39-11210ac3f342)
+
+      - 例として、プレイブックの設定時に、`host: cms`および`dev-thing: true`に設定している場合は、「CMSv1_Deploy_Dev」のデプロイが実行されているので、その項目を確認する。デプロイに成功している場合、自分が指定した名前のデバイス名が登録されている。<p>
+      ![image-14](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/818da68c-6c64-418d-9421-5d10d5066424)
 
     
 <br>
