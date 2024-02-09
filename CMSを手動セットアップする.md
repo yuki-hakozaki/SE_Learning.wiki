@@ -86,8 +86,8 @@
 
 1. (任意)GitHubデスクトップをインストールする。詳細は[GitとGitHubについて](https://github.com/yuki-hakozaki/SE_Learning/wiki/Git%E3%81%A8GitHub%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)の「GitHub Desktopのインストールと使い方」を参照。ただし、CMS開発に関するリポジトリ(cts-sensor)をGithubデスクトップ経由でクローンすると、ブランチ切り替え時に原因不明のエラーが発生することがあるので、ここでは非推奨。
 1. chitose-aiの「[cts-sensor](https://github.com/chitose-ai/cts-sensor)」リポジトリをローカルにクローンする。
-1. cts-sensorディレクトリ直下で`pip install .`を実行する。これにより、pyproject.toml によって定義されている依存パッケージがインストールされる。
-1. ansible --versionを実行し、Ansibleがインストールされていることを確認する。その後、Ansibleのモジュールをインストールする。テンプレートファイルは`cts-sensor/setup/device/ansible/requirements.yml`を指定する。
+1. cts-sensorディレクトリ直下で`pip install .`をターミナルで実行する。これにより、pyproject.toml によって定義されている依存パッケージがインストールされる。
+1. ansible --versionをターミナルで実行し、Ansibleがインストールされていることを確認する。その後、Ansibleのモジュールをインストールする。テンプレートファイルは`cts-sensor/setup/device/ansible/requirements.yml`を指定する。
     ```
     ansible --version　
     ansible-galaxy install -r /cts-sensor/setup/device/ansible/requirements.yml
