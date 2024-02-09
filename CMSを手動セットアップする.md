@@ -208,6 +208,10 @@
     ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/9d54774a-5538-4361-b239-d280550f5e4c)
     - 「Localisation」タブの一番下の「Set WLAN Country」をクリックし、countryを「JP Japan」に設定する。
     ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/6fdf7582-b314-49ae-bf61-dbf9f02c7186)
+    - 右上のネットワークアイコンから任意のWi-fiに接続する。
+    ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/9f6bb944-d75d-4167-8c10-9ed444a0c5bf)
+
+
 
 
 1. MacとCMSを有線LANケーブルで接続する。
