@@ -155,7 +155,8 @@
 <br>
 
 - cms--example-thing1.ymlについて
-    - まずこのファイル名そのものを、CMSに設定したい任意のホスト名に変更する。例：cms--chitose-practice1.yml など
+    - まずこのファイル名そのものを、CMSに設定したい任意のホスト名に変更する。
+      - 例：cms--chitose-practice1.yml など。現在はcms--chitose-cmsv1"日付"であることが多い。<p>
     - 次にファイルを開き、`type`の部分にインストールしたいCMSのモデルを入力する。現在想定されている変数は「cms」「cmsrgb」「cls」「cmsunite」の4つ(これは将来的にcmsuniteに統合される)。
     - `host`と`thing_name`については、ファイル名と同一にする。例えば、ファイル名をcms--chitose-practice1に変更したのであれば、それを記述する。
     - `app_user_password`および`admin_user_password`は、ラズパイにログインする際のパスワードになる。特に変更が無ければchitose2021のままでよい。
