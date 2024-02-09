@@ -148,9 +148,9 @@
 ### デプロイ設定ファイルのセットアップ
 - 設定ファイルを作る
     - `cts-sensor/setup/device/.teams/`をGUIで開く。.teamsはGUIでは隠しフォルダになっているので、'command + Shift + .(カンマ)' を入力して見れるようにしておく。
-    - 中にexampleというテンプレートファイルがあるので、それを同じ階層に丸ごとコピー。
-    - コピーしたら、ファイル名を変更。これは会社名またはAWSアカウントに準ずるグループの名前にする。例：chitose-mimap
-    - ファイルの中には、`inventory.yml`, `vars.yml`という2つのファイルと、`things`フォルダがあり、thingsの中には`cms--example-thing1.yml`というファイルがある。
+    - 中にexampleというテンプレートフォルダがあるので、それを同じ階層に丸ごとコピー。
+    - コピーしたら、フォルダ名を変更。これは会社名またはAWSアカウントに準ずるグループの名前にする。例：chitose-mimap
+    - フォルダの中には、`inventory.yml`, `vars.yml`という2つのファイルと、`things`フォルダがあり、thingsの中には`cms--example-thing1.yml`というファイルがある。
 
 <br>
 
