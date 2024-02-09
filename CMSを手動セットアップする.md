@@ -156,12 +156,13 @@
 
 - cms--example-thing1.ymlについて
     - まずこのファイル名そのものを、CMSに設定したい任意のホスト名に変更する。例：cms--chitose-practice1.yml など
-    - 次にファイルを開き、typeの部分にインストールしたいCMSのモデルを入力する。現在想定されている変数は「cms」「cmsrgb」「cls」「cmsunite」の4つ(これは将来的にcmsuniteに統合される)。
-    - hostとthing_nameについては、ファイル名と同一にする。例えば、ファイル名をcms--chitose-practice1に変更したのであれば、それを記述する。
-    - app_user_passwordおよびadmin_user_passwordは、ラズパイにログインする際のパスワードになる。特に変更が無ければchitose2021のままでよい。
-    - enable_connect_to_awsは、本番環境でMi-MAPとの連携を想定している場合はtrue、そうでない場合はfalseにする。開発環境においてはどちらでも問題ない。
-    - dev_thingは、trueに設定すると開発モードでセットアップされ、パブリックコンポーネントのみがインストールされる。falseに設定すると本番モードでセットアップされ、カスタムコンポーネントとパブリックコンポーネントの両方がインストールされる。
-    - これより先のセクションでカスタムコンポーネントを手動でインストールするため、ここではtrueに設定する。もし、単に正式版のCMSを筐体にインストールしたい場合はfalseにする。
+    - 次にファイルを開き、`type`の部分にインストールしたいCMSのモデルを入力する。現在想定されている変数は「cms」「cmsrgb」「cls」「cmsunite」の4つ(これは将来的にcmsuniteに統合される)。
+    - `host`と`thing_name`については、ファイル名と同一にする。例えば、ファイル名をcms--chitose-practice1に変更したのであれば、それを記述する。
+    - `app_user_password`および`admin_user_password`は、ラズパイにログインする際のパスワードになる。特に変更が無ければchitose2021のままでよい。
+    - `enable_connect_to_aws`は、本番環境でMi-MAPとの連携を想定している場合はtrue、そうでない場合はfalseにする。開発環境においてはどちらでも問題ない。
+    - `dev_thing`は、開発モードでセットアップする場合はtrue、本番モードでセットアップする場合はfalseに設定する。
+        - trueの場合、パブリックコンポーネントのみがインストールされる。CMSアプリを起動するには、後述のローカルデプロイによりカスタムコンポーネントを手動でデプロイする必要がある。
+        - falseの場合、カスタムコンポーネントとパブリックコンポーネントの両方がインストールされるので、デプロイ完了後すぐにCMSのアプリを起動することができる。
 
 <br>
 
@@ -225,25 +226,32 @@
     例：
     python3 deploy.py execute chitose-mimap cms--chitose-cmsv1220612-practice
     ```
-1. ラズパイが何度か再起動したのち、`dev-thing: ture`の場合はパブリックコンポーネントのインストールが完了する。<p>
+1. ラズパイが何度か再起動したのち、コンポーネントのインストールが完了する。<p>
     - AWSマネジメントコンソールを開き、IoT Core → Greengrassデバイス → コアデバイスを開き、自分が指定した名前のデバイス名が正常に登録されているかを確認する。
-    - 京大学内LAN内など、ファイヤーウォールの厳しい特定のネットワーク上でこの設定を行おうとすると失敗する事がある。<p>
+
     ![image-12](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/89498a22-8782-4251-a5ac-a65200df7ee9)
-    - デプロイの項目から、自分が指定した名前のデバイス名に対し正常にデプロイが行われたかを確認する。<p>
+    - デプロイ中に`greengrass : Get Credentials`について以下のようなエラーが出た場合は、IAMの「ユーザーグループ」において、「CMSDeviceSetUpGroup」に自分のユーザーを追加する。
+      ```
+      User: arn:aws:iam::332479865586:user/"ユーザー名" is not authorized to perform: sts:AssumeRole on resource:
+      ```
+    - その他、京大学内LAN内など、ファイヤーウォールの厳しい特定のネットワーク上でデプロイすると失敗する事がある。
+
+    <br>
+    <br>
+
+1. Greengrassデバイス → デプロイの項目から、自分が指定した名前のデバイス名に対し正常にデプロイが行われたかを確認する。<p>
       - 2024年2月時点では、図のように「CMSv1」「CMSv1RGB」「CLSv1」「CMSv1Unite」と、およびその末尾に「Dev」がついた7つのデプロイ設定が存在する(この時点ではCLSv1の正式版はまだ開発完了していないので、Devなし版は存在しない)。
       ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/d69e57f1-7177-4535-bd39-11210ac3f342)
+      - デプロイ設定ファイル (cms--example-thing1.yml) の「type」と「dev-thing」に入力した変数によって、どのデプロイ設定によってコンポーネントがインストールされるか決まる。
 
-      - 例として、cms--example-thing1.yml設定時、`host: cms`および`dev-thing: true`に設定している場合は、「CMSv1_Deploy_Dev」のデプロイが実行されているので、その項目を確認する。デプロイに成功している場合、自分が指定した名前のデバイス名が登録されている。<p>
+      - 例として、`host: cms`および`dev-thing: true`に設定した場合は、「CMSを開発モードでデプロイ」したことになるので、「CMSv1_Deploy_Dev」の項目を確認する。デプロイに成功している場合、自分が指定した名前のデバイス名が登録されている。<p>
       ![image-14](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/818da68c-6c64-418d-9421-5d10d5066424)
-      - 同様に、`host: cmsunite`および`dev-thing: false`に設定した場合は、「CMSv1Unite_Deploy」を確認する。
+      - 同様に、`host: cmsunite`および`dev-thing: false`に設定した場合は、「CMSUniteを本番モードでデプロイ」したことになるので、「CMSv1Unite_Deploy」を確認する。
 
     <br>
 
-- Ansibleのタスクのうち、`greengrass : Get Credentials`について以下のようなエラーが出た場合は、IAMの「ユーザーグループ」において、「CMSDeviceSetUpGroup」に自分のユーザーを追加する。
 
-    ```
-    User: arn:aws:iam::332479865586:user/"ユーザー名" is not authorized to perform: sts:AssumeRole on resource:
-    ```
+
 
 <br>
 <br>
@@ -267,7 +275,7 @@
 
 ### CMSの起動
  
-- CMSとPCを同じLANに接続した状態で、ブラウザから「192.168.n.n:5000 (nにはCMSの実際のローカルIPを入力)」、もしくはCMS本体のブラウザから「localhost:5000」にアクセスし、CMSのアプリケーションが起動したら、セットアップ完了。
+- CMSとPCを同じLANに接続した状態で、ブラウザから「192.168.n.n:5000 (nにはCMSの実際のローカルIPを入力)」、もしくはCMS本体のブラウザから「localhost:5000」にアクセスする。CMSのアプリケーションが起動したら、セットアップ完了。
   - なお、CMS本体内の`/greengrass/v2/packages`内を確認すると、各コンポーネントがデプロイされていることが確認できる。
 
 
