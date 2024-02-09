@@ -84,16 +84,16 @@
     ```
     </div></details><br><br>
 
-1. (任意)GitHubデスクトップをインストールする。詳細は[GitとGitHubについて](https://github.com/yuki-hakozaki/SE_Learning/wiki/Git%E3%81%A8GitHub%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)を参照。ただし、CMS開発に関するリポジトリ(cts-sensor)をGithubデスクトップ経由でクローンすると、ブランチ切り替え時に原因不明のエラーが発生することがあるので、ここでは非推奨。
+1. (任意)GitHubデスクトップをインストールする。詳細は[GitとGitHubについて](https://github.com/yuki-hakozaki/SE_Learning/wiki/Git%E3%81%A8GitHub%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)の「GitHub Desktopのインストールと使い方」を参照。ただし、CMS開発に関するリポジトリ(cts-sensor)をGithubデスクトップ経由でクローンすると、ブランチ切り替え時に原因不明のエラーが発生することがあるので、ここでは非推奨。
 1. chitose-aiの「[cts-sensor](https://github.com/chitose-ai/cts-sensor)」リポジトリをローカルにクローンする。
 1. cts-sensorディレクトリ直下で`pip install .`を実行する。これにより、pyproject.toml によって定義されている依存パッケージがインストールされる。
 1. ansible --versionを実行し、Ansibleがインストールされていることを確認する。その後、Ansibleのモジュールをインストールする。テンプレートファイルは`cts-sensor/setup/device/ansible/requirements.yml`を指定する。
     ```
     ansible --version　
-    ansible-galaxy install -r /Users/sdsetup/Documents/Git/cts-sensor/setup/device/ansible/requirements.yml
+    ansible-galaxy install -r /cts-sensor/setup/device/ansible/requirements.yml
     ```
     <br><br>
-1. Homebrewを用いてnodenvをインストールする。nodenvはNode.jsのバージョン管理ツールである。
+1. Homebrewを用いてnodenvをインストールする。nodenvはNode.jsのバージョン管理ツールである。(CMSのフロントエンド開発に使用するので、単にローカルデプロイを実行する場合は不要)
     ```
     brew install nodenv
     ```
@@ -121,17 +121,25 @@
     ```
     nodenv versions
     ```
-    - システム全体のPythonバージョンの切り替え
+    - システム全体のNodeバージョンの切り替え
     ```
     nodenv global 3.x.x
     ```
-    - 特定のディレクトリで特定のバージョンのPythonを使用。この場合、そのディレクトリに.python-versionファイルが作成される。
+    - 特定のディレクトリで特定のバージョンのNodeを使用。この場合、そのディレクトリに.node-versionファイルが作成される。
     ```
-    pyenv local 3.x.x
+    nodenv local 3.x.x
     ```
     </div></details><br><br>
 1. AWS CLI をインストールする。[AWSの公式サイト](https://docs.aws.amazon.com/ja_jp/cli/latest/userguide/getting-started-install.html)にアクセスし、macOSのタブから任意の方法でインストールする(ユーザー権限を気にしないのであれば、Command line installer - All usersが一番楽かと思われる)。
-1. `aws configure`を実行し、使用するAWSアカウントのリージョンとアクセスキーの設定を行う。[課題7の認証情報の設定](https://github.com/yuki-hakozaki/SE_Learning/wiki/%E8%AA%B2%E9%A1%8C7_AWS-CloudFormation%E3%81%8A%E3%82%88%E3%81%B3AWS-CDK%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E7%90%86%E8%A7%A3%E3%81%99%E3%82%8B)も参照されたい。
+
+    <br>
+
+1. 使用するAWSアカウントのリージョンとアクセスキーの設定を行う。ターミナルで`aws configure`(プロファイル名を指定する場合は、`aws configure --profile "任意のプロファイル名"`)を実行し、以下の情報を入力する。
+    - AWS Access Key ID：AWSサービスにアクセスするためのアクセスキー。
+    - AWS Secret Access Key：アクセスキーIDに関連付けられたシークレットアクセスキー。パスワードのようなもの。
+    - Default region name：使用するリージョン。東京であればap-northeast-1を入力する。
+    - Default output format：AWS CLIからの出力フォーマット。json、yaml、text、tableから選択可。<p>
+        - アクセスキーを持っていない場合は、ブラウザからAWSマネジメントコンソールにログインし、IAMサービスのユーザーにアクセスする。その後、自らのアカウント名をクリックし、セキュリティ認証情報のタブから「アクセスキーを作成」ボタンをクリックする。なお、シークレットアクセスキーは一度表示したら再表示されないので、csvをダウンロードしたり、適切な場所にメモをして保管する。キー生成の権限がない場合は、権限を有する人に作成して頂く。
 
 <br>
 <br>
@@ -139,7 +147,7 @@
 
 ### デプロイ設定ファイルのセットアップ
 - 設定ファイルを作る
-    - `cts-sensor/setup/device/.teams/`をGUIで開く。.teamsはGUIでは隠しフォルダになっているので、'command + Shift + .' を入力して見れるようにしておく。
+    - `cts-sensor/setup/device/.teams/`をGUIで開く。.teamsはGUIでは隠しフォルダになっているので、'command + Shift + .(カンマ)' を入力して見れるようにしておく。
     - 中にexampleというテンプレートファイルがあるので、それを同じ階層に丸ごとコピー。
     - コピーしたら、ファイル名を変更。これは会社名またはAWSアカウントに準ずるグループの名前にする。例：chitose-mimap
     - ファイルの中には、`inventory.yml`, `vars.yml`という2つのファイルと、`things`フォルダがあり、thingsの中には`cms--example-thing1.yml`というファイルがある。
@@ -151,8 +159,9 @@
     - 次にファイルを開き、typeの部分にインストールしたいCMSのモデルを入力する。現在想定されている変数は「cms」「cmsrgb」「cls」「cmsunite」の4つ(これは将来的にcmsuniteに統合される)。
     - hostとthing_nameについては、ファイル名と同一にする。例えば、ファイル名をcms--chitose-practice1に変更したのであれば、それを記述する。
     - app_user_passwordおよびadmin_user_passwordは、ラズパイにログインする際のパスワードになる。特に変更が無ければchitose2021のままでよい。
+    - enable_connect_to_awsは、本番環境でMi-MAPとの連携を想定している場合はtrue、そうでない場合はfalseにする。開発環境においてはどちらでも問題ない。
     - dev_thingは、trueに設定すると開発モードでセットアップされ、パブリックコンポーネントのみがインストールされる。falseに設定すると本番モードでセットアップされ、カスタムコンポーネントとパブリックコンポーネントの両方がインストールされる。
-    - カスタムコンポーネントを手動でインストールするため、ここでは一旦trueに設定する。
+    - これより先のセクションでカスタムコンポーネントを手動でインストールするため、ここではtrueに設定する。もし正式版のCMSを筐体にインストールする場合はfalseにする。
 
 <br>
 
@@ -166,11 +175,12 @@
 	    - 3324~ で始まるアカウントは、CMS開発用アカウント(α版)
 	    - 5675~ で始まるアカウントは、Mi-MAP開発環境アカウント(β版)
 	    - 7473~ で始まるアカウントは、Mi-MAP本番環境アカウント(正式版)<p>
-    - ggc_install_profileは、aws configureコマンドで予め設定したプロファイル名を記述する。特にプロファイル名を指定しなかった場合はdefault、名前を指定した場合はそれを記述する。<p>
+    - ggc_install_profileは、aws configure設定時に入力したプロファイル名を記述する。特にプロファイル名を指定しなかった場合はdefault、名前を指定した場合はそれを記述する。<p>
+        - プロファイル名を忘れた場合は、`~/.aws/`にあるconfigファイルを確認する。
     - s3_bucket_nameは、使用するAWSアカウントに基づいて以下のように入力する。
 	    - 3324~ (α版)の場合、cms.chitose.dev
 	    - 5675~ (β版)の場合、cms.chitose.mimap.dev
-	    - 7473~ (正式版)の場合、cms.chitose.mimap
+	    - 7473~ (正式版)の場合、cms.chitose.mimap<p>
     - リージョンやその他の設定は、デフォルトでOK。
 
 <br>
