@@ -30,10 +30,10 @@
 
 1. SDカードをPCに挿入後、Windowsボタンを右クリックし、「ディスクの管理」を開く。
 1. SDカードのディスク領域が認識されていることを確認する。図の場合、ディスク1として認識されており、Dドライブが割り当てられている。<p>
-<img src="https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/356b6017-f70a-458d-803f-5b36a250c563" width="50%"><p>
+  <img src="https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/356b6017-f70a-458d-803f-5b36a250c563" width="50%"><p>
 1. それぞれのパーティションをクリックし、右クリック→「ボリュームの削除」を実行する。これを全てのパーティションについて実行し、以下の図のように全てのボリュームが「未割り当て」になればOK。<p>
     - ただし、図におけるディスク0はWindowsのシステムファイルなので、こちらのパーティションは絶対に削除してはいけない。<p>
-<img src="https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/f90951b5-ff7d-4459-9fd7-376bf95deb66" width="50%">
+  <img src="https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/f90951b5-ff7d-4459-9fd7-376bf95deb66" width="50%">
 
 
 <br>
