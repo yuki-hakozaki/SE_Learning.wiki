@@ -43,12 +43,20 @@
 
 1. ラズベリーパイ公式サイトから、[Raspberry Pi Imager](https://www.raspberrypi.com/software/)をダウンロード、インストールする。インストーラーはOSに合ったものを使用する。
 1. [Googleドライブ](https://drive.google.com/drive/folders/1_vZ87XZKNcgRoXOR7rBd06Je8Z8kn6wG)から、ラズベリーパイOSのカスタムイメージ「image_2023-01-11-cms.img.xz」をダウンロードする。
-1. Raspberry Pi Imagerを起動し、左の「OSを選ぶ」ボタンをクリックする。最下部に「カスタムイメージを使う」という項目があるので、上記でダウンロードしたカスタムイメージを選択する。<p>
-![image-8](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/5615ba17-8f9d-4ddc-b497-3c03e9418490)<p>
-1. 中央の「ストレージを選ぶ」ボタンをクリックする。フォーマットしたSDカードが認識されている事を確認し、選択する。<p>
-![image-9](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/a2b80730-6a77-4e44-a844-362d8de1a549)<p>
-1. OS、ストレージが選択されていることを確認し、右の「書き込む」をクリックする。ディスクの中身が削除される旨の警告が出るので、「はい」をクリックすると、書き込みが始まる。プログレスバーが進行し、「書き込みが正常に終了しました」のウィンドウが表示されれば、書き込みに成功。<p>
-    - Windowsの場合、この後に「ドライブ○○を使うにはフォーマットする必要があります。フォーマットしますか？」というポップアップが出ることがあるが、これには従わずにキャンセルし、そのままSDカードを取り外す。
+1. Raspberry Pi Imagerを起動し、左の「デバイスを選択」ボタンをクリックする。デバイスの候補がいくつか現れるが、最上部の「No filtering」を選択する。<p>
+![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/945edd2b-e8b2-444e-acde-f1b87820c147)<p>
+1. 真ん中の「OS」ボタンをクリックする。最下部の「Use custom」という項目をクリックし、上記でダウンロードしたカスタムイメージを選択する。<p>
+![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/c271eda5-9452-4316-94a9-599b6db67944)<p>
+1. 右の「ストレージを選択」ボタンをクリックする。フォーマットしたSDカードが認識されている事を確認し、選択する。<p>
+![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/a947c5fd-391b-489d-9159-9a014fbd26c0)<p>
+1. デバイス、OS、ストレージを全て選択すると、「次へ」ボタンがアクティブになるので、クリックする。<p>
+![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/a6263a1c-13dd-43c3-b80a-351aa22f5193)<p>
+1. OSをカスタマイズするかどうかを尋ねられるので、「いいえ」を選択する。<p>
+![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/95d3280b-faf6-4c43-9fa4-188c30336d62)<p>
+1. ディスクの中身が削除される旨の警告が出るので、「はい」をクリックすると、書き込みが始まる。プログレスバーが進行し、「書き込みが正常に終了しました」のウィンドウが表示されれば、書き込みに成功。<p>
+    - Windowsの場合、この後に「ドライブ○○を使うにはフォーマットする必要があります。フォーマットしますか？」というポップアップが出ることがあるが、これには従わずにキャンセルし、そのままSDカードを取り外す。<p>
+![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/281216f4-b0c4-4e64-b4e9-82bdebaae1d9)<p>
+
 <br>
 
 ### Macのセットアップ
