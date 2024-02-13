@@ -217,17 +217,14 @@
 
 
 1. MacとCMSを有線LANケーブルで接続する。
-1. Mac側でSSH鍵を生成し、ラズパイに転送したのち、SSH接続を試みる。
-    - 接続時にパスワードを求められた時は、この時点でのラズパイのデフォルトパスワードである`raspberry`を入力する。
+1. Mac側でSSH接続を試みる。接続時にパスワードを求められた時は、この時点でのラズパイのデフォルトパスワードである`raspberry`を入力する。
+    - 以前の接続設定が残っていると接続エラーが発生することがあるので、その場合はMacの`~/.ssh`にある「known_hosts」を開き、その中のraspberrypi.localに関する情報を削除する。
+
+    <p>
+
     ```
-    鍵の生成
-    ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa_任意の名前
-
-    鍵の転送
-    ssh-copy-id -i ~/.ssh/id_rsa_任意の名前 pi@raspberrypi.local
-
     SSH接続
-    ssh -i ~/.ssh/id_rsa_任意の名前 pi@raspberrypi.local
+    ssh pi@raspberrypi.local
     ```
 1. Mac側の`cts-sensor/setup/device`でターミナルを開き、デプロイを実行する。team-nameにはプレイブックを格納したフォルダ名を、device-nameには自らが設定したCMSのデバイス名を記述する。
     ```
@@ -271,10 +268,10 @@
 
 1. cts-sensor/greengrassディレクトリで、以下のコマンドを実行する。IPアドレスは、CMSの前面に表示されているものを入力する。
     ```
-    python -m deploy (cms または cmsrgb または cmsunite または cls) local merge --host={ip_addr} --password={cms_admin_password} --profile={aws_profile}
+    python3 -m deploy (cms または cmsrgb または cmsunite または cls) local merge --host={ip_addr} --password={cms_admin_password} --profile={aws_profile}
 
     例：
-    python -m deploy cmsrgb local merge --host=192.168.2.2 --password=chitose2021 --profile=chitose-cms-dev
+    python3 -m deploy cmsrgb local merge --host=192.168.2.2 --password=chitose2021 --profile=chitose-cms-dev
     ```
 2. 問題が発生せずにデプロイが完了した場合、最後にCompletedの文字が表示される。
     - エラーが発生した場合は、CMS内の`greengrass/v2/logs/greengrass.log`を確認し、エラーの内容を読み取って対処する。(対処不能な場合は、四方さんか筥崎まで)
@@ -285,7 +282,7 @@
 
 ### CMSの起動
  
-- CMSとPCを同じLANに接続した状態で、ブラウザから「192.168.n.n:5000 (nにはCMSの実際のローカルIPを入力)」、もしくはCMS本体のブラウザから「localhost:5000」にアクセスする。CMSのアプリケーションが起動したら、セットアップ完了。
+- CMSとPCを同じLANに接続した状態で、ブラウザから「{CMSのローカルIPアドレス}:5000」、もしくはCMS本体のブラウザから「localhost:5000」にアクセスする。CMSのアプリケーションが起動したら、セットアップ完了。
   - なお、CMS本体内の`/greengrass/v2/packages`内を確認すると、各コンポーネントがデプロイされていることが確認できる。
 
 
