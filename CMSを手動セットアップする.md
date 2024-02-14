@@ -303,7 +303,7 @@
 
 <p>
 
-- `greengrass : Get Credentials`エラーについて、以前暫IAMロールの信頼関係JSONに直接アカウント名を記述することで解決したが、これは自動生成されたファイルに手動で権限を追加しているので、対処法として好ましくない。いずれ修正する必要がある。
+- `greengrass : Get Credentials`エラーについて、以前IAMロールの信頼関係JSONに直接アカウント名を記述することで解決したが、これは自動生成されたファイルに手動で権限を追加しているので、対処法として好ましくない。いずれ修正する必要がある。
 
 
     ![image-15](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/4a4d6360-65c9-4519-8efd-c3982f5d0c28)<p>
