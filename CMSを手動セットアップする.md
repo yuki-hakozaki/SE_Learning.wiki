@@ -43,12 +43,19 @@
 
 1. ラズベリーパイ公式サイトから、[Raspberry Pi Imager](https://www.raspberrypi.com/software/)をダウンロード、インストールする。インストーラーはOSに合ったものを使用する。
 1. [Googleドライブ](https://drive.google.com/drive/folders/1_vZ87XZKNcgRoXOR7rBd06Je8Z8kn6wG)から、ラズベリーパイOSのカスタムイメージ「image_2023-01-11-cms.img.xz」をダウンロードする。
-1. Raspberry Pi Imagerを起動し、左の「OSを選ぶ」ボタンをクリックする。最下部に「カスタムイメージを使う」という項目があるので、上記でダウンロードしたカスタムイメージを選択する。<p>
-![image-8](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/5615ba17-8f9d-4ddc-b497-3c03e9418490)<p>
-1. 中央の「ストレージを選ぶ」ボタンをクリックする。フォーマットしたSDカードが認識されている事を確認し、選択する。<p>
-![image-9](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/a2b80730-6a77-4e44-a844-362d8de1a549)<p>
-1. OS、ストレージが選択されていることを確認し、右の「書き込む」をクリックする。ディスクの中身が削除される旨の警告が出るので、「はい」をクリックすると、書き込みが始まる。プログレスバーが進行し、「書き込みが正常に終了しました」のウィンドウが表示されれば、書き込みに成功。<p>
-    - Windowsの場合、この後に「ドライブ○○を使うにはフォーマットする必要があります。フォーマットしますか？」というポップアップが出ることがあるが、これには従わずにキャンセルし、そのままSDカードを取り外す。
+1. Raspberry Pi Imagerを起動し、左の「デバイスを選択」ボタンをクリックする。いくつか候補が現れるが、最上段の「No filtering」を選択する。<p>
+![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/91eceaf5-1a4a-4016-8d37-571354bbf5ef)<p>
+1. 中央の「OSを選択」ボタンをクリックする。最下部の「Use custom」という項目を選択し、上記でダウンロードしたカスタムイメージを選択する。<p>
+![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/50652f10-59f9-498a-b1d6-a8fd29c0823d)<p>
+1. 右の「ストレージを選択」ボタンをクリックする。フォーマットしたSDカードが認識されている事を確認し、選択する。<p>
+![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/0a435e47-d278-4840-9034-8df8151d753b)<p>
+1. デバイス、OS、ストレージ全てが選択されると、「次へ」ボタンがアクティブになるので、クリックする。その後、設定を変更するかどうかを尋ねられるので、「いいえ」を選択する。<p>
+![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/b66b9885-5ec0-4440-b27e-2b383b163b51)<p>
+![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/7817209f-3829-4acb-9484-05f440115918)<p>
+1. ディスクの中身が削除される旨の警告が出るので、「はい」をクリックすると、書き込みが始まる。プログレスバーが進行し、「書き込みが正常に終了しました」のウィンドウが表示されれば、書き込みに成功。<p>
+    - Windowsの場合、この後に「ドライブ○○を使うにはフォーマットする必要があります。フォーマットしますか？」というポップアップが出ることがあるが、これには従わずにキャンセルし、そのままSDカードを取り外す。<p>
+![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/85d7802f-8033-4fe2-b3e6-6b86c4222570)<p>
+
 
 <br>    
 <br>
@@ -148,7 +155,7 @@
 
 
 ### デプロイ設定ファイルのセットアップ
-- 設定ファイルを作る
+- 設定ファイルを作る<p>
     - `cts-sensor/setup/device/.teams/`をGUIで開く。.teamsはGUIでは隠しフォルダになっているので、'command + Shift + .(カンマ)' を入力して見れるようにしておく。
     - 中にexampleというテンプレートフォルダがあるので、それを同じ階層に丸ごとコピー。
     - コピーしたら、フォルダ名を変更。これは会社名またはAWSアカウントに準ずるグループの名前にする。例：chitose-mimap
@@ -156,25 +163,25 @@
 
 <br>
 
-- cms--example-thing1.ymlについて
+- cms--example-thing1.ymlについて<p>
     - まずこのファイル名そのものを、CMSに設定したい任意のホスト名に変更する。
       - 例：cms--chitose-practice1.yml など。現在はcms--chitose-cmsv1"日付"であることが多い。<p>
     - 次にファイルを開き、`type`の部分にインストールしたいCMSのモデルを入力する。現在想定されている変数は「cms」「cmsrgb」「cls」「cmsunite」の4つ(これは将来的にcmsuniteに統合される)。
     - `host`と`thing_name`については、ファイル名と同一にする。例えば、ファイル名をcms--chitose-practice1に変更したのであれば、それを記述する。
     - `app_user_password`および`admin_user_password`は、ラズパイにログインする際のパスワードになる。特に変更が無ければchitose2021のままでよい。
     - `enable_connect_to_aws`は、本番環境でMi-MAPとの連携を想定している場合はtrue、そうでない場合はfalseにする。開発環境においてはどちらでも問題ない。
-    - `dev_thing`は、開発モードでセットアップする場合はtrue、本番モードでセットアップする場合はfalseに設定する。
-        - trueの場合、パブリックコンポーネントのみがインストールされる。CMSアプリを起動するには、後述のローカルデプロイによりカスタムコンポーネントを手動でデプロイする必要がある。
+    - `dev_thing`は、開発モードでセットアップする場合はtrue、本番モードでセットアップする場合はfalseに設定する。<p>
+        - trueの場合、パブリックコンポーネントのみがインストールされる。このモードでCMSアプリを起動するには、後述のローカルデプロイによりカスタムコンポーネントを手動でデプロイする必要がある。
         - falseの場合、カスタムコンポーネントとパブリックコンポーネントの両方がインストールされるので、デプロイ完了後すぐにCMSのアプリを起動することができる。
 
 <br>
 
-- inventory.ymlについて
+- inventory.ymlについて<p>
     - hosts:の下にあるcms--example-thing1、およびその下のcms--example-thing1.localを、thingsファイル内で設定したホスト名と同じにする。上記の例でいうと、cms--chitose-practice1に変更したのであれば、それを記述する。
 
 <br>
 
-- vars.ymlについて
+- vars.ymlについて<p>
     - ggc_account_idは、デプロイに使用するAWSアカウントのIDを入力する。
 	    - 3324~ で始まるアカウントは、CMS開発用アカウント(α版)
 	    - 5675~ で始まるアカウントは、Mi-MAP開発環境アカウント(β版)
@@ -217,8 +224,8 @@
 
 
 1. MacとCMSを有線LANケーブルで接続する。
-1. Mac側でSSH接続を試みる。接続時にパスワードを求められた時は、この時点でのラズパイのデフォルトパスワードである`raspberry`を入力する。
-    - 以前の接続設定が残っていると接続エラーが発生することがあるので、その場合はMacの`~/.ssh`にある「known_hosts」を開き、その中のraspberrypi.localに関する情報を削除する。
+1. Mac側でSSH接続を試みる。パスワードは、ラズパイのデフォルトパスワードである`raspberry`を入力する。
+    - 何回かセットアップを繰り返していると、ラズパイのホストキーが変更されたことにより[このような警告を受け](https://qiita.com/hnw/items/0eeee62ce403b8d6a23c)、接続エラーが発生することがある。その場合はMacの`~/.ssh`にある「known_hosts」を開き、その中のraspberrypi.localに関する情報を削除する。
 
     <p>
 
@@ -241,6 +248,7 @@
       ```
       User: arn:aws:iam::332479865586:user/"ユーザー名" is not authorized to perform: sts:AssumeRole on resource:
       ```
+    - ネットの回線状況が悪いと、AWSとの接続が途中でタイムアウトして失敗するので注意。
     - その他、京大学内LAN内など、ファイヤーウォールの厳しい特定のネットワーク上でデプロイすると失敗する事がある。
 
     <br>
