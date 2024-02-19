@@ -37,7 +37,7 @@ AWS Greengrassは IoT Coreの機能の1つであり、IoT Core の管理下に�
     ↓
 コマンドをコアデバイス化したいマシンのCUIで実行(マシン上で直接実行するか、SSHやAnsibleなどでリモート実行)
 ```
-- コアデバイスの設定は、後述するAWS公式ハンズオンの3.1 Greengrassのセットアップで実操作を行う。
+- コアデバイスの設定は、後述するAWS公式ハンズオンの[3.1 Greengrassのセットアップ](https://catalog.us-east-1.prod.workshops.aws/workshops/5ecc2416-f956-4273-b729-d0d30556013f/ja-JP/chapter3-greengrasssetup/10-step1)で実操作を行う。
 
 <br>
 <br>
@@ -47,7 +47,7 @@ AWS Greengrassは IoT Coreの機能の1つであり、IoT Core の管理下に�
 - コンポーネントは「アーティファクト」と「レシピ」の2つの要素から成り、アーティファクトは実際に動作するプログラムの本体、レシピはそれを実行するにあたって必要な設定やスクリプトが記述されているJSONファイルである。
     <details><summary>開発環境のディレクトリ構成の一例と、最も簡単なアーティファクトとレシピの例</summary><div>
 
-     ```json
+     ```
     // 開発環境のディレクトリ構成の一例
 
 
@@ -56,15 +56,15 @@ AWS Greengrassは IoT Coreの機能の1つであり、IoT Core の管理下に�
     ├ artifacts
     │   │
     │   ├ com.example.component1　(任意の名前のコンポーネント名を記述。Javaの慣習にならい、逆ドメイン表記にするのが一般的。)
-    │   │	├ 1.0.0　(バージョニングフォルダ。バージョン違いの物を作成した場合は、物理的にフォルダを分けるかGitなどで管理する)
-    │   │	│   └ Program1.py
-    │   │   │
-    │   │   └ 1.5.0
-    │   │       └ Program1.py
+    │   │       ├ 1.0.0　(バージョニングフォルダ。バージョン違いの物を作成した場合は、物理的にフォルダを分けるかGitなどで管理する)
+    │   │       │   └ Program1.py
+    │   │       │
+    │   │       └ 1.5.0
+    │   │           └ Program1.py
     │   │
     │   ├ com.example.component2
-    │   │	└ 1.0.0
-    │   …		└ Program2.py
+    │   │       └ 1.0.0
+    │   …           └ Program2.py
     │
     └ recipes
         ├ com.example.component1.json (コンポーネント名と同じにするのが通例)
@@ -80,7 +80,7 @@ AWS Greengrassは IoT Coreの機能の1つであり、IoT Core の管理下に�
     ```
 
     ```json
-    // レシピ
+    # レシピ
 
     {
     "RecipeFormatVersion": "2020-01-25",
@@ -122,10 +122,14 @@ AWS Greengrassは IoT Coreの機能の1つであり、IoT Core の管理下に�
     </div></details>
 <br>
 
-- アーティファクトは、基本的にS3で保存・管理しておき、レシピにはそのURLを指定しておく必要がある。<p>
+- コンポーネントのデプロイは、ローカルでマージする方法とAWS経由で行う方法の2つがある。
+- AWS経由でデプロイする場合、アーティファクトは基本的にS3で保存・管理しておき、レシピにはそのURLを指定しておく必要がある。<p>
     - プログラム全体のファイル容量が膨大になった場合にGreengrasで管理しきれなくなるため
     - 上記例ではアーティファクトは単一のファイルだが、複数のファイルが動作する複雑なプログラムの場合は、zip化してアップロードする。
 
+<p>
+
+- ローカルでマージする場合は、S3へのアップロードは必要ない。
     
 
 
@@ -133,7 +137,7 @@ AWS Greengrassは IoT Coreの機能の1つであり、IoT Core の管理下に�
 <br>
 
 ### コンポーネントのデプロイ
-- コンポーネントをコアデバイスにデプロイする場合、ローカルからマージする方法とAWS経由で行う方法の2つがある。<p>
+- 上記の通り、コンポーネントをコアデバイスにデプロイする場合、ローカルからマージする方法とAWS経由で行う方法の2つがある。<p>
     - ローカルからマージする場合は、以下のようなコマンドを実行する。
 
     ```python
@@ -147,12 +151,12 @@ AWS Greengrassは IoT Coreの機能の1つであり、IoT Core の管理下に�
 
     - 上記コマンドは、Greengrass CLIによって実行されるため、コアデバイス上で実行する必要がある。<p>
     - 開発環境とデプロイ先のコアデバイスが同じ場合は、上記コマンドをコアデバイス上でそのまま実行すれば良い。<p>
-    - CMS開発では、開発環境とデプロイ先は別である。そのような場合は、SSHでファイルを転送したのち、遠隔でコマンドを実行する。<p>
+    - CMS開発含め、通常は開発環境とデプロイ先は別であることが多い。そのような場合は、SSHでファイルを転送したのち、遠隔でコマンドを実行する。<p>
     - デプロイが実行される仕組みは、以下の通りである。<p>
         - recipesディレクトリ内の全てのjsonをスキャンし、ComponentNameおよびComponentVersionパラメーターを参照する。
-        - 2つのパラメーターが、--merge オプションで指定したコンポーネント名、バージョンと一致するjsonレシピを見つけたら、次にそのjson内のartifactパラメーターに記されている名前と同じプログラムファイルを、artifactsディレクトリから探し出す。
+        - --merge オプションで指定したコンポーネント名、バージョンと一致するパラメーターを持つjsonレシピを見つけたら、次にそのjson内のartifactパラメーターに記されている名前と同じプログラムファイルを、artifactsディレクトリから探し出す。
         - レシピ、アーティファクトの両方が見つかったら、それを--mergeオプションで指定した名前とバージョンでパッケージ化し、コアデバイスにデプロイする。
-    - 後述するAWSハンズオンの[4.2 コンポーネントの実行とテスト](https://github.com/yuki-hakozaki/SE_Learning/wiki/%E8%AA%B2%E9%A1%8C8_AWS-IoT-Greengrass%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6#42-%E3%82%B3%E3%83%B3%E3%83%9D%E3%83%BC%E3%83%8D%E3%83%B3%E3%83%88%E3%81%AE%E5%AE%9F%E8%A1%8C%E3%81%A8%E3%83%86%E3%82%B9%E3%83%88)にて実操作を行う。
+    - 後述するAWSハンズオンの[4.2 コンポーネントの実行とテスト](https://catalog.us-east-1.prod.workshops.aws/workshops/5ecc2416-f956-4273-b729-d0d30556013f/ja-JP/chapter4-createfirstcomp/20-step2)にて実操作を行う。
 
     <br>
     <br>
@@ -169,9 +173,10 @@ AWS Greengrassは IoT Coreの機能の1つであり、IoT Core の管理下に�
     - コマンドの実行に成功すると、指定したコンポーネントがGreengras上に登録される。<p>
         - 実際に登録されるのはレシピのみで、アーティファクトはレシピ内で指定したS3バケットに別途保存する必要がある。
         - コンポーネントのバージョンは、レシピ内のComponentVersionパラメーターの値が反映される。
+
     - その後は、マネジメントコンソール上でAWS IoTのGreengrasデバイス→デプロイを開き、手順に従って新たなデプロイ設定を作成することでコアデバイスへのデプロイが実行できる。<p>
         - この時、コアデバイスをグループ化しておくと、複数のコアデバイスに対してまとめてデプロイを実行できる。<p>
-    - 後述するハンズオンの[4.3 カスタムコンポーネントのパブリッシュ](https://github.com/yuki-hakozaki/SE_Learning/wiki/%E8%AA%B2%E9%A1%8C8_AWS-IoT-Greengrass%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6#43-%E3%82%AB%E3%82%B9%E3%82%BF%E3%83%A0%E3%82%B3%E3%83%B3%E3%83%9D%E3%83%BC%E3%83%8D%E3%83%B3%E3%83%88%E3%81%AE%E3%83%91%E3%83%96%E3%83%AA%E3%83%83%E3%82%B7%E3%83%A5)にて実操作を行う。
+    - 後述するハンズオンの[4.3 カスタムコンポーネントのパブリッシュ](https://catalog.us-east-1.prod.workshops.aws/workshops/5ecc2416-f956-4273-b729-d0d30556013f/ja-JP/chapter4-createfirstcomp/30-step3)にて実操作を行う。
 
 
 <br>
@@ -256,9 +261,9 @@ AWS Greengrassは IoT Coreの機能の1つであり、IoT Core の管理下に�
 ### 4. コンポーネントの作成
 ### 4.1 コンポーネントの作成
 - このセクションでは、実際にアーティファクトとレシピを作成する。<p>
-- 以下のコマンドでは、artifactsフォルダと.pyファイルを作成している。親ディレクトリ名は「GreengrassCore」となっているが、厳密にこれである必要はなく、何でもよい。
+- 以下のコマンドで、artifactsフォルダと.pyファイルを作成している。親ディレクトリ名は「GreengrassCore」となっているが、厳密にこれである必要はなく、何でもよい。
 
-    ```
+    ```python
     mkdir -p ~/environment/GreengrassCore/artifacts/com.example.HelloWorld/1.0.0 && touch ~/environment/GreengrassCore/artifacts/com.example.HelloWorld/1.0.0/hello_world.py
     ```
 
@@ -266,7 +271,7 @@ AWS Greengrassは IoT Coreの機能の1つであり、IoT Core の管理下に�
 
 - 同様に、以下のコマンドでrecipesフォルダと.jsonファイルを作成している。
 
-    ```
+    ```python
     mkdir -p ~/environment/GreengrassCore/recipes && touch ~/environment/GreengrassCore/recipes/com.example.HelloWorld-1.0.0.json
     ```
 
@@ -299,12 +304,12 @@ AWS Greengrassは IoT Coreの機能の1つであり、IoT Core の管理下に�
     - 1行目：デプロイコマンド
     - 2-3行目：レシピおよびアーティファクトディレクトリの指定
     - 4行目：デプロイを行う(既に存在する場合はマージする)コンポーネントとそのバージョンの指定
-```
-sudo /greengrass/v2/bin/greengrass-cli deployment create \
-  --recipeDir ~/environment/GreengrassCore/recipes \
-  --artifactDir ~/environment/GreengrassCore/artifacts \
-  --merge "com.example.HelloWorld=1.0.0"
-```
+  ```python
+  sudo /greengrass/v2/bin/greengrass-cli deployment create \
+    --recipeDir ~/environment/GreengrassCore/recipes \
+    --artifactDir ~/environment/GreengrassCore/artifacts \
+    --merge "com.example.HelloWorld=1.0.0"
+  ```
 - 上記のように、アーティファクトとレシピが格納されているディレクトリは明示的に指定できるので、今回は両方ともGreengrassCoreディレクトリ内に存在するが、厳密に同じ階層にある必要はない。<p>
 
 - デプロイ先は、マシンの`/greengrass/v2/packages/artifacts`および`recipes`である。編集した`~/environment/GreengrassCore`以下のコードが動いている訳ではない点に注意。<p>
@@ -317,13 +322,14 @@ sudo /greengrass/v2/bin/greengrass-cli deployment create \
 ### 4.3 カスタムコンポーネントのパブリッシュ
 - このセクションでは、デプロイ操作のうち「リモートからのデプロイ」を行っている。
     - CMSでは、主に開発が完了したバージョンのコンポーネントをAWS上に登録し、複数の端末に同時にデプロイする、という時に使用する。<p>
+
 - S3バケットの作成、レシピの修正、アーティファクトのアップロードについては解説省略。
 - 以下のコマンドにより、ローカルで作成したコンポーネントをGreengrassに登録する。
-```
+```python
 cd /home/ubuntu/environment/GreengrassCore/recipes && aws greengrassv2 create-component-version  --inline-recipe fileb://com.example.HelloWorld-1.0.0.json --region $AWS_DEFAULT_REGION
 ```
 - コマンド実行後、マネジメントコンソール上の「コンポーネント→マイコンポーネント」を開くと、作成したコンポーネントが登録されていることが確認できる。
-- 「コンポーネントのクラウドからのデプロイ」では、マネジメントコンソール上から実際にリモートデプロイを実行している。アーティファクトは同じものを流用しているので、リモートデプロイが成功したかどうかは、`/greengrass/v2/packages/recipes`を確認し、リモートデプロイ用のjsonに置き換わっているかどうかで確認できる。
+- 「コンポーネントのクラウドからのデプロイ」では、マネジメントコンソール上からリモートデプロイを実行する。アーティファクトは同じものを流用しているので、リモートデプロイが成功したかどうかは、`/greengrass/v2/packages/recipes`を確認し、リモートデプロイ用のjsonに置き換わっているかどうかで確認できる。
 
 
 <br>
