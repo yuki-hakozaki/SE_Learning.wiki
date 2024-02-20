@@ -387,7 +387,7 @@
 1. 「localhost:3001」を開いているブラウザから、CMSの設定タブを表示する。<p>
     - 左端の選択項目に「RGBセンサーの点灯テスト」という項目が増えており、それをクリックしてテキスト、スイッチが表示されればフロントエンドの開発は完了。<p>
     - スイッチをオンにすると`/api/sensors/rgb_light_on`に、オフにすると`/api/sensors/rgb_light_off`にPOSTリクエストを送る。
-        - ブラウザコンソールのネットワークタブを開きながら操作すると、リクエストを出していることを確認できる。
+        - ブラウザコンソールのネットワークタブを開きながら操作すると、リクエストを出していることを確認できる。<p>
     - フロントエンドのみなので、この時点でスイッチを押してもまだ何も起こらない。
 
     <p>
@@ -526,6 +526,9 @@
             - component: メッセージの発行元のコンポーネント。今回は「com.chitose-bio.cms.Web」から発行するので、webとなっている。
             - target: メッセージの送信先のコンポーネント。今回は「com.chitose-bio.cms.RGBSensor」で受けるので、rgbとなっている。
             - action: 実行操作。ここではlight_onかlight_offになっている。
+
+        <br>
+
         - 左側の変数名は、分かりやすい範囲で自由に記述する。
         - なお、トピックそのものは単なる文字列でしかなく、本来は何らかの意味を持つ必要はない(極論、"abcdefg"などでも機能はする)。pubsubが動作する上で重要なのは、そのトピック=文字列を、パブリッシャーとサブスクライバーの間で共有していることである。
 
@@ -533,8 +536,8 @@
     <br>
 
 1. `cts-sensor/greengrass/components/artifacts/com.chitose-bio.cms.RGBSensor`を開き、「rgb_check.py」というファイルを作成する。
-    - このアーティファクトディレクトリは、RGBセンサーの機能全般に関するコードが格納されている。
-    - rgb_check.pyには、以下を記述する。
+    - このアーティファクトディレクトリには、RGBセンサーの機能全般に関するコードが格納されている。
+    - rgb_check.pyには、以下を記述する。このファイルによって、センサーLEDの実際の点灯操作が行われる。
     <details><summary>rgb_check.py</summary><div>
 
     ```python
@@ -605,7 +608,7 @@
     <br>
 
 1. `cts-sensor/greengrass/components/artifacts/com.chitose-bio.cms.Web/controllers/api/sensors.py`を開く。
-    - sensors.pyは、各種センサー機能をトリガーするAPIエンドポイントをまとめたファイルである。
+    - sensors.pyは、各種センサー機能をトリガーするためのAPIエンドポイントをまとめたファイルである。
     - ここでは、各エンドポイントにリクエストが送られると、指定したトピックにメッセージを送る。つまりpubsubにおけるパブリッシャーの機能が記述されている。
     - フロントエンド側で、スイッチ操作により`/api/sensors/rgb_light_on`と`/api/sensors/rgb_light_off`にPOSTリクエストを送る仕組みを作成したので、それを受ける側の仕組みをここに作成する。
     - sensors.pyの末尾に以下を追記する。
@@ -629,7 +632,7 @@
 
     <br>
     
-    - `/api/sensors/rgb_light_on`にリクエストが渡されると、`api_sensors_rgb_light_on`関数が実行される。これはcommon.pubsubモジュールの`publish_message`関数を呼び出し、1.で作成したトピック`CMD_RGB_LIGHT_CHECK_ON`に対して空のメッセージを発行している。つまり、この仕組みがpubsubにおける「パブリッシャー」の役割を果たす。
+    - `/api/sensors/rgb_light_on`にリクエストが渡されると、`api_sensors_rgb_light_on`関数が実行される。これはcommon.pubsubモジュールの`publish_message`関数を呼び出し、1.で作成したトピック`CMD_RGB_LIGHT_CHECK_ON`に対して空のメッセージを発行している。この仕組みがpubsubにおける「パブリッシャー」の役割を果たす。
     - `/api/sensors/rgb_light_off`についても同様のことが起こる。
     - CMSにおけるpubsubは、「メッセージが発行された」という情報そのものをトリガーとしているので、メッセージ内容は空でもよい。
 
@@ -651,7 +654,7 @@
     <br>
 
 1. `cts-sensor/greengrass/components/artifacts/com.chitose-bio.cms.RGBSensor/subscribes`を開き、「check_light_on.py」および「check_light_off.py」を作成する。
-    - このディレクトリには、RGBセンサーの機能をトリガーするpubsubサブスクライバーの設定ファイルが格納されている。
+    - このディレクトリには、RGBセンサーの機能を実行するためのpubsubサブスクライバーの設定ファイルが格納されている。
     - check_light_on.pyには、以下を記述する。
 
     <details><summary>check_light_on.py</summary><div>
@@ -740,7 +743,7 @@
     <br>
 
     - パブリッシャーやサブスクライバーの機能は、「AWS IoT Device SDK v2」の[awsiot.greengrasscoreipc](https://aws.github.io/aws-iot-device-sdk-python-v2/awsiot/greengrasscoreipc.html)というモジュールによって提供されている。
-    - こちらはドキュメントが英語かつ膨大なので、具体的な実装例は[Greengrasの公式ドキュメント](https://docs.aws.amazon.com/ja_jp/greengrass/v2/developerguide/ipc-publish-subscribe.html)を参照。CMSはIPCクライアントV1を使用しているので、最下部にあるV1の実装例を参照する。
+    - 上記はドキュメントが英語かつ膨大なので、具体的な実装例は[Greengrasの公式ドキュメント](https://docs.aws.amazon.com/ja_jp/greengrass/v2/developerguide/ipc-publish-subscribe.html)を参照。CMSはIPCクライアントV1を使用しているので、最下部にあるV1の実装例を参照する。
 
     <br>
     <br>
