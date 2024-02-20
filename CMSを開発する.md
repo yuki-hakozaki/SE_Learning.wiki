@@ -20,8 +20,8 @@
 <p>
 
 - CMSv1
-    - 今回は「feature/cmsunite」ブランチ、かつハッシュ値が「0ae7270...」であるコンポーネントをインストールしたものを使用する。これはセンサーテスト実装直前のコミットである。
-    - `cts-sensor`リポジトリをクローンし、`git switch feature/cmsunite`でブランチを切り替え、`git switch --detach 0ae7270`でコミットを表示し、これをCMSにインストールする。
+    - 今回は「feature/cmsunite」ブランチ、かつハッシュ値が「0ae7270...」であるコンポーネントをデプロイ済のものを使用する。これはセンサーテスト実装直前のコミットである。
+    - Macのgitで`cts-sensor`リポジトリをクローンし、`git switch feature/cmsunite`でブランチを切り替え、`git switch --detach 0ae7270`でコミットを表示し、これをCMSにデプロイする。
 
 <br>
 
@@ -38,11 +38,12 @@
 - 通常、新たに開発したコンポーネントを検証するには、そのつどローカルデプロイを実行する必要があるが、フロントエンドに限っては、既に起動しているCMSのコンポーネントを借りることで、デプロイせずとも即座に変更点を確認することができる。(詳細は[オリジン間リソース共有、CORS](https://zenn.dev/syo_yamamoto/articles/445ce152f05b02)を参照。)
 
 <br>
+<br>
 
 ### 準備
 1. デプロイが完了しているCMSを起動し、任意のLANに接続する。
-1. 開発環境のMacを同じLANに接続する。ここでMacのブラウザからCMSのアプリが開けるかを確認すると良い。
-1. `cts-sensor/greengrass/components/artifacts/com.chitose-bio.cms.Web`コンポーネントを開き、.envファイルを作成、以下を記述しローカルデプロイする。<p>
+1. 開発環境のMacを同じLANに接続し、MacのブラウザからCMSのアプリが開けるかを確認する。
+1. Macで`cts-sensor/greengrass/components/artifacts/com.chitose-bio.cms.Web`コンポーネントを開き、.envファイルを作成、以下を記述しローカルデプロイする。<p>
     - これはCORSを許可するための環境変数である。
     ```
     CORS_ORIGINS=http://localhost:3001
@@ -52,16 +53,18 @@
 
 1. `cts-sensor/greengrass/components/frontend_cms`でCUIを開き、以下を実行する。<p>
     ```
-    REACT_APP_API_HOST=http://192.168.n.n:5000 PORT=3001 yarn start
+    REACT_APP_API_HOST=http://{CMSのローカルIP}:5000 PORT=3001 yarn start
     ```
     - IPアドレスはCMSが実際に示す番号に合わせる。「PORT=」のポート番号は、.envで許可した番号と同じである必要がある。
-1. ブラウザでCMSのアプリが起動すれば成功。稀にブラウザのキャッシュが原因でロード画面のまま変化しない場合があるので、その場合はプライベートウィンドウからアクセスするとよい。
+1. ブラウザでCMSのアプリが起動すれば成功。
+    - 稀にブラウザのキャッシュが原因でロード画面のまま変化しない場合があるので、その場合はプライベートウィンドウからアクセスするとよい。
+    - それでもロード画面から変化しない場合は、CMS内の`/greengrass/v2/packages/artifacts/com.chitose-bio.cms.Web`を確認し、.envファイルが存在することを確認する。存在しない場合はローカルデプロイをやり直す。
 
 <br>
 <br>
 
 ### chakraUIについて
-- CMSのUIには、[chakraUI](https://chakra-ui.com/getting-started)というReactライブラリが使用されている。これは一言で言えば、「CSSを使用しなくても、直感的かつ簡単に画一的なスタイルを有するHTMLを作成できる」ライブラリである。<p>
+- CMSのUIには、[chakraUI](https://chakra-ui.com/getting-started)というReactライブラリが使用されている。これは「CSSを使用しなくても、簡単に画一的なスタイルを有するHTMLを作成できる」ライブラリである。<p>
 - 例として、以下の3つのコードを示す。<p>
     <details><summary>sample.html</summary><div>
 
@@ -148,7 +151,7 @@
 
     <br>    
 
-- 上記3つのコードそれぞれを[HTMLのプレイグラウンド](https://seleniumbase.io/w3schools/)および[chakraUIのプレイグラウンド](https://play.chakra-ui.com/playground?code=)に貼り付けてシミュレートすると、全て同じUIを表示する。しかし、chakraUIを使用した.tsxコードが最もシンプルであることが分かる。このように、Reactでフロントエンドを開発する際にchakraUIは便利である。
+- 上記3つのコードそれぞれを[HTMLのプレイグラウンド](https://seleniumbase.io/w3schools/)および[chakraUIのプレイグラウンド](https://play.chakra-ui.com/playground?code=)に貼り付けてシミュレートすると、全て同じUIを表示する。しかし、chakraUIを使用した.tsxコードが最もシンプルであることが分かる。このように、Reactでフロントエンドを開発する際にchakraUIは有用となる。
 - 一方で、chakraUIのマークアップをHTMLにそのまま使用することはできず、React内でのみ使用可能なため、その点は注意が必要である。
 
 <br>
@@ -382,9 +385,10 @@
 
 
 1. 「localhost:3001」を開いているブラウザから、CMSの設定タブを表示する。<p>
-    - 左端の選択項目に「RGBセンサーの点灯テスト」という項目が増えており、それをクリックしてテキスト、スイッチが表示されればフロントエンドの開発は完了。
+    - 左端の選択項目に「RGBセンサーの点灯テスト」という項目が増えており、それをクリックしてテキスト、スイッチが表示されればフロントエンドの開発は完了。<p>
     - スイッチをオンにすると`/api/sensors/rgb_light_on`に、オフにすると`/api/sensors/rgb_light_off`にPOSTリクエストを送る。
-    - フロントエンドのみなので、この時点でスイッチを押しても当然何も起こらない。
+        - ブラウザコンソールのネットワークタブを開きながら操作すると、リクエストを出していることを確認できる。
+    - フロントエンドのみなので、この時点でスイッチを押してもまだ何も起こらない。
 
     <p>
 
@@ -403,7 +407,7 @@
 
 ### pubsubについて
 - pubsubの正しい定義と解説は他のドキュメントに譲る。([参考サイト1](https://future-architect.github.io/articles/20230613a/)、[参考サイト2](https://laboratory.kiyono-co.jp/69/gcp/))、
-- pubsubを簡単に説明すると、「複数の処理を緩やかに連携させつつ、連続的、または同時に実行するための手法」と考えることができる。
+- pubsubを簡単に説明すると、「メッセージの発行(パブリッシュ)と購読(サブスクライブ)という仕組みを用いて、複数のプログラムを疎に連携させる仕組み」である。
 
     <details><summary>pubsubの概念を示すデモコード</summary><div>
 
@@ -529,7 +533,7 @@
     <br>
 
 1. `cts-sensor/greengrass/components/artifacts/com.chitose-bio.cms.RGBSensor`を開き、「rgb_check.py」というファイルを作成する。
-    - このアーティファクトディレクトリは、RGBセンサーの機能提供に関するコードが格納されている。
+    - このアーティファクトディレクトリは、RGBセンサーの機能全般に関するコードが格納されている。
     - rgb_check.pyには、以下を記述する。
     <details><summary>rgb_check.py</summary><div>
 
@@ -603,7 +607,7 @@
 1. `cts-sensor/greengrass/components/artifacts/com.chitose-bio.cms.Web/controllers/api/sensors.py`を開く。
     - sensors.pyは、各種センサー機能をトリガーするAPIエンドポイントをまとめたファイルである。
     - ここでは、各エンドポイントにリクエストが送られると、指定したトピックにメッセージを送る。つまりpubsubにおけるパブリッシャーの機能が記述されている。
-    - フロントエンド側で、スイッチの状態により`/api/sensors/rgb_light_on`と`/api/sensors/rgb_light_off`にPOSTリクエストを送る仕組みを作成したので、それを受ける側の仕組みをここに作成する。
+    - フロントエンド側で、スイッチ操作により`/api/sensors/rgb_light_on`と`/api/sensors/rgb_light_off`にPOSTリクエストを送る仕組みを作成したので、それを受ける側の仕組みをここに作成する。
     - sensors.pyの末尾に以下を追記する。
 
     ```python
@@ -624,6 +628,12 @@
     ```
 
     <br>
+    
+    - `/api/sensors/rgb_light_on`にリクエストが渡されると、`api_sensors_rgb_light_on`関数が実行される。これはcommon.pubsubモジュールの`publish_message`関数を呼び出し、1.で作成したトピック`CMD_RGB_LIGHT_CHECK_ON`に対して空のメッセージを発行している。つまり、この仕組みがpubsubにおける「パブリッシャー」の役割を果たす。
+    - `/api/sensors/rgb_light_off`についても同様のことが起こる。
+    - CMSにおけるpubsubは、「メッセージが発行された」という情報そのものをトリガーとしているので、メッセージ内容は空でもよい。
+
+    <p>
 
     - flaskでURLのルーティングを行う場合は、通常`@app.route("/endpointURL", methods=["POST"])`という構文を使用する。しかし、sensors.pyにはインポート文の直下に以下のような変数が定義されている。
 
@@ -632,20 +642,16 @@
 
     # ”変数名”(bpでなくてもよい) = Blueprint("識別名",__name__, url_prefix="URLの接頭辞")　という記述ルール
     ```
-    - このため、「app.route」の代わりに「bp.route」と入力すると、その先でルーティングされたURLの先頭に、自動的に`url_prefix`で指定したURLが挿入されるようになる。
-    - 上記の例で言えば、`@bp.route("/rgb_light_on", methods=["POST"])`は、実際には`/api/sensors/rgb_light_on`に対するルーティングを行なっていることになる。
+    - このため、「app.route」の代わりに「bp.route」と入力すると、その先でルーティングするURLの先頭に、自動的に`url_prefix`で指定したURLが挿入されるようになる。
+    - そのため、`@bp.route("/rgb_light_on", methods=["POST"])`と記述した場合は、実際には`/api/sensors/rgb_light_on`に対するルーティングを行なっていることになる。
 
-    <br>
-    
-    - `/api/sensors/rgb_light_on`にリクエストが渡されると、`api_sensors_rgb_light_on`関数が実行される。これはcommon.pubsubモジュールの`publish_message`関数を呼び出し、1.で作成したトピック`CMD_RGB_LIGHT_CHECK_ON`に対して空のメッセージを発行している。つまり、この仕組みがpubsubにおける「パブリッシャー」の役割を果たす。
-    - `api_sensors_rgb_light_off`についても同様のことが起こる。
-    - CMSにおけるpubsubは、「メッセージが発行された」という情報そのものをトリガーとしているので、メッセージ内容は空でもよい。
+
     
     <br>
     <br>
 
 1. `cts-sensor/greengrass/components/artifacts/com.chitose-bio.cms.RGBSensor/subscribes`を開き、「check_light_on.py」および「check_light_off.py」を作成する。
-    - このディレクトリには、RGBセンサーの機能に関するpubsubサブスクライバーの設定が記述されている。
+    - このディレクトリには、RGBセンサーの機能をトリガーするpubsubサブスクライバーの設定ファイルが格納されている。
     - check_light_on.pyには、以下を記述する。
 
     <details><summary>check_light_on.py</summary><div>
@@ -733,7 +739,8 @@
 
     <br>
 
-    - パブリッシャーやサブスクライバーの機能は、「AWS IoT Device SDK v2」の「[awsiot.greengrasscoreipc](https://aws.github.io/aws-iot-device-sdk-python-v2/awsiot/greengrasscoreipc.html)」というモジュールによって提供されている。(ドキュメントが英語かつ膨大なので、全くまとめきれていない)
+    - パブリッシャーやサブスクライバーの機能は、「AWS IoT Device SDK v2」の[awsiot.greengrasscoreipc](https://aws.github.io/aws-iot-device-sdk-python-v2/awsiot/greengrasscoreipc.html)というモジュールによって提供されている。
+    - こちらはドキュメントが英語かつ膨大なので、具体的な実装例は[Greengrasの公式ドキュメント](https://docs.aws.amazon.com/ja_jp/greengrass/v2/developerguide/ipc-publish-subscribe.html)を参照。CMSはIPCクライアントV1を使用しているので、最下部にあるV1の実装例を参照する。
 
     <br>
     <br>
@@ -761,8 +768,9 @@
 ## デプロイ
 
 - すべての変更を保存し、ローカルデプロイを実行する。デプロイ完了後、CMSのアプリを起動する。
-    ```
-    再掲：ローカルデプロイは、cts-sensor/greengrassディレクトリで、以下のコマンドを実行する。
+
+    ```python
+    # 再掲：ローカルデプロイは、cts-sensor/greengrassディレクトリで、以下のコマンドを実行する。
 
     python -m deploy cmsunite local merge --host={ip_addr} --password={cms_admin_password} --profile={aws_profile}
     ```
