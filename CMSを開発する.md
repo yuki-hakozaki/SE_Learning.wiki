@@ -302,6 +302,9 @@
     <br>
 
 1. 次に、「Settings.tsx」と同じ階層に「CheckRGB」というフォルダーを作り、中に「CheckRGB.tsx」を作成する。
+    - このコードでは、スイッチの状態によってtoggleSensorMutationの値を決定し、LEDをオンオフさせるためのリクエストを送信している。
+
+    <br>
 
     <details><summary>CheckRGB.tsx</summary><div>
 
@@ -352,6 +355,9 @@
     - 左端の選択項目に「RGBセンサーの点灯テスト」という項目が増えており、それをクリックしてテキスト、スイッチが表示されればフロントエンドの開発は完了。<p>
     - スイッチをオンにすると`/api/sensors/rgb_light_on`に、オフにすると`/api/sensors/rgb_light_off`にPOSTリクエストを送る。
         - ブラウザコンソールのネットワークタブを開きながら操作すると、リクエストを出していることを確認できる。
+
+    <p>
+
     - フロントエンドのみなので、この時点でスイッチを押してもまだ何も起こらない。
 
     <p>
@@ -363,7 +369,10 @@
 
 ## バックエンド開発
 - CMSのバックエンドには、主にpythonが使用されている。
-     - WebアプリのフレームワークとしてはFlask、コンポーネント間の連携システムには、Greengrassのpython用SDKである[awsiot.greengrasscoreipc](https://aws.github.io/aws-iot-device-sdk-python-v2/awsiot/greengrasscoreipc.html)が使用されている。<p>
+     - WebアプリのフレームワークとしてはFlask、コンポーネント間の連携システムには、Greengrassのpython用SDKである[awsiot.greengrasscoreipc](https://aws.github.io/aws-iot-device-sdk-python-v2/awsiot/greengrasscoreipc.html)が使用されている。
+
+<p>
+
 - バックエンドの動作検証には、毎回のローカルデプロイが必要となる。
 - CMSで動作するコンポーネント間の連携には、PubSubという仕組みが使われている。
 
@@ -377,10 +386,10 @@
 <p>
 
 - 例として、CMSでは以下のような仕組みでコンポーネント同士が連携している部分がある。
-    - パブリッシャー：フロントエンドからAPIエンドポイントにリクエストがあった場合、指定したトピックに空のメッセージを送る。
-    - サブスクライバー：購読しているトピックにメッセージが送られた場合、それをトリガーにして各種メソッドを実行する。
+    - フロントエンドからAPIエンドポイントにリクエストがあった場合、指定したトピックに空のメッセージを送る。(パブリッシャー)
+    - 購読しているトピックにメッセージが送られた場合、それをトリガーにして各種メソッドを実行する。(サブスクライバー)
 
-- トピックを介して非同期的に通信を行うことで、直接的な依存関係を持たずにセンサー機能実行の命令が伝達される。これにより、システム全体の保守性や拡張性を高めることができる。
+- トピックを介してコンポーネント間で非同期的に通信を行うことで、直接的な依存関係を持たずにセンサー機能実行の命令が伝達される。これにより、システム全体の保守性や拡張性を高めることができる。
 
 <br>
 <br>
@@ -388,7 +397,10 @@
 ### 開発
 - バックエンドで想定される流れは以下の通り。<p>
     - RGBセンサー点灯に使用する新しいトピックを作成する。
-        - 本来、トピックを作成するという概念はないが、CMSでは設計上のルールとして各トピックを定数として設定している。<p>
+        - 本来、トピックを作成するという概念はないが、CMSでは設計上のルールとして各トピックを定数として設定している。
+
+    <p>
+
     - RGBセンサーを点灯・消灯させるコードを作成する。
     - フロントエンドからのリクエストを受ける、APIエンドポイントを作成する。
     - エンドポイントへのリクエストをトリガーとして、トピックのメッセージを発行する仕組みを作成する。
@@ -403,11 +415,14 @@
     CMD_RGB_LIGHT_CHECK_OFF = "cmd/cms/web/rgb/light_off"
     ```
     - トピックの作成規則は以下に従う。
-        - cmd/{package}/{component}/{target}/{action} <p>
+        - cmd/{package}/{component}/{target}/{action}
             - package: パッケージ名。現状はcmsかcmsrgb。
             - component: メッセージの発行元のコンポーネント。今回は「com.chitose-bio.cms.Web」から発行するので、webとなっている。
             - target: メッセージの送信先のコンポーネント。今回は「com.chitose-bio.cms.RGBSensor」で受けるので、rgbとなっている。
             - action: 実行操作。ここではlight_onかlight_offになっている。
+
+        <p>
+
         - 左側の定数名は、分かりやすい範囲で自由に記述する。
         - なお、トピックそのものは単なる文字列でしかなく、本来は何らかの意味を持つ必要はない(極論、"abcdefg"などでも機能はする)。PubSubが動作する上で重要なのは、そのトピック=文字列を、パブリッシャーとサブスクライバーの間で共有していることである。
 
@@ -417,6 +432,9 @@
 1. `cts-sensor/greengrass/components/artifacts/com.chitose-bio.cms.RGBSensor`を開き、「rgb_check.py」というファイルを作成する。
     - このアーティファクトディレクトリは、RGBセンサーの機能全般に関するコードが格納されている。
     - rgb_check.pyには、以下を記述する。このコードでは、LightStateの状態によってLEDのオンオフを切り替える処理を実装している。
+
+    <p>
+
     <details><summary>rgb_check.py</summary><div>
 
     ```python
@@ -492,6 +510,8 @@
     - フロントエンド側で、スイッチ操作により`/api/sensors/rgb_light_on`と`/api/sensors/rgb_light_off`にPOSTリクエストを送る仕組みを作成したので、それを受ける側の仕組みをここに作成する。
     - sensors.pyの末尾に以下を追記する。
 
+    <p>
+
     ```python
     @bp.route("/rgb_light_on", methods=["POST"])
     def api_sensors_rgb_light_on():
@@ -537,6 +557,8 @@
     - このディレクトリには、RGBセンサーの機能をトリガーするための、PubSubサブスクライバーの設定ファイルが格納されている。
     - check_light_on.pyには、以下を記述する。
 
+    <p>
+
     <details><summary>check_light_on.py</summary><div>
 
     ```python
@@ -577,11 +599,13 @@
     ```
     </div></details>
 
-    <br>
+    <p>
 
     - 初めに`StreamHandler`クラスを定義している。その中の`on_stream_event`メソッドにより、2.で作成した`rgb_check.py`の`change_light_state`メソッドが、引数`LightState.ON`で呼び出されている。<p>
     - `subscribe`関数では、`CMD_RGB_LIGHT_CHECK_ON`トピックをサブスクライブし、メッセージを待ち受ける。トピックにメッセージが送られると、インスタンス化した`StreamHandler`クラスのメソッドが実行される。<p>
     - 同様に、check_light_off.pyに以下を記述する。
+
+    <p>
 
     <details><summary>check_light_off.py</summary><div>
 
