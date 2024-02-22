@@ -369,7 +369,7 @@
 
 ## バックエンド開発
 - CMSのバックエンドには、主にpythonが使用されている。
-     - WebアプリのフレームワークとしてはFlask、コンポーネント間の連携システムには、Greengrassのpython用SDKである[awsiot.greengrasscoreipc](https://aws.github.io/aws-iot-device-sdk-python-v2/awsiot/greengrasscoreipc.html)が使用されている。
+     - WebアプリのフレームワークとしてはFlask、コンポーネント間の連携システムには、Greengrassのpython用SDKである[AWS IoT Device SDK](https://aws.github.io/aws-iot-device-sdk-python-v2/)が使用されている。
 
 <p>
 
@@ -380,8 +380,9 @@
 <br>
 
 ### PubSubについて
+
+- PubSubは、「メッセージの発行(パブリッシュ)と購読(サブスクライブ)という仕組みを用いて、複数のプログラムを疎結合する仕組み」である。
 - 詳細や正確な定義ついては他のドキュメントに譲る。([参考サイト1](https://future-architect.github.io/articles/20230613a/)、[参考サイト2](https://laboratory.kiyono-co.jp/69/gcp/))
-- ソフトウェア開発におけるPubSubは、「メッセージの発行(パブリッシュ)と購読(サブスクライブ)という仕組みを用いて、複数のプログラムを疎結合する仕組み」である。
 
 <p>
 
@@ -397,7 +398,7 @@
 ### 開発
 - バックエンドで想定される流れは以下の通り。<p>
     - RGBセンサー点灯に使用する新しいトピックを作成する。
-        - 本来、トピックを作成するという概念はないが、CMSでは設計上のルールとして各トピックを定数として設定している。
+        - 本来、トピックを作成するという概念はないが、CMSでは設計上のルールとして各トピックを定数として定義している。
 
     <p>
 
@@ -510,8 +511,6 @@
     - フロントエンド側で、スイッチ操作により`/api/sensors/rgb_light_on`と`/api/sensors/rgb_light_off`にPOSTリクエストを送る仕組みを作成したので、それを受ける側の仕組みをここに作成する。
     - sensors.pyの末尾に以下を追記する。
 
-    <p>
-
     ```python
     @bp.route("/rgb_light_on", methods=["POST"])
     def api_sensors_rgb_light_on():
@@ -557,8 +556,6 @@
     - このディレクトリには、RGBセンサーの機能をトリガーするための、PubSubサブスクライバーの設定ファイルが格納されている。
     - check_light_on.pyには、以下を記述する。
 
-    <p>
-
     <details><summary>check_light_on.py</summary><div>
 
     ```python
@@ -599,13 +596,11 @@
     ```
     </div></details>
 
-    <p>
+    <br>
 
     - 初めに`StreamHandler`クラスを定義している。その中の`on_stream_event`メソッドにより、2.で作成した`rgb_check.py`の`change_light_state`メソッドが、引数`LightState.ON`で呼び出されている。<p>
     - `subscribe`関数では、`CMD_RGB_LIGHT_CHECK_ON`トピックをサブスクライブし、メッセージを待ち受ける。トピックにメッセージが送られると、インスタンス化した`StreamHandler`クラスのメソッドが実行される。<p>
     - 同様に、check_light_off.pyに以下を記述する。
-
-    <p>
 
     <details><summary>check_light_off.py</summary><div>
 
