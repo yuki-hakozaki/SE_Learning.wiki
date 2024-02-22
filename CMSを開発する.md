@@ -34,8 +34,8 @@
 <br>
 
 ## フロントエンド開発
-- CMSのフロントエンドにはReactが使用されており、基本的には.tsxを使用して開発していく。
-- 通常、新たに開発したコンポーネントを検証するには、そのつどローカルデプロイを実行する必要があるが、フロントエンドに限っては、既に起動しているCMSのコンポーネントを借りることで、デプロイせずとも即座に変更点を確認することができる。(詳細は[オリジン間リソース共有、CORS](https://zenn.dev/syo_yamamoto/articles/445ce152f05b02)を参照。)
+- CMSのフロントエンドにはReactが使用されており、基本的にはTypescriptを使用して開発していく。
+- 通常、新たに開発したコンポーネントを検証するには、そのつどローカルデプロイを実行する必要がある。しかし、フロントエンドに限っては既に起動しているCMSのコンポーネントを借りることで、デプロイせずとも即座に変更点を確認することができる。(詳細は[オリジン間リソース共有、CORS](https://zenn.dev/syo_yamamoto/articles/445ce152f05b02)を参照。)
 
 <br>
 <br>
@@ -63,96 +63,60 @@
 <br>
 <br>
 
-### chakraUIについて
-- CMSのUIには、[chakraUI](https://chakra-ui.com/getting-started)というReactライブラリが使用されている。これは「CSSを使用しなくても、簡単に画一的なスタイルを有するHTMLを作成できる」ライブラリである。<p>
-- 例として、以下の3つのコードを示す。<p>
-    <details><summary>sample.html</summary><div>
+### ChakraUIについて
+- CMSのUIには、[ChakraUI](https://chakra-ui.com/getting-started)というReactベースのUIコンポーネントライブラリが使用されている。<p>
+    - ChakraUIは、UIを表示するためのエレメントがあらかじめコンポーネント化されており、UIの要素やスタイルをシンプルに記述することができる。
 
-    ```html
-        <!DOCTYPE html>
-        <html lang="en">
-        <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Simple UI Example</title>
-        <style>
-        .container {
-            margin: 20px;
-            padding: 20px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
+
+
+        <details><summary>chakraUIなしのコード例</summary><div>
+
+        ```tsx
+        import React from 'react';
+
+        export const App = () => {
+        return (
+            <div style={{ margin: "20px", padding: "20px", border: "1px solid #E2E8F0", borderRadius: "8px" }}>
+            <p style={{ marginBottom: "20px" }}>サンプルテキスト</p>
+            <button style={{ backgroundColor: "#3182CE", color: "white", padding: "8px 16px", border: "none", borderRadius: "4px", cursor: "pointer" }}>
+                ボタン
+            </button>
+            </div>
+        );
         }
-        .button {
-            background-color: blue;
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-        }
-        .text {
-            margin-bottom: 20px;
-        }
-        </style>
-        </head>
-        <body>
 
-        <div class="container">
-        <div class="text">サンプルテキスト</div>
-        <button class="button">ボタン</button>
-        </div>
+        export default App;
+        ```
+        </div></details>
 
-        </body>
-        </html>
-    ```
-    </div></details>
 
-    <br>
+        <details><summary>chakraUIありのコード例</summary><div>
 
-    <details><summary>sample.tsx (chakraUIなし)</summary><div>
+        ```tsx
+        import React from 'react';
+        import { Box, Button, Text } from '@chakra-ui/react';
 
-    ```tsx
-    import React from 'react';
+        export const App = () => {
+        return (
+            <Box margin="20px" padding="20px" border="1px" borderColor="gray.200" borderRadius="8px">
+            <Text marginBottom="20px">サンプルテキスト</Text>
+            <Button colorScheme="blue">ボタン</Button>
+            </Box>
+        )}
 
-    export const App = () => {
-    return (
-        <div style={{ margin: "20px", padding: "20px", border: "1px solid #E2E8F0", borderRadius: "8px" }}>
-        <p style={{ marginBottom: "20px" }}>サンプルテキスト</p>
-        <button style={{ backgroundColor: "#3182CE", color: "white", padding: "8px 16px", border: "none", borderRadius: "4px", cursor: "pointer" }}>
-            ボタン
-        </button>
-        </div>
-    );
-    }
+        export default App;
+        ```
+        </div></details>
 
-    export default App;
-    ```
-    </div></details>
+    <p>
 
-    <br>
+    - [プログレスバー](https://chakra-ui.com/docs/components/progress)や[ダイアログ](https://chakra-ui.com/docs/components/alert-dialog)などの視覚効果の高いUIや、[スライダー](https://chakra-ui.com/docs/components/slider)、[モーダル](https://chakra-ui.com/docs/components/modal)などのインタラクティブなUIなども簡単に実装することができる。
+    - その他、UIの表示や制御に特化した[カスタムフック](https://chakra-ui.com/docs/hooks/use-boolean)も用意されている。
 
-    <details><summary>sample.tsx (chakraUIあり)</summary><div>
 
-    ```tsx
-    import React from 'react';
-    import { Box, Button, Text } from '@chakra-ui/react';
 
-    export const App = () => {
-    return (
-        <Box margin="20px" padding="20px" border="1px" borderColor="gray.200" borderRadius="8px">
-        <Text marginBottom="20px">サンプルテキスト</Text>
-        <Button colorScheme="blue">ボタン</Button>
-        </Box>
-    )}
 
-    export default App;
-    ```
-    </div></details>
 
-    <br>    
-
-- 上記3つのコードそれぞれを[HTMLのプレイグラウンド](https://seleniumbase.io/w3schools/)および[chakraUIのプレイグラウンド](https://play.chakra-ui.com/playground?code=)に貼り付けてシミュレートすると、全て同じUIを表示する。しかし、chakraUIを使用した.tsxコードが最もシンプルであることが分かる。このように、Reactでフロントエンドを開発する際にchakraUIは有用となる。
-- 一方で、chakraUIのマークアップをHTMLにそのまま使用することはできず、React内でのみ使用可能なため、その点は注意が必要である。
 
 <br>
 <br>
@@ -387,7 +351,7 @@
 1. 「localhost:3001」を開いているブラウザから、CMSの設定タブを表示する。<p>
     - 左端の選択項目に「RGBセンサーの点灯テスト」という項目が増えており、それをクリックしてテキスト、スイッチが表示されればフロントエンドの開発は完了。<p>
     - スイッチをオンにすると`/api/sensors/rgb_light_on`に、オフにすると`/api/sensors/rgb_light_off`にPOSTリクエストを送る。
-        - ブラウザコンソールのネットワークタブを開きながら操作すると、リクエストを出していることを確認できる。<p>
+        - ブラウザコンソールのネットワークタブを開きながら操作すると、リクエストを出していることを確認できる。
     - フロントエンドのみなので、この時点でスイッチを押してもまだ何も起こらない。
 
     <p>
@@ -398,107 +362,25 @@
 <br>
 
 ## バックエンド開発
-- CMSのバックエンドには、pythonのflaskが主に使用されている。
+- CMSのバックエンドには、主にpythonが使用されている。
+     - WebアプリのフレームワークとしてはFlask、コンポーネント間の連携システムには、Greengrassのpython用SDKである[awsiot.greengrasscoreipc](https://aws.github.io/aws-iot-device-sdk-python-v2/awsiot/greengrasscoreipc.html)が使用されている。<p>
 - バックエンドの動作検証には、毎回のローカルデプロイが必要となる。
-- 加えて、「pubsub」という仕組みによって、各コンポーネントが疎結合している設計となっている。
+- CMSで動作するコンポーネント間の連携には、PubSubという仕組みが使われている。
 
 <br>
 <br>
 
-### pubsubについて
-- pubsubの正しい定義と解説は他のドキュメントに譲る。([参考サイト1](https://future-architect.github.io/articles/20230613a/)、[参考サイト2](https://laboratory.kiyono-co.jp/69/gcp/))、
-- pubsubを簡単に説明すると、「メッセージの発行(パブリッシュ)と購読(サブスクライブ)という仕組みを用いて、複数のプログラムを疎に連携させる仕組み」である。
+### PubSubについて
+- 詳細や正確な定義ついては他のドキュメントに譲る。([参考サイト1](https://future-architect.github.io/articles/20230613a/)、[参考サイト2](https://laboratory.kiyono-co.jp/69/gcp/))
+- ソフトウェア開発におけるPubSubは、「メッセージの発行(パブリッシュ)と購読(サブスクライブ)という仕組みを用いて、複数のプログラムを疎結合する仕組み」である。
 
-    <details><summary>pubsubの概念を示すデモコード</summary><div>
+<p>
 
-    ```python
-    class PubSub:
-        def __init__(self):
-            self.subscribers = dict()
-            # 空の辞書　self.subscribersを作成
+- 例として、CMSでは以下のような仕組みでコンポーネント同士が連携している部分がある。
+    - パブリッシャー：フロントエンドからAPIエンドポイントにリクエストがあった場合、指定したトピックに空のメッセージを送る。
+    - サブスクライバー：購読しているトピックにメッセージが送られた場合、それをトリガーにして各種メソッドを実行する。
 
-        def subscribe(self, topic, callback):
-        # トピックと関数を紐づける(サブスクライブする)処理
-            if topic not in self.subscribers:
-                self.subscribers[topic] = []
-            self.subscribers[topic].append(callback)
-            # 辞書が空だった場合、self.subscribersにtopic名をキーにした空のリストを作成
-            # そのリストに、引数から与えられるcallback関数を追加
-
-        def publish(self, topic, message=None):
-            for callback in self.subscribers.get(topic, []):
-                callback(message)
-            # topicに紐づくcallback関数を全て取得し、引数messageを与えて実行する処理
-            # ここではメッセージが発行されたかどうかが重要なので、messageの内容自体は空でもよい
-            # 指定したtopicが存在しない場合は空のリスト[]を返す
-            
-
-    # デモメソッド:足し算
-    def calculate_addition(message):
-        result = 10 + 5 + 0
-        print(f"Addition result: {result}")
-
-    # デモメソッド:引き算
-    def calculate_subtraction(message):
-        result = 10 - 5 - 0
-        print(f"Subtraction result: {result}")
-
-    # デモメソッド:掛け算
-    def calculate_multiplication(message):
-        result = 10 * 5 * 0
-        print(f"Multiplication result: {result}")
-
-    # PubSubシステムのインスタンスを作成
-    pubsub = PubSub()
-
-    # トピック名を指定し、それに対するサブスクライバーとして3つのデモメソッドを登録
-    pubsub.subscribe("calculation_topic", calculate_addition)
-    pubsub.subscribe("calculation_topic", calculate_subtraction)
-    pubsub.subscribe("calculation_topic", calculate_multiplication)
-
-    # トピックに空のメッセージをパブリッシュして、トピックに紐づくメソッドをトリガー
-    pubsub.publish("calculation_topic")
-    ```
-    </div></details>
-
-    <br>
-
-- デモコードでは、「calculation_topic」のパブリッシュがトリガーとなり、3つの計算メソッドが実行される。実際のアプリケーションでは、この計算メソッドが各種サービスを提供する機能にあたる。
-- メッセージを送る側は、「メッセージを送る」以上の動作には関与せず、またメッセージを受け取る側は「メッセージを受け取る」以上の動作を期待していない。これにより、各機能が疎に連携する仕組みが実現し、仮にどこかのサービスで局所的なエラーが発生したとしても、それによりシステム全体がダウンするという可能性が低くなる。
-- 下記のコードのように、pubsubを使わずにメソッドを直接呼び出す場合、各コードが密に連携してしまう。この状態で、各サービス内でエラーハンドリングが適切に実装されていない場合、その例外が呼び出し元のコードに波及し、システム全体がダウンするリスクが高まる。
-
-    <details><summary>pubsubを使わないコードの例</summary><div>
-
-    ```python
-    # デモメソッド:足し算
-    def calculate_addition():
-        result = 10 + 5
-        print(f"Addition result: {result}")
-
-    # デモメソッド:引き算
-    def calculate_subtraction():
-        result = 10 - 5
-        print(f"Subtraction result: {result}")
-
-    # デモメソッド:掛け算
-    def calculate_multiplication():
-        result = 10 * 5
-        print(f"Multiplication result: {result}")
-
-    # すべての計算メソッドを直接実行するメイン関数
-    def execute_calculations():
-        calculate_addition()
-        calculate_subtraction()
-        calculate_multiplication()
-
-    # メイン関数を実行して、すべての計算メソッドをトリガー
-    execute_calculations()
-    ```
-    </div></details>
-
-    <br>
-
-- なお上記のデモコードでは、pubsubの定義、実際のメソッド、サブスクライブ操作、パブリッシュ操作が1つのコードに収まっているが、CMSではそれぞれ分別して開発されている。
+- トピックを介して非同期的に通信を行うことで、直接的な依存関係を持たずにセンサー機能実行の命令が伝達される。これにより、システム全体の保守性や拡張性を高めることができる。
 
 <br>
 <br>
@@ -506,7 +388,7 @@
 ### 開発
 - バックエンドで想定される流れは以下の通り。<p>
     - RGBセンサー点灯に使用する新しいトピックを作成する。
-        - 本来、トピックを作成するという概念はないが、CMSでは設計上のルールとして各トピックを環境変数として設定している。<p>
+        - 本来、トピックを作成するという概念はないが、CMSでは設計上のルールとして各トピックを定数として設定している。<p>
     - RGBセンサーを点灯・消灯させるコードを作成する。
     - フロントエンドからのリクエストを受ける、APIエンドポイントを作成する。
     - エンドポイントへのリクエストをトリガーとして、トピックのメッセージを発行する仕組みを作成する。
@@ -526,18 +408,15 @@
             - component: メッセージの発行元のコンポーネント。今回は「com.chitose-bio.cms.Web」から発行するので、webとなっている。
             - target: メッセージの送信先のコンポーネント。今回は「com.chitose-bio.cms.RGBSensor」で受けるので、rgbとなっている。
             - action: 実行操作。ここではlight_onかlight_offになっている。
-
-        <br>
-
-        - 左側の変数名は、分かりやすい範囲で自由に記述する。
-        - なお、トピックそのものは単なる文字列でしかなく、本来は何らかの意味を持つ必要はない(極論、"abcdefg"などでも機能はする)。pubsubが動作する上で重要なのは、そのトピック=文字列を、パブリッシャーとサブスクライバーの間で共有していることである。
+        - 左側の定数名は、分かりやすい範囲で自由に記述する。
+        - なお、トピックそのものは単なる文字列でしかなく、本来は何らかの意味を持つ必要はない(極論、"abcdefg"などでも機能はする)。PubSubが動作する上で重要なのは、そのトピック=文字列を、パブリッシャーとサブスクライバーの間で共有していることである。
 
     <br>
     <br>
 
 1. `cts-sensor/greengrass/components/artifacts/com.chitose-bio.cms.RGBSensor`を開き、「rgb_check.py」というファイルを作成する。
-    - このアーティファクトディレクトリには、RGBセンサーの機能全般に関するコードが格納されている。
-    - rgb_check.pyには、以下を記述する。このファイルによって、センサーLEDの実際の点灯操作が行われる。
+    - このアーティファクトディレクトリは、RGBセンサーの機能全般に関するコードが格納されている。
+    - rgb_check.pyには、以下を記述する。このコードでは、LightStateの状態によってLEDのオンオフを切り替える処理を実装している。
     <details><summary>rgb_check.py</summary><div>
 
     ```python
@@ -608,8 +487,8 @@
     <br>
 
 1. `cts-sensor/greengrass/components/artifacts/com.chitose-bio.cms.Web/controllers/api/sensors.py`を開く。
-    - sensors.pyは、各種センサー機能をトリガーするためのAPIエンドポイントをまとめたファイルである。
-    - ここでは、各エンドポイントにリクエストが送られると、指定したトピックにメッセージを送る。つまりpubsubにおけるパブリッシャーの機能が記述されている。
+    - sensors.pyは、各種センサー機能をトリガーするAPIエンドポイントをまとめたファイルである。
+    - ここでは、各エンドポイントにリクエストが送られると、指定したトピックにメッセージを送る。つまりPubSubにおけるパブリッシャーの機能が記述されている。
     - フロントエンド側で、スイッチ操作により`/api/sensors/rgb_light_on`と`/api/sensors/rgb_light_off`にPOSTリクエストを送る仕組みを作成したので、それを受ける側の仕組みをここに作成する。
     - sensors.pyの末尾に以下を追記する。
 
@@ -632,21 +511,22 @@
 
     <br>
     
-    - `/api/sensors/rgb_light_on`にリクエストが渡されると、`api_sensors_rgb_light_on`関数が実行される。これはcommon.pubsubモジュールの`publish_message`関数を呼び出し、1.で作成したトピック`CMD_RGB_LIGHT_CHECK_ON`に対して空のメッセージを発行している。この仕組みがpubsubにおける「パブリッシャー」の役割を果たす。
+    - `/api/sensors/rgb_light_on`にリクエストが渡されると、`api_sensors_rgb_light_on`関数が実行される。これはcommon.pubsubモジュールの`publish_message`関数を呼び出し、1.で作成したトピック`CMD_RGB_LIGHT_CHECK_ON`に対して空のメッセージを発行している。つまり、この仕組みがPubSubにおける「パブリッシャー」の役割を果たす。
     - `/api/sensors/rgb_light_off`についても同様のことが起こる。
-    - CMSにおけるpubsubは、「メッセージが発行された」という情報そのものをトリガーとしているので、メッセージ内容は空でもよい。
+    - CMSにおけるPubSubは、「メッセージが発行された」という情報そのものをトリガーとしているので、メッセージ内容は空でもよい。
 
-    <p>
+    <br>
 
-    - flaskでURLのルーティングを行う場合は、通常`@app.route("/endpointURL", methods=["POST"])`という構文を使用する。しかし、sensors.pyにはインポート文の直下に以下のような変数が定義されている。
+    - FlaskでURLのルーティングを行う場合は、通常`@app.route("/endpointURL", methods=["POST"])`という構文を使用する。しかし、sensors.pyにはインポート文の直下に以下のような変数が定義されている。
 
     ```python
     bp = Blueprint("sensors", __name__, url_prefix="/api/sensors")
 
     # ”変数名”(bpでなくてもよい) = Blueprint("識別名",__name__, url_prefix="URLの接頭辞")　という記述ルール
     ```
+    - これは[Blueprint](https://msiz07-flask-docs-ja.readthedocs.io/ja/latest/blueprints.html)と呼ばれるFlaskの機能の一つである。
     - このため、「app.route」の代わりに「bp.route」と入力すると、その先でルーティングするURLの先頭に、自動的に`url_prefix`で指定したURLが挿入されるようになる。
-    - そのため、`@bp.route("/rgb_light_on", methods=["POST"])`と記述した場合は、実際には`/api/sensors/rgb_light_on`に対するルーティングを行なっていることになる。
+    - `@bp.route("/rgb_light_on", methods=["POST"])`と記述した場合は、実際には`/api/sensors/rgb_light_on`に対するルーティングを行なっていることになる。
 
 
     
@@ -654,7 +534,7 @@
     <br>
 
 1. `cts-sensor/greengrass/components/artifacts/com.chitose-bio.cms.RGBSensor/subscribes`を開き、「check_light_on.py」および「check_light_off.py」を作成する。
-    - このディレクトリには、RGBセンサーの機能を実行するためのpubsubサブスクライバーの設定ファイルが格納されている。
+    - このディレクトリには、RGBセンサーの機能をトリガーするための、PubSubサブスクライバーの設定ファイルが格納されている。
     - check_light_on.pyには、以下を記述する。
 
     <details><summary>check_light_on.py</summary><div>
@@ -696,6 +576,8 @@
 
     ```
     </div></details>
+
+    <br>
 
     - 初めに`StreamHandler`クラスを定義している。その中の`on_stream_event`メソッドにより、2.で作成した`rgb_check.py`の`change_light_state`メソッドが、引数`LightState.ON`で呼び出されている。<p>
     - `subscribe`関数では、`CMD_RGB_LIGHT_CHECK_ON`トピックをサブスクライブし、メッセージを待ち受ける。トピックにメッセージが送られると、インスタンス化した`StreamHandler`クラスのメソッドが実行される。<p>
@@ -742,8 +624,8 @@
 
     <br>
 
-    - パブリッシャーやサブスクライバーの機能は、「AWS IoT Device SDK v2」の[awsiot.greengrasscoreipc](https://aws.github.io/aws-iot-device-sdk-python-v2/awsiot/greengrasscoreipc.html)というモジュールによって提供されている。
-    - 上記はドキュメントが英語かつ膨大なので、具体的な実装例は[Greengrasの公式ドキュメント](https://docs.aws.amazon.com/ja_jp/greengrass/v2/developerguide/ipc-publish-subscribe.html)を参照。CMSはIPCクライアントV1を使用しているので、最下部にあるV1の実装例を参照する。
+    - 前述の通り、パブリッシャーやサブスクライバーの機能は、「AWS IoT Device SDK v2」の[awsiot.greengrasscoreipc](https://aws.github.io/aws-iot-device-sdk-python-v2/awsiot/greengrasscoreipc.html)というモジュールによって提供されている。
+    - こちらはドキュメントが英語かつ膨大なので、具体的な実装例は[Greengrasの公式ドキュメント](https://docs.aws.amazon.com/ja_jp/greengrass/v2/developerguide/ipc-publish-subscribe.html)を参照。CMSはIPCクライアントV1を使用しているので、最下部にあるV1の実装例を参照する。
 
     <br>
     <br>
