@@ -394,6 +394,13 @@
     ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/8d5562c6-5d51-47eb-a4db-e17a82b0c4d4)
 
 
+<br>
+<br>
+
+## メモ
+- CMSのバックエンドにはFlaskが使用されている。
+- フロントエンドに関しては、ステップ5で学習するReactと呼ばれるライブラリを使用している。
+
 ## 参考サイト
 - Flask学習ブログ
 (https://www.learning-nao.com/?cat=170)
