@@ -8,7 +8,7 @@
 
 <p>
 
-なお、今回はコード内にSQL文が含まれているが、SQLの扱い方については[ステップ4](https://github.com/yuki-hakozaki/SE_Learning/wiki/%E8%AA%B2%E9%A1%8C4_SQL%E3%82%92%E5%AD%A6%E7%BF%92%E3%81%99%E3%82%8B)に詳しいため、先にそちらを学習してもよい。
+なお、今回はコード内にSQL文が含まれているが、SQLの扱い方については[ステップ4](https://github.com/yuki-hakozaki/SE_Learning/wiki/%E3%82%B9%E3%83%86%E3%83%83%E3%83%974%EF%BC%9ASQL%E3%82%92%E5%AD%A6%E7%BF%92%E3%81%99%E3%82%8B)に詳しいため、先にそちらを学習してもよい。
 
 <br>
 <br>
