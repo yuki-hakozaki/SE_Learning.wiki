@@ -1,11 +1,13 @@
-## 5回目課題内容
-Node.jsを用いてTodoアプリを作成する。
-- サーバーサイドはTypescriptを用い、API形式で作成する。
+## 本課題内容
+Node.jsは、JavaScriptをバックエンドで実行するための環境であり、MiMAPの構成やCMSv1のGUIツールとして使用されている。ここではTypescriptやReactなどのNodeモジュールの扱いを学び、ライブラリを用いたアプリ開発の基礎を習得する。
+
+今回もTodoアプリ作成を通して理解を深める。要件は以下の通りである：
+- バックエンドはTypescriptを用い、API形式で作成する。
 - フロントエンドはReact.jsを用いる。
 
+<br>
+<br>
 
-## 課題の狙い
-Node.jsは、JavaScriptをサーバーサイドで実行するための環境であり、MiMAPの構成やCMSv1のGUIツールとして使用されている。ここではTypescriptやReactなどのNodeモジュールの扱いを学ぶことで、社内システムやアプリ開発の基礎を習得する。
 
 ## 実施環境、ツール
 - Windows10 x64 OS　または　Ubuntu 22.04.2 OS
@@ -14,7 +16,19 @@ Node.jsは、JavaScriptをサーバーサイドで実行するための環境で
     - Typescript 5.1.6
     - React 18.2.0
 
+<br>
+<br>
+
+## 到達目標
+- Typescriptの記述方法、およびReactの使い方(TSXの記述方法やコンポーネントの作り方)について理解する。
+
+<br>
+<br>
+
 ## 実施内容
+※コードが上手く動かない時は、コード内のコメントを全て削除してから種々の操作を実行してください。
+
+<br>
 
 
 ### 1. Node.jsのインストール
@@ -38,6 +52,7 @@ Node.jsはJavascriptの実行・開発環境であり、主にフロントエン
 どちらの場合でも、手順完了後に`node --version`および`npm --version`を実行すると、インストールできたかどうかを確認できる。
 
 <br>
+<br>
 
 ### 2. yarnのインストール
 
@@ -47,6 +62,7 @@ Node.jsはJavascriptの実行・開発環境であり、主にフロントエン
 - `-g`オプションをつけることで、グローバルパッケージとしてインストールする。これにより、全てのディレクトリで`yarn`を実行可能になる。
 - モジュールのインストールには、ローカルの開発環境に行うものと、`yarn`のようにグローバルに行うものの2種類があるが、それについては後述する。
 
+<br>
 <br>
 
 ### 3. バックエンド環境の構築
@@ -80,6 +96,7 @@ Node.jsはJavascriptの実行・開発環境であり、主にフロントエン
 - 最後に、Typescriptの初期設定を行う。CUIを開き、`npx tsc --init`を実行する。すると、「tsconfig.json」というファイルが生成される。これはTypescriptの設定ファイルで、Javascriptへコンパイルする際のモジュールのインポート方法などに関わる。以上で、バックエンドの環境構築が完了する。
 
 <br>
+<br>
 
 <details><summary>モジュールのインストールについて</summary><div>
 
@@ -91,7 +108,8 @@ Node.jsはJavascriptの実行・開発環境であり、主にフロントエン
 
 - この時、`yarn global add モジュール名` のようにグローバル指定オプションをつけると、yarn自身をインストールした時のようにグローバルモジュールとして使用可能になる。
 - モジュールをグローバル化すると、全てのディレクトリでそのモジュールが使用可能になる一方で、そのモジュールは単一のバージョンしか使用できなくなる。
-- 実際の開発においては、複数のモジュール間の相性の問題を考慮し、意図的にモジュールのバージョンを使い分けることがある。例えば、モジュールA、B、Cの3つがあったとして、Bはバージョン1のAとしか動かないが、Cはバージョン2のAとしか動かないという事があるかも知れない。その場合、Aをグローバルインストールしていると、どちらか一方の環境でしかAを使えなくなるため、厄介である。
+- 実際の開発においては、複数のモジュール間の相性の問題を考慮し、意図的にモジュールのバージョンを使い分けることがある。
+    - 例えば、モジュールA、B、Cの3つがあったとして、Bはバージョン1のAとしか動かないが、Cはバージョン2のAとしか動かないという事があるかも知れない。その場合、Aをグローバルインストールしていると、どちらか一方の環境でしかAを使えなくなるため、厄介である。
 - そのため、上記のyarnやこれより先の課題で登場する「PM2」や「AWS CDK」など、基本的にシステム全体で使うことが想定されるモジュールのみをグローバルインストールし、それ以外は個別の環境にインストールするというのがセオリーである。
 - また、yarnとnpmは別のディレクトリでモジュールを管理するため、デフォルトではyarnでインストールしたグローバルモジュールがCUI上で実行できないことがある。その場合は、yarnが管理しているディレクトリパスをプログラム実行環境変数に登録する必要がある。
 
@@ -142,9 +160,9 @@ APIとは「Application Programming Interface」の略称であり、一般的�
 - 概念の理解のため、まずは簡単な例として乱数生成アプリを作成する。4.で作成した開発環境は一旦使わない。
 - 適当な場所に「number」というフォルダーを作成し、そこで`yarn init -y`を実行する。
 - 続けて、`yarn add express`を実行する。expressはWebアプリ作成のためのフレームワークであり、Pythonで言う所のFlaskに相当する。
-- 同じ階層で、サーバーサイド、フロントエンドとして以下の2つのコードを作成し、保存する。
+- 同じ階層で、バックエンド、フロントエンドとして以下の2つのコードを作成し、保存する。
 
-<details><summary>index.js(サーバーサイド)</summary><div>
+<details><summary>index.js(バックエンド)</summary><div>
 
 ```Javascript
 
@@ -413,11 +431,10 @@ __ii. [Todoアプリ(React未使用)](https://github.com/yuki-hakozaki/SE_Learni
   </div></details>
 
 <br>
-<br>
 
-- 1つ上の階層に戻り、サーバーサイドとして「index.ts」ファイルを作成し、以下のコードを記述する。
+- 1つ上の階層に戻り、バックエンドとして「index.ts」ファイルを作成し、以下のコードを記述する。
 - このコードは、JavascriptではなくTypescriptであり、拡張子も.jsではなく.tsとなっている。書き方はほぼJavascriptと同じだが、`interface TodoItem`の行で型指定を行う点が異なる。型指定を行うことで、エラーの早期発見や可読性・メンテナンス性の向上につながる。<br>
-<details><summary>index.ts(サーバーサイド)</summary><div>
+<details><summary>index.ts(バックエンド)</summary><div>
 
   ```Typescript
 
@@ -430,7 +447,7 @@ __ii. [Todoアプリ(React未使用)](https://github.com/yuki-hakozaki/SE_Learni
   app.use(express.static('web')); // webフォルダの中身を公開する
   // リクエストとレスポンスの処理過程に必要となるモジュールは、app.useによる宣言が必要になる。
 
-  interface TodoItem { // 各引数の型指定を行う。フロント側で型指定しているので、サーバー側で行う必要がなくなる。
+  interface TodoItem { // 各引数の型指定を行う。
       id: string;
       title: string;
       done: boolean;
@@ -527,11 +544,15 @@ __ii. [Todoアプリ(React未使用)](https://github.com/yuki-hakozaki/SE_Learni
 
 - 実際にこのファイルを用いてサーバーを起動する際には、jsファイルにコンパイルし、Javascriptとして実行する必要がある。ターミナルを開き、`npx tsc index.ts`を実行すると、.tsファイルを.jsファイルへコンパイルできる。
 
+<br>
+
 <details><summary>コンパイルエラーが起きた場合</summary><div>
 <br>
 
 - 上記コマンドを実行する際、恐らく高確率で`This module is declared with 'export =', and can only be used with a default import when using the 'esModuleInterop' flag.`というエラーが発生する。多くの記事では、これはtsconfig.jsonの`esModuleInterop`フラグをTrueにすることで解決できると記されているが、何故かこの環境では既に当該項目がTrueになっているにも関わらず上記エラーが頻出した。その場合は、一次的な解決策として`tsc`コマンド実行時に直接`esModuleInterop`フラグを指定することでコンパイルできる。しかし、根本的な原因は不明。例：`npx tsc --esModuleInterop index.ts`
 </div></details>
+
+<br>
 
 - 最後に、`node index.js`を実行する。ターミナル画面に`Listening on port 3000`が表示されればサーバーの起動に成功しており、ブラウザからlocalhost:3000にアクセスすることでアプリを起動できる。
 
@@ -550,10 +571,10 @@ __iii. [Todoアプリ(React使用)](https://github.com/yuki-hakozaki/SE_Learning
 - 「開発環境の構築」で作成した「front」のpackage.jsonに、`multer`, `uuid`, `cors`, `sqlite3`を`yarn add`でインストールする。
 - `React/front/src`フォルダを開き、「App.tsx」「index.tsx」「reportWebVitals.ts」以外のフォルダを削除する(それら以外は、今回は使用しない)。
 - 「index.tsx」を開き、`import './index.css';`の行を削除する。index.cssは削除したため、この行を削除しないとインポートエラーが起こる。
-- srcフォルダの中に新たに「Todolist.tsx」「TodoItem.tsx」「NewTodoItemForm.tsx」ファイルを作成し、以下のコードを記述する。「App.tsx」に関しては、既存のものを上書きする。
-- 下記の4つのコードは、ii.のindex.htmlを機能ごとに4つのコンポーネントに分割したものである。
+- srcフォルダの中に新たに「Todolist.tsx」「TodoItem.tsx」「NewTodoItemForm.tsx」ファイルを作成する。
+- 下記の4つのコードを記述する。これらは、ii.のindex.htmlを機能ごとに4つのコンポーネントに分割したものである。「App.tsx」に関しては、既存のものを上書きする。
 
-<details><summary>App.tsx：<p>&nbsp;&nbsp;&nbsp;&nbsp;各URLのエンドポイントにそれぞれのメソッドでアクセスする機能、および各ボタン、チェックボックスを押した際の処理</summary><div>
+<details><summary>App.tsx：<p>&nbsp;&nbsp;&nbsp;&nbsp;各URLのエンドポイントにそれぞれのメソッドでリクエストする機能、および各ボタン、チェックボックスを押した際の処理</summary><div>
 
 ```tsx
 import React, { useState, useEffect } from 'react';
@@ -621,11 +642,11 @@ const App = (): JSX.Element => {
   const updateTodoItem = (id: number, done: boolean): void => {
   // updateTodoItem関数を定義
     fetch(`http://localhost:3001/api/v1/item/${id}`, {
-    // './api/v1/item/${id}'にPUTでリクエスト。idは各タスク固有のidで、元はサーバーサイドのuuidで付与されたもの。
+    // './api/v1/item/${id}'にPUTでリクエスト。idは各タスク固有のidで、元はバックエンドのuuidで付与されたもの。
       method: 'PUT',
       // メソッドはPUT。
       body: JSON.stringify({ done }),
-      // リクエストボディとして、JSONデータ中のdone要素を指定。doneは初めサーバーサイドでfalseを与えられているが、
+      // リクエストボディとして、JSONデータ中のdone要素を指定。doneは初めバックエンドでfalseを与えられているが、
       // ここより下のhandleCheckboxChange関数にて反転処理が行われているため、元のdoneから反転した値がサーバーへ送られる。
       headers: { 'Content-Type': 'application/json' },
     })
@@ -1093,28 +1114,15 @@ app.listen(3001, () => console.log('Listening on port 3001'));
 - `npx tsc --esModuleInterop server.ts`を実行し、tsファイルをjsファイルにコンパイルする。その後、`tsc server.js`を実行すると、バックエンド側のサーバーが起動する。
 - その後ブラウザのアプリを操作すると、タスクの登録や削除などの機能が使えるようになっていることが確認できる。これにより、Reactを用いたアプリの作成が完了した。
 
-<br>
-
-
-
-
 
 
 <br>
 <br>
-<br>
--- 以下、筥崎が最初に取り組んだ際の所感 --
-
-## 学習したこと、理解できたこと
-- Reactの使い方。見よう見まね + ChatGPTを使ってとりあえずアプリのみを完成させたので、初めはTypescriptやReactの構文があまり理解できなかったが、Wiki化するにあたりコードを1行ずつ読み込み、理解した内容をコメントで残した結果、かなり理解が進んだ。
-
-## 残課題
-- Reactの学習。まだ完全には理解したとは言い難いので、上記のアプリとコメントを読み返し、引き続きReactの学習を続ける。
-
-## 検討事項
 
 
-## 所感、メモ
+## メモ
+- CMSのフロントエンドにはReactが使われている。
+- Node.jsはJavaScriptをバックエンドで実行するための環境であるが、CMSにおいてバックエンドはFlaskで構築されているため、Node.jsはReactを用いたフロントエンド構築のみに使用されていることになる。
 
 
 ## 参考サイト
