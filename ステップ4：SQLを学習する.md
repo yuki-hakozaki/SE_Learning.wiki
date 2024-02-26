@@ -1,15 +1,23 @@
-## 4回目課題内容
-提示された内容に従ってSQLを実行し、データを取得する。
+## 本課題内容
 
-
-## 課題の狙い
 SQLの記述および実行方法を習得し、データベースの操作や管理方法について学ぶ。問題文は、リポジトリの[課題_SQLの学習.pdf](https://github.com/yuki-hakozaki/SE_Learning/blob/branch1/%E8%AA%B2%E9%A1%8C4/%E8%AA%B2%E9%A1%8C_SQL%E3%81%AE%E5%AD%A6%E7%BF%92.pdf)を参照。
 
+<br>
+<br>
 
 ## 実施環境、ツール
 - Windows10 x64 OS　または　Ubuntu 22.04.2 OS
 - Visual Studio Code 1.80.1 
 - DB Browser for SQLite　3.12.2
+
+<br>
+<br>
+
+## 到達目標
+- データベースの作成とSQLの記述方法について理解する。
+
+<br>
+<br>
 
 ## 実施内容
 
@@ -19,7 +27,7 @@ SQLの記述および実行方法を習得し、データベースの操作や�
 - windowsの場合
     - 公式サイト(https://sqlitebrowser.org/dl/) にアクセスし、インストーラーをダウンロードして画面の指示に従ってインストールする。ビット数は使用するWindowsのOSのものに合わせる。
 
-<br>
+<p>
 
 - Ubuntuの場合
     - ターミナルで`sudo apt install sqlitebrowser -y`と入力する。
@@ -249,22 +257,7 @@ HAVING SUM(g.score) = (
 
 <br>
 <br>
-<br>
--- 以下、筥崎が最初に取り組んだ際の所感 --
 
-## 学習したこと、理解できたこと
-- データベースの作成とSQLの記述について
-
-
-## 残課題
-- GUIを使わずにデータベースを作成すること
-    - 今回は、DB Browser for SQLiteの「テーブルの定義を編集」機能を用いてテーブルやカラムを作成したが、CUI上で`CREATE TABLE`を実行することでも同じことができる。
-
-## 検討事項
-- なし
-
-## 所感、メモ
-- どういうときにサブクエリを使用する必要があるか、という点が一番理解に時間を要した。
 
 
 ## 参考サイト
