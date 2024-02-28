@@ -71,7 +71,11 @@ VScodeをインストール、起動した後、Pythonの拡張機能を有効�
 
 
 ### 3. Webアプリ作成用フレームワークをインストールする
-Webアプリ用フレームワークとして、今回は「Flask」を使用する。Flaskについての説明は次回以降の課題で行うため、ここでは特に取り上げない。CUIを起動し、`pip install flask SQLAlchemy flask-sqlalchemy`実行する。実行後、`pip list`を実行し、Flask、SQLAlchemy、flask-sqlalchemyのインストールが確認できる。<p>
+Webアプリ用フレームワークとして、今回は「Flask」を使用する。Flaskはシンプルで軽量なWebアプリケーションフレームワークであり、URLへのルーティングやリクエスト処理など、Web APIを提供するための基本的な機能がサポートされている。
+
+<p>
+
+CUIを起動し、`pip install flask SQLAlchemy flask-sqlalchemy`実行する。実行後、`pip list`を実行し、Flask、SQLAlchemy、flask-sqlalchemyのインストールが確認できる。<p>
 ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/82067cec-91eb-46e6-9d66-00eef5e3b74b)
 
 ---
