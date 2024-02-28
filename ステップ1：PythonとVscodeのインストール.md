@@ -50,10 +50,10 @@ VScodeはマイクロソフトが開発したコードエディタである。Wi
 
 
 VScodeの公式サイト"https://code.visualstudio.com/" にアクセスすると、現在使用しているOSに対応するダウンロードボタンが表示されるので、ボタンをクリックするとページが自動で遷移する。その後、インストーラーがダウンロードされるので、それを起動し画面の指示に従ってVScodeをインストールする。Ubuntuにおいて、「アーカイブマネージャー」と「ソフトウェアのインストール」の選択画面が出た場合は、「ソフトウェアのインストール」を選択する。<p>
-Windowsの場合<p>
+- Windowsの場合<p>
 ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/150a58ad-9fc0-4543-b9df-adba19315497)
 <br>
-Ubuntuの場合<p>
+- Ubuntuの場合<p>
 ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/d3990a67-f809-40c1-9139-92716af7c9a8)
 
 
