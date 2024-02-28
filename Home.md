@@ -6,15 +6,48 @@
 ## CMS開発に必要な知識・技術
 ### バックエンド
 - Python
-    - Flask：軽量なWebアプリケーションフレームワーク。URLへのルーティングやリクエスト処理など、Web APIを提供するための基本的な機能がサポートされている。
-
-
-### フロントエンド
-- Node.js
-    - Typescript：型定義可能なJavascriptの拡張言語。基本構文はJavascriptと同じであり、互換性がある。
-    - 
+    - [Flask](https://msiz07-flask-docs-ja.readthedocs.io/ja/latest/)
+        - 軽量なWebアプリケーションフレームワーク。URLへのルーティングやリクエスト処理など、Web APIを提供するための基本的な機能がサポートされている。Flask自体はシンプルな機能しか有していないが、用途に応じた拡張機能を追加することができる。
+        <p>
+    - [AWS IoT Device SDK v2 for Python](https://aws.github.io/aws-iot-device-sdk-python-v2/index.html)
+        - PythonのアプリがAWS IoT Coreサービスと通信するためのライブラリ。CMSにおいてはGreengrassコンポーネント間の連携システムを構築する部分で使用されている。
 
 <br>
+
+### フロントエンド
+- [Node.js](https://nodejs.org/en)
+
+    - [Typescript](https://www.typescriptlang.org/ja/)
+        - 型定義可能なJavascriptの拡張言語。基本構文はJavascriptと同じであり、最終的にJavascriptへトランスパイルされて実行されるので、両者には高い互換性がある。
+
+    <p>
+
+    - [React](https://ja.react.dev/)
+        - WebアプリのUI開発に特化したJavascriptライブラリ。UIを機能ごとに分割して開発し、それをネスト(入れ子)して利用するというコンポーネントベースの設計思想を有しいる。JavaScript XML(JSX)という拡張構文により、HTMLに似た構文をJavaScriptコード内に直接記述することができる。
+
+    <p>
+
+    - [ChakraUI](https://chakra-ui.com/getting-started)
+        - ReactベースのUIコンポーネントライブラリ。UIを表示するためのエレメントがあらかじめコンポーネント化されており、UIの要素やスタイルをシンプルに記述することができる。また視覚効果の高いUIや、インタラクティブなUIなども簡単に実装することができる。
+
+
+<br>
+
+### インフラストラクチャー
+- Python
+    - [Ansible](https://www.ansible.com/)
+        - PythonベースのITプロセス自動化ツール。サーバーマシンを対象としたソフトウェアインストールやアプリのデプロイなどを、SSHを通じて遠隔・自動で実行する。冪等性を担保しており、システムの状態が目的の設定に達していれば変更を加えず、必要な変更のみを行う。プロセス実行のための設定ファイルはYAMLで記述する。
+
+<br>
+
+- AWS
+    - [AWS Cloud Development Kit (CDK)](https://aws.amazon.com/jp/cdk/)
+        - AWSの各種リソースを、プログラムの実行によって自動で設定・起動できるフレームワーク。複数の言語が利用可能。
+
+    <p>
+
+    - [IoT Core(Greengras)](https://aws.amazon.com/jp/greengrass/)
+        - IoT機器とAWSを接続するための環境を提供するAWSサービス。Greengrassは IoT Coreの機能の1つであり、IoT Core の管理下にあるデバイスに対し、AWS上からアプリケーションの構築とデプロイを行う機能を提供する。
 
 ## 事前準備
 - [Windowsユーザー向けLinux環境構築方法](https://github.com/yuki-hakozaki/SE_Learning/wiki/Windows%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E5%90%91%E3%81%91Linux%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E6%96%B9%E6%B3%95)
