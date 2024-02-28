@@ -423,4 +423,9 @@
 - 	【SQL】CREATE TABLE をわかりやすく３分で解説
 (https://it-biz.online/it-skills/create-table/)
 
+<br>
+
+## 次のステップ
+[ステップ3：作成したアプリをAWSのEC2にデプロイする](https://github.com/yuki-hakozaki/SE_Learning/wiki/%E3%82%B9%E3%83%86%E3%83%83%E3%83%973%EF%BC%9A%E4%BD%9C%E6%88%90%E3%81%97%E3%81%9F%E3%82%A2%E3%83%97%E3%83%AA%E3%82%92AWS%E3%81%AEEC2%E3%81%AB%E3%83%87%E3%83%97%E3%83%AD%E3%82%A4%E3%81%99%E3%82%8B)
+
 
