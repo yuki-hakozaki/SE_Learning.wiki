@@ -52,9 +52,9 @@
 <br>
 
 ## 事前準備
-- [Windowsユーザー向けLinux環境構築方法](https://github.com/yuki-hakozaki/SE_Learning/wiki/Windows%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E5%90%91%E3%81%91Linux%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E6%96%B9%E6%B3%95)
+[Windowsユーザー向けLinux環境構築方法](https://github.com/yuki-hakozaki/SE_Learning/wiki/Windows%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E5%90%91%E3%81%91Linux%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E6%96%B9%E6%B3%95)
 
-- [GitとGitHubについて](https://github.com/yuki-hakozaki/SE_Learning/wiki/Git%E3%81%A8GitHub%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)
+[GitとGitHubについて](https://github.com/yuki-hakozaki/SE_Learning/wiki/Git%E3%81%A8GitHub%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)
 
 <br>
 
