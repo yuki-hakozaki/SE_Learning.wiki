@@ -424,7 +424,7 @@ sudo env PATH=$PATH:/home/ec2-user/.nvm/versions/node/v18.16.0/bin /home/ec2-use
 <br>
 
 ## 次のステップ
-[テップ7：AWS CloudFormationおよびAWS CDKについて](https://github.com/yuki-hakozaki/SE_Learning/wiki/%E3%82%B9%E3%83%86%E3%83%83%E3%83%977%EF%BC%9AAWS-CloudFormation%E3%81%8A%E3%82%88%E3%81%B3AWS-CDK%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)
+[ステップ7：AWS CloudFormationおよびAWS CDKについて](https://github.com/yuki-hakozaki/SE_Learning/wiki/%E3%82%B9%E3%83%86%E3%83%83%E3%83%977%EF%BC%9AAWS-CloudFormation%E3%81%8A%E3%82%88%E3%81%B3AWS-CDK%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)
 
 
 
