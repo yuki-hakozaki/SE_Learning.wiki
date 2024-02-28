@@ -133,7 +133,7 @@
 ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/aa2e4fc6-19df-41e1-bd81-602223723b99)
 
 
-    - インスタンス概要で「自動的に割り当てられたIPアドレス」の番号をコピーし、それをブラウザのURL欄にペースト、末尾でポート5000を指定してアクセスする。アプリが表示されたら、デプロイの完了。<p>例：192.168.11.1:5000<p>
+    - インスタンス概要で「自動的に割り当てられたIPアドレス」の番号をコピーし、それをブラウザのURL欄にペースト、末尾でポート5000を指定してアクセスする。アプリが表示されたら、デプロイの完了。<p>例：35.78.180.27:5000<p>
 ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/f10a8134-e853-4c7c-9303-9c1f5eed201e)<p>
 ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/7b0ddc39-3298-49ff-88b1-f670123b84ec)<p>
 
