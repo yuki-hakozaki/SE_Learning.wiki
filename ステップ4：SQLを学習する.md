@@ -262,3 +262,8 @@ HAVING SUM(g.score) = (
 
 ## 参考サイト
 - SQlite入門(https://www.javadrive.jp/sqlite/)
+
+<br>
+
+## 次のステップ
+[ステップ5：Node.jsを使用したアプリ作成](https://github.com/yuki-hakozaki/SE_Learning/wiki/%E3%82%B9%E3%83%86%E3%83%83%E3%83%975%EF%BC%9ANode.js%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%97%E3%81%9F%E3%82%A2%E3%83%97%E3%83%AA%E4%BD%9C%E6%88%90)
