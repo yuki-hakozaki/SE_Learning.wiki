@@ -393,3 +393,8 @@ cd /home/ubuntu/environment/GreengrassCore/recipes && aws greengrassv2 create-co
         - 中身を空にしてからでないとバケットそのものを削除することができないので、空にする<p>
     - Cloud9：
         - これは「GreengrassV2Workshop」スタックを削除することで、自動で削除される。
+
+<br>
+
+## 次のステップ
+[ステップ9：CMSを手動セットアップする](https://github.com/yuki-hakozaki/SE_Learning/wiki/%E3%82%B9%E3%83%86%E3%83%83%E3%83%979%EF%BC%9ACMS%E3%82%92%E6%89%8B%E5%8B%95%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97%E3%81%99%E3%82%8B)
