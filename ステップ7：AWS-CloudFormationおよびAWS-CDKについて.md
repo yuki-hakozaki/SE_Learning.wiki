@@ -571,3 +571,8 @@ aws dynamodb scan --table-name "テーブル名"
 
 ## メモ
 - 作成したスタックやEC2インスタンス、S3バケット、データベースは、課題終了後に削除しておくと良い。
+
+<br>
+
+## 次のステップ
+[ステップ8：AWS IoT Greengrassについて](https://github.com/yuki-hakozaki/SE_Learning/wiki/%E3%82%B9%E3%83%86%E3%83%83%E3%83%978%EF%BC%9AAWS-IoT-Greengrass%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)
