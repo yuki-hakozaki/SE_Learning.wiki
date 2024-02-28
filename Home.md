@@ -23,7 +23,7 @@
     <p>
 
     - [React](https://ja.react.dev/)
-        - WebアプリのUI開発に特化したJavascriptライブラリ。UIを機能ごとに分割して開発し、それをネスト(入れ子)して利用するというコンポーネントベースの設計思想を有しいる。JavaScript XML(JSX)という拡張構文により、HTMLに似た構文をJavaScriptコード内に直接記述することができる。
+        - WebアプリのUI開発に特化したJavascriptライブラリ。UIを機能ごとに分割して開発し、それをネスト(入れ子)して利用するというコンポーネントベースの設計思想を有している。JavaScript XML(JSX)という拡張構文により、HTMLに似た構文をJavaScriptコード内に直接記述することができる。
 
     <p>
 
