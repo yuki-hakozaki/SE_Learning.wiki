@@ -32,32 +32,32 @@ CMSのセットアップ方法を知りたい方は、[ステップ9：CMSを手
 <p>
 
 - [React](https://ja.react.dev/)
-    - WebアプリのUI開発に特化したJavascriptライブラリ。UIを機能ごとに分割して開発し、それをネスト(入れ子)して利用するというコンポーネントベースの設計思想を有している。JavaScript XML(JSX)という拡張構文により、HTMLに似た構文をJavaScriptコード内に直接記述することができる。
-
-    <p>
-
+    - WebアプリのUI開発に特化したJavascriptライブラリ。UIを機能ごとに分割して開発し、それをネスト(入れ子)して利用するというコンポーネントベースの設計思想を有している。JavaScript XML(JSX)という拡張構文により、HTMLに似た構文をJavaScriptコード内に直接記述することができる。<p>
     - [ChakraUI](https://chakra-ui.com/getting-started)
-        - ReactベースのUIコンポーネントライブラリ。UIを表示するためのエレメントがあらかじめコンポーネント化されており、UIの要素やスタイルをシンプルに記述することができる。また視覚効果の高いUIや、インタラクティブなUIなども簡単に実装することができる。
+        - ReactベースのUIコンポーネントライブラリ。UIを表示するためのエレメントがあらかじめコンポーネント化されており、UIの要素やスタイルをシンプルに記述することができる。視覚効果の高いUIや、インタラクティブなUIなども簡単に実装することができる。
 
 <p>
 
 - [Ansible](https://www.ansible.com/)
-    - PythonベースのITプロセス自動化ツール。サーバーマシンを対象としたソフトウェアインストールやアプリのデプロイなどを、SSHを通じて遠隔・自動で実行する。冪等性を担保しており、システムの状態が目的の設定に達していれば変更を加えず、必要な変更のみを行う。プロセス実行のための設定ファイルはYAMLで記述する。
+    - PythonベースのITプロセス自動化ツール。サーバーマシンを対象としたソフトウェアインストールやアプリのデプロイなどを、SSHを通じて遠隔・自動で実行する。冪等性を担保しており、システムの状態が目的の設定に達していれば変更を加えず、必要な変更のみを行う。プロセス実行のための設定ファイルはyamlで記述する。
 
 <p>
 
 - [AWS Cloudformation](https://aws.amazon.com/jp/cloudformation/)
-    - AWSの各種リソースを、yamlまたはjsonファイルの記述・実行によって自動で設定・起動できるAWSサービス。一度テンプレートを作成すれば、同じ設定で繰り返しインフラを作ることができ、環境の再現性や一貫性を保つことができる。
+    - AWSの各種リソースを、yamlまたはjsonファイルの記述と実行によって自動で設定・起動できるAWSサービス。一度テンプレートを作成すれば、同じ設定で繰り返しインフラを作ることができ、環境の再現性や一貫性を保つことができる。
 
 <p>
 
 - [AWS Cloud Development Kit (CDK)](https://aws.amazon.com/jp/cdk/)
-    - Cloudformatuonの機能を、yamlやjsonではなくプログラム言語(TypescriptやPythonなど)を使用して記述し実行するツール。
+    - Cloudformatuonの機能を、yamlやjsonではなくプログラム言語(TypescriptやPythonなど)を使用して記述し、実行するツール。
 
 <p>
 
 - [AWS IoT Core / AWS Greengrass](https://aws.amazon.com/jp/greengrass/)
     - IoT機器とAWSを接続するための環境を提供するAWSサービス。Greengrassは IoT Coreの機能の1つであり、IoT Core の管理下にあるデバイスに対し、AWS上からアプリケーションの構築とデプロイを行う機能を提供する。
+
+<br>
+<br>
 
 ## 事前準備
 - [Windowsユーザー向けLinux環境構築方法](https://github.com/yuki-hakozaki/SE_Learning/wiki/Windows%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E5%90%91%E3%81%91Linux%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E6%96%B9%E6%B3%95)
