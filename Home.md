@@ -49,6 +49,8 @@
     - [IoT Core(Greengras)](https://aws.amazon.com/jp/greengrass/)
         - IoT機器とAWSを接続するための環境を提供するAWSサービス。Greengrassは IoT Coreの機能の1つであり、IoT Core の管理下にあるデバイスに対し、AWS上からアプリケーションの構築とデプロイを行う機能を提供する。
 
+<br>
+
 ## 事前準備
 - [Windowsユーザー向けLinux環境構築方法](https://github.com/yuki-hakozaki/SE_Learning/wiki/Windows%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E5%90%91%E3%81%91Linux%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E6%96%B9%E6%B3%95)
 
