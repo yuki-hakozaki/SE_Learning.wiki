@@ -216,6 +216,10 @@ style="{% if task.status == 1 %}background-color:#98FB98;{% else %}background-co
 ## 参考サイト
 https://myafu-python.com/work/todo/
 
+<br>
+
+## 次のステップ
+[ステップ2：Webアプリ作成の練習](https://github.com/yuki-hakozaki/SE_Learning/wiki/%E3%82%B9%E3%83%86%E3%83%83%E3%83%972%EF%BC%9AWeb%E3%82%A2%E3%83%97%E3%83%AA%E4%BD%9C%E6%88%90%E3%81%AE%E7%B7%B4%E7%BF%92)
 
 
 
