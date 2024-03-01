@@ -1,6 +1,6 @@
 ## 実施環境・準備物・ツール
 - Windows 10 バージョン22H2
-    - SDカードのフォーマットやラズパイOSの書き込みに使用するが、同様の操作はMacでも可能なので、Macでの方法を知っている場合は必ずしも必須ではない。
+    - SDカードのフォーマットやラズパイOSの書き込みに使用するが、同様の操作は他のOSでも可能なので、他のOSでの方法を知っている場合は必ずしも必須ではない。
 
 <p>
 
@@ -39,7 +39,7 @@
 <br>
 <br>
 
-### SDカードへのカスタムイメージの書き込み(Windows or Mac)
+### SDカードへのカスタムイメージの書き込み(Windows)
 
 1. ラズベリーパイ公式サイトから、[Raspberry Pi Imager](https://www.raspberrypi.com/software/)をダウンロード、インストールする。インストーラーはOSに合ったものを使用する。
 1. [Googleドライブ](https://drive.google.com/drive/folders/1_vZ87XZKNcgRoXOR7rBd06Je8Z8kn6wG)から、ラズベリーパイOSのカスタムイメージ「image_2023-01-11-cms.img.xz」をダウンロードする。
@@ -60,7 +60,7 @@
 <br>    
 <br>
 
-### Macのセットアップ
+### PCのセットアップ
 1. Homebrewをインストールする。HomebrewはMacやLinuxなどで使われるパッケージマネージャーである。[Homebrewの公式サイト](https://brew.sh/)にアクセスし、インストールコマンドをコピーしてそのままターミナルで実行する。<p>
 ![image-11](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/6f9443db-1700-4d73-9f90-72d4aed19978)<p>
     - インストールコマンドの実行後、Homebrewのパス環境変数をマシンに登録するコマンド、および依存関係をインストールするコマンドが表示されるので、続けてこれをコピペして実行する。別ターミナルを開いて実行するとよい。
@@ -103,7 +103,7 @@
     - その後、再び`python  --version`と`pyenv versions`を実行し、バージョンが一致していればOK。
     
     <p>
-    
+
     ![Screenshot from 2024-03-01 14-58-05](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/6cbfaf98-aed8-4ebe-8dd1-39e2e9bc21f9)
 
     ---
@@ -128,9 +128,64 @@
     ```
     </div></details><br><br>
 
-1. (任意)GitHubデスクトップをインストールする。詳細は[GitとGitHubについて](https://github.com/yuki-hakozaki/SE_Learning/wiki/Git%E3%81%A8GitHub%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)の「GitHub Desktopのインストールと使い方」を参照。ただし、CMS開発に関するリポジトリ(cts-sensor)をGithubデスクトップ経由でクローンすると、ブランチ切り替え時に原因不明のエラーが発生することがあるので、ここでは非推奨。
+1. Gitをインストールする。詳細は[GitとGitHubについて](https://github.com/yuki-hakozaki/SE_Learning/wiki/Git%E3%81%A8GitHub%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)を参照。
+    - Macの場合は`brew install git `でOK。
+    - **Githubデスクトップは使用しない。** CMS開発に関するリポジトリ(cts-sensor)をGithubデスクトップ経由でクローンすると、ブランチ切り替え時に原因不明のエラーが発生し、ファイルが破損したり、Masterブランチへの移動が出来なくなったりするので、非推奨。
+
+    <br>
+
 1. chitose-aiの「[cts-sensor](https://github.com/chitose-ai/cts-sensor)」リポジトリをローカルにクローンする。
+
+    <br>
+
 1. cts-sensorディレクトリ直下で`pip install .`をターミナルで実行する。これにより、pyproject.toml によって定義されている依存パッケージがインストールされる。
+
+    <details><summary>ModuleNotFoundError: No module named '_ctypes'というエラーが表示された場合</summary><div><p>
+
+    ---
+
+    - pyenvでPythonをインストールすると、実行時に上記のエラーが発生することがある。その場合は「libffi-dev」パッケージをインストールし、Pythonを再インストールする。
+
+        <br>
+
+        i. libffi-dev パッケージのインストール
+
+        ```
+        sudo apt-get update
+        sudo apt-get install -y libffi-dev
+        ```
+
+        <br>
+
+        ii. Pythonの再インストール
+
+        ```
+        pyenv uninstall 3.9.2
+        pyenv install 3.9.2
+        ```
+
+        <br>
+
+        iii. Pythonバージョンの再設定
+        ```
+        pyenv global 3.9.2
+        ```
+
+        <br>
+
+        iv. インポートの確認
+        ```
+        python -c "import ctypes; print(ctypes.__file__)"
+
+        # //.pyenv/versions/3.9.2/lib/python3.9/ctypes/__init.py__ と表示されればOK。
+        ```
+    
+    ---
+
+    </div></details>
+
+    <br>
+
 1. ansible --versionをターミナルで実行し、Ansibleがインストールされていることを確認する。その後、Ansibleのモジュールをインストールする。テンプレートファイルは`cts-sensor/setup/device/ansible/requirements.yml`を指定する。
     ```
     ansible --version　
@@ -174,7 +229,7 @@
     nodenv local 3.x.x
     ```
     </div></details><br><br>
-1. AWS CLI をインストールする。[AWSの公式サイト](https://docs.aws.amazon.com/ja_jp/cli/latest/userguide/getting-started-install.html)にアクセスし、macOSのタブから任意の方法でインストールする(ユーザー権限を気にしないのであれば、Command line installer - All usersが一番楽かと思われる)。
+1. AWS CLI をインストールする。[AWSの公式サイト](https://docs.aws.amazon.com/ja_jp/cli/latest/userguide/getting-started-install.html)にアクセスし、それぞれのOSのタブから任意の方法でインストールする(Macの場合、ユーザー権限を気にしないのであれば、Command line installer - All usersが一番楽かと思われる)。
 
     <br>
 
@@ -191,7 +246,7 @@
 
 ### デプロイ設定ファイルのセットアップ
 - 設定ファイルを作る<p>
-    - `cts-sensor/setup/device/.teams/`をGUIで開く。.teamsはGUIでは隠しフォルダになっているので、'command + Shift + .(カンマ)' を入力して見れるようにしておく。
+    - `cts-sensor/setup/device/.teams/`をGUIで開く。.teamsはGUIでは隠しフォルダになっているので、Macの場合は`command + Shift + .(カンマ)`、Ubuntuの場合は`Ctrl + H` を入力して見れるようにしておく。
     - 中にexampleというテンプレートフォルダがあるので、それを同じ階層に丸ごとコピー。
     - コピーしたら、フォルダ名を変更。これは会社名またはAWSアカウントに準ずるグループの名前にする。例：chitose-mimap
     - フォルダの中には、`inventory.yml`, `vars.yml`という2つのファイルと、`things`フォルダがあり、thingsの中には`cms--example-thing1.yml`というファイルがある。
@@ -200,7 +255,7 @@
 
 - cms--example-thing1.ymlについて<p>
     - まずこのファイル名そのものを、CMSに設定したい任意のホスト名に変更する。
-      - 例：cms--chitose-practice1.yml など。現在はcms--chitose-cmsv1"日付"であることが多い。<p>
+      - 例：cms--chitose-practice1.yml など。現在はcms--chitose-cmsv1 + "日付"であることが多い。<p>
     - 次にファイルを開き、`type`の部分にインストールしたいCMSのモデルを入力する。現在想定されている変数は「cms」「cmsrgb」「cls」「cmsunite」の4つ(これは将来的にcmsuniteに統合される)。
     - `host`と`thing_name`については、ファイル名と同一にする。例えば、ファイル名をcms--chitose-practice1に変更したのであれば、それを記述する。
     - `app_user_password`および`admin_user_password`は、ラズパイにログインする際のパスワードになる。特に変更が無ければchitose2021のままでよい。
@@ -241,13 +296,13 @@
 <br>
 <br>
 
-### MacとCMSの接続、およびセットアップ
+### PCとCMSの接続、およびセットアップ
 1. CMSにキーボード、マウス、ディスプレイを接続する。
 1. 天板を開き、カスタムイメージをインストールしたSDカードをCMSの筐体に差し込み、電源をつける。何回か再起動したのちに、ラズパイのデスクトップ画面が起動する。
     - SDカードの挿入口は図の通りである。<p>
     ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/4947b233-2b60-4f9c-b9e2-209c35d5e222)
 
-1. Macが接続しているWi-fiと同じWi-fiにCMSを接続させる。この時、ロケーション設定をしないとWi-fiがオンにならないので、設定する。
+1. PCが接続しているWi-fiと同じWi-fiにCMSを接続させる。この時、ロケーション設定をしないとWi-fiがオンにならないので、設定する。
     - ラズパイのスタートメニューから「preferences」→「Raspberry Pi Configuration」を開く。
     ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/9d54774a-5538-4361-b239-d280550f5e4c)
     - 「Localisation」タブの一番下の「Set WLAN Country」をクリックし、countryを「JP Japan」に設定する。
@@ -258,9 +313,9 @@
 
 
 
-1. MacとCMSを有線LANケーブルで接続する。
-1. Mac側でSSH接続を試みる。パスワードは、ラズパイのデフォルトパスワードである`raspberry`を入力する。
-    - 何回かセットアップを繰り返していると、ラズパイのホストキーが変更されたことにより[このような警告を受け](https://qiita.com/hnw/items/0eeee62ce403b8d6a23c)、接続エラーが発生することがある。その場合はMacの`~/.ssh`にある「known_hosts」を開き、その中のraspberrypi.localに関する情報を削除する。
+1. PCとCMSを有線LANケーブルで接続する。
+1. PC側でSSH接続を試みる。パスワードは、ラズパイのデフォルトパスワードである`raspberry`を入力する。
+    - 何回かセットアップを繰り返していると、ラズパイのホストキーが変更されたことにより[このような警告を受け](https://qiita.com/hnw/items/0eeee62ce403b8d6a23c)、接続エラーが発生することがある。その場合はPCのホームディレクトリ、`~/.ssh`にある「known_hosts」を開き、その中のraspberrypi.localに関する情報を削除する。
 
     <p>
 
@@ -268,7 +323,7 @@
     SSH接続
     ssh pi@raspberrypi.local
     ```
-1. Mac側の`cts-sensor/setup/device`でターミナルを開き、デプロイを実行する。team-nameにはプレイブックを格納したフォルダ名を、device-nameには自らが設定したCMSのデバイス名を記述する。
+1. PC側の`cts-sensor/setup/device`でターミナルを開き、デプロイを実行する。team-nameにはプレイブックを格納したフォルダ名を、device-nameには自らが設定したCMSのデバイス名を記述する。
     ```
     python3 deploy.py execute [team-name] [device-name] 
 
@@ -316,9 +371,17 @@
     例：
     python3 -m deploy cmsrgb local merge --host=192.168.2.2 --password=chitose2021 --profile=chitose-cms-dev
     ```
+
 2. 問題が発生せずにデプロイが完了した場合、最後にCompletedの文字が表示される。
     - エラーが発生した場合は、CMS内の`greengrass/v2/logs/greengrass.log`を確認し、エラーの内容を読み取って対処する。(対処不能な場合は、四方さんか筥崎まで)
-    - これまでにあったエラーとしては、「LAN内のファイヤーウォールが厳しく、ローカルIP間の通信が制限されていた」「LAN内のDNSサーバーが古かった」等がある。
+
+    <p>
+
+    - これまでにあったエラーとしては以下のようなものがある：
+
+        - LAN内のファイヤーウォールが厳しく、ローカルIP間の通信が制限されていた事によりマージに失敗 (京大)
+        - LANのDNSサーバーが古く、AWSとの通信に失敗
+        - 環境変数の読み込み時のパスがLinuxとMacで異なり、Macで動作するスクリプトがLinuxで動作せず、フロントエンドのビルドに失敗
 
 <br>
 <br>
@@ -326,7 +389,10 @@
 ### CMSの起動
  
 - CMSとPCを同じLANに接続した状態で、ブラウザから「{CMSのローカルIPアドレス}:5000」、もしくはCMS本体のブラウザから「localhost:5000」にアクセスする。CMSのアプリケーションが起動したら、セットアップ完了。
-  - なお、CMS本体内の`/greengrass/v2/packages`内を確認すると、各コンポーネントがデプロイされていることが確認できる。
+
+<p>
+
+- CMS本体内の`/greengrass/v2/packages`内を確認すると、各コンポーネントがデプロイされていることが確認できる。
 
 
 
