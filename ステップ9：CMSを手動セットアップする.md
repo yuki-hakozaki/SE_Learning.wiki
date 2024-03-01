@@ -4,7 +4,7 @@
 
 <p>
 
-- Mac PC macOS sonoma 14.1.2
+- Mac PC macOS sonoma 14.1.2　または　Ubuntu 22.04.2 OS
     - 有線LANケーブルおよびコネクターを用意しておくと良い。
 
 <p>
@@ -63,6 +63,14 @@
 ### Macのセットアップ
 1. Homebrewをインストールする。HomebrewはMacやLinuxなどで使われるパッケージマネージャーである。[Homebrewの公式サイト](https://brew.sh/)にアクセスし、インストールコマンドをコピーしてそのままターミナルで実行する。<p>
 ![image-11](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/6f9443db-1700-4d73-9f90-72d4aed19978)<p>
+    - インストールコマンドの実行後、Homebrewのパス環境変数をマシンに登録するコマンド、および依存関係をインストールするコマンドが表示されるので、続けてこれをコピペして実行する。別ターミナルを開いて実行するとよい。
+
+
+    - GCCのインストールは推奨コマンドだが、しなかった場合どうなるのかは未検証。(現状、インストールはしておく)<p>
+![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/91ca2ea9-1efb-472d-ba8d-ee73f5daf221)
+
+    <br>
+
 
 1. Homebrewを用いてpyenvをインストールする。pyenvはPythonのバージョン管理ツールで、ユーザーレベルで複数のバージョンのPythonをインストールしたり、切り替えたりすることができる。
     ```
@@ -72,6 +80,36 @@
     ```
     pyenv install 3.9.2
     ```
+    - その後、システム全体のPythonバージョンを切り替える。
+    ```
+    pyenv global 3.9.2
+    ```
+    <br>
+
+    <details><summary>注意点：マシンにpythonが既にインストールされている場合</summary><div><br>
+
+    ---
+
+    - pyenvでは、 `pyenv global system`と実行することで、pyenv管理下にあるPythonと、マシンに既にインストールされているPythonを使い分けることもできる。
+
+    - 一方で、pyenvを後からインストールした場合、規定のPythonの起動が優先してしまい、pyenvで指定したバージョンにPythonが切り替わらないことがある。上記の`pyenv global 3.9.2`を実行したのち、`python  --version`と`pyenv versions`を実行し、両者の表示するバージョンが同じであることを確認する。異なる場合は、以下のコードをシェルの設定ファイル(.bashrcなど)に追記し、ターミナルを再起動する。
+
+    ```
+    export PATH="$HOME/.pyenv/bin:$PATH"
+    eval "$(pyenv init --path)"
+    eval "$(pyenv virtualenv-init -)"
+    ```
+
+    - その後、再び`python  --version`と`pyenv versions`を実行し、バージョンが一致していればOK。
+    
+    <p>
+    
+    ![Screenshot from 2024-03-01 14-58-05](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/6cbfaf98-aed8-4ebe-8dd1-39e2e9bc21f9)
+
+    ---
+
+    </div></details><br><br>
+
     <details><summary>備忘録</summary><div><br>
 
     - インストール可能なPythonバージョンの一覧表示
@@ -83,10 +121,7 @@
     ```
     pyenv versions
     ```
-    - システム全体のPythonバージョンの切り替え
-    ```
-    pyenv global 3.x.x
-    ```
+
     - 特定のディレクトリで特定のバージョンのPythonを使用。この場合、そのディレクトリに.python-versionファイルが作成される。
     ```
     pyenv local 3.x.x
@@ -102,7 +137,7 @@
     ansible-galaxy install -r /cts-sensor/setup/device/ansible/requirements.yml
     ```
     <br><br>
-1. Homebrewを用いてnodenvをインストールする。nodenvはNode.jsのバージョン管理ツールである。(CMSのフロントエンド開発に使用するので、単にデプロイ作業を実行する場合は不要)
+1. Homebrewを用いてnodenvをインストールする。nodenvはNode.jsのバージョン管理ツールである。
     ```
     brew install nodenv
     ```
