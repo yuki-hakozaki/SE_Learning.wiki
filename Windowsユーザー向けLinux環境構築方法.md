@@ -1,6 +1,9 @@
 Windowsユーザー向けのLinux環境構築方法は、主に「WSL(Windows Subsystem for Linux)を使用する」方法と「外部メディアにLinux OSをインストールし、Windowsとは別にブートする」方法の2つがある。なお、ここで扱うLinux OSは主にUbuntuを想定している。<p>
 <br>
 
+CMSのセットアップにはMacかLinuxを使用するため、Macを有していない場合はいずれかの方法でUbuntu環境を整備すると良い。<p>
+- 外部メディアインストール環境におけるCMSセットアップは実証済み
+- WSLにおけるセットアップは検証中
 
 
 ## WSL(Windows Subsystem for Linux)を使用する場合
