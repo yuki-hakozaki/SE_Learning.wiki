@@ -27,7 +27,7 @@ CMSのセットアップ方法を知りたい方は、[Windowsユーザー向け
 <p>
 
 - [Typescript](https://www.typescriptlang.org/ja/)
-    - 型定義可能なJavascriptの拡張言語。基本構文はJavascriptと同じだが、引数や変数、戻り値などに明示的に型指定を行うことができる。実行の際は、Typescript → Javascriptへの変換が間に挟まり、ここで型エラーをチェックする仕組みとなっている。型指定を行わない場合はJavascriptとしてそのまま実行されるので、Javascriptで作成されたコードとの互換性も高い。
+    - 型定義可能なJavascriptの拡張言語。基本構文はJavascriptと同じだが、引数や変数、戻り値などに明示的に型指定を行うことができる。実行の際は、Typescript → Javascriptへの変換が間に挟まり、型の不一致を検出した場合はこの変換時にエラーを返す仕組みとなっている。型指定を行わない場合はJavascriptとしてそのまま実行されるので、Javascriptで作成されたコードとの互換性も高い。
 
 <p>
 
