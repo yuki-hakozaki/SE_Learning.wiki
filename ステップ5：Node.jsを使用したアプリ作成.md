@@ -905,7 +905,7 @@ export default NewTodoItemForm;
 <details><summary>JSXとTSXについて</summary><div>
 
 ---
-JSXはJavaScriptの拡張構文であり、主にReactでフロントエンドを作成する際に使用される。TSXはJSXのTypescript版であり、型指定のできるJSXである。通常のフロントエンドは、HTMLの中に"script"タグを埋め込み、その中にJavascriptを記述するのが一般的だが、JSXでは反対にJavascript関数の実行結果としてHTML(厳密にはXML)を出力する。
+JSXはJavaScriptの拡張構文であり、主にReactでフロントエンドを作成する際に使用される。TSXはJSXのTypescript版であり、型指定のできるJSXである。通常のフロントエンドは、HTMLの中に"script"タグを埋め込み、その中にJavascriptを記述するのが一般的だが、JSXでは反対にJavascript関数の実行結果としてHTMLライクなコード(厳密にはXML)を出力する。
 <details><summary>例：HTML</summary><div>
 
 ```HTML
