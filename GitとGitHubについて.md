@@ -231,3 +231,20 @@ HTTPSによりクローンすることもできる。リポジトリがパブリ
 ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/78053afc-ca2b-4228-8b7e-c287aa9a96ab)
 <br>
 <br>
+
+## pre-commitによる校閲(編集中)
+- pre-commitのインストール
+```
+pip install pre-commit
+```
+- インストール後、.pre-commit-config.yamlがリポジトリのどこかにあるので、.gitファイルと同じ場所に置く
+- 次にフックのインストール
+```
+pre-commit install
+```
+- 上記を実行することで、コミット作成時に自動でフォーマットがかかる
+- もしくは事前に手動でフォーマットしたい場合は、以下を実行する
+```
+pre-commit run --all-files
+
+```
