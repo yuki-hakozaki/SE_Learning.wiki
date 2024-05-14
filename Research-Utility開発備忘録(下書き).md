@@ -9,7 +9,7 @@
 
 - プローブチェッカー利用では、「プローブチェックcsvデータの各電極判定値を読み取り、それがNGであった場合はbdデータ上のその電極のデータをNaNにする」というデータ加工に関する機能を実装するため、Transformerを開発していく。
 - Transformerの本体機能はdata-science-utilityに存在するため、実際に開発を行うフォルダは各ローカルPython環境の`../site-packages/data_science_utility/transformation/`となる。
-- site-packagesまでの具体的なパスは各々の環境によって異なるので、ターミナルで`pip show data_layer_utility`を実行することで確認する。
+- site-packagesまでの具体的なパスは各々の環境によって異なるので、ターミナルで`pip show data_layer_utility`を実行することで確認する。(data_science_utilityはpipで表示されない)
 - 想定する処理の流れは、以下のとおりである。この流れに沿って、個別の機能を実装する。
 ```
 bdデータのTransform処理(既存の機能)
@@ -156,9 +156,10 @@ __プローブチェックデータを読み取り、電極判定情報を取得
 <br>
 
 - 次に、電極判定結果が記されている「total_validation」セクションからデータを抜き出し、データフレーム化する関数「read_electrode_probe_check_total_validation」を作成する。
-    - 引数keyには、get_electrode_probe_check_file_key関数で取得したプローブチェックデータまでのパスが渡される。
+    - 引数keyには、get_electrode_probe_check_file_key関数で取得したプローブチェックデータまでのパスが渡されることを想定する。
     - boto3.clientによりS3からプローブチェックデータを取得し、その中身をBytesIO形式で変数dataに格納する。
     - プローブチェックデータに対してread_section_line_indexes関数を実行し、total_validationセクションを探す。見つかった場合、その中身をデータフレームとして定義し、返り値として返す。
+    - もしtotal_validationセクションが存在しなかった場合は、ログを出力しNoneを返す。
     - 上記をコードに書き記すと、以下のようになる。
     ```python
     def read_electrode_probe_check_total_validation(
@@ -294,8 +295,8 @@ __電極判定がNGだった場合、bdデータ内におけるその電極デ�
 - プローブチェックの判定に基づくデータ処理を行う関数「apply_electrode_validation」を、bd.pyに記述する。
     - electrode_probe_check.pyからget_electrode_probe_check_file_key関数を呼び出す文を記述する。その後ろに、プローブチェックデータが存在しなかった場合は何もしない分岐を記述する。
     - 次に、read_electrode_probe_check_total_validation関数を呼び出し、データフレームとして定義する文を記述する。
-    - プローブチェックデータのカラム名を整え、bdデータのカラムと比較する。プローブチェックデータ上でNGの電極がある場合は、対応するbdデータの電極データをNaNで置換する。
-    - 処理後、返り値をデータフレームとして返す。
+    - プローブチェックデータのカラム名を整え、bdデータフレーム(transformed_df)のカラムと比較する。同じカラムが存在した場合、プローブチェックデータ上の電極判定値を確認し、NGだった場合はbdデータ上の同じカラムのデータをNaNで置換する。
+    - 上記の処理をカラム数分繰り返し、返り値をデータフレームとして返す。
     - 上記をコードに書き記すと、以下のようになる。
     ```python
     def apply_electrode_validation(
@@ -524,14 +525,14 @@ output = calc(1)  # outputの結果を計算
 - モジュールの動きを過剰にconfigに依存させてはいけない
 
     - あるモジュール内の処理について、不要な範囲までconfigに依存すると、保守性や再利用性が低下するので避ける。
-    - 元々は、use_probe_checkキーをget_electrode_probe_check_file_key関数内で取得していたために発生した課題。このため、electrode_probe_check.pyの動きがtransformation_config.pyに依存するようになっていた。このキーはメインの処理であるtransform_bd関数にて取得するようにした。
+    - 元々は、use_probe_checkキーをget_electrode_probe_check_file_key関数内で取得していた。このため、electrode_probe_check.pyの動きがtransformation_config.pyに依存するようになっていた。このキーはメインの処理であるtransform_bd関数にて取得するようにした。
 
 <br>
 
 - モジュールに割り当てられた役割以外の処理を実装しない
 
     - いわゆる「[単一責任の原則](https://ja.wikipedia.org/wiki/%E5%8D%98%E4%B8%80%E8%B2%AC%E4%BB%BB%E3%81%AE%E5%8E%9F%E5%89%87)」。各モジュールが持つ役割が明確であるほど、理解や再利用しやすくなる。
-    - 元々は、find_matching_object関数やget_electrode_probe_check_file_key関数をs3.pyに実装しようとした為に発生した課題。s3.pyはあくまでS3バケットとのファイルのやり取りを補助する汎用的な機能を実装するモジュールなので、プローブチェックに関する個別の機能は、electrode_probe_check.pyに独立して実装した。
+    - 元々は、find_matching_object関数やget_electrode_probe_check_file_key関数をs3.pyに実装しようとしていた。しかしs3.pyはあくまでS3バケットとのファイルのやり取りを補助する汎用的な機能を実装するモジュールなので、プローブチェックに関する個別の機能は、electrode_probe_check.pyに独立して実装した。
 
 <br>
 
