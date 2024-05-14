@@ -1,103 +1,7 @@
-## Research Utility開発備忘録
-
-### Research Utilityの仕組み
-
-- Research Utility におけるConverter、Transformerの本体は、pythonライブラリとしてインストールした「data-layer-utility」に存在する。
-- data-layer-utilityには、さらに3つのパッケージが含まれている。<p>
-    - [data-layer-utility](https://github.com/chitose-ai/data-layer-utility/tree/main/src/data_layer_utility)
-        - 本来はMiMAP環境のデータを扱うためのパッケージだが、ここでは主にS3バケットからのファイル読み込み・書き込みのためのパッケージとして使われる。<p>
-    - [data-science-utility](https://github.com/chitose-ai/data-layer-utility/tree/main/src/data_science_utility)
-        - ConverterやTransformerを実行する関数が含まれているパッケージ。基本的には、外部のpythonファイルからこの中の関数を呼び出して各種機能を実行する。<p>
-    - [data-transformer](https://github.com/chitose-ai/data-layer-utility/tree/main/src/data_transformer)
-        - 個別のセンサーIDに対するTransform処理を記述したファイルが格納されているパッケージ。data-science-utility内の関数から呼び出される。なお、Converter処理はdata-science-utility内の関数に組み込まれているため、パッケージとして独立していない。
-
-    <br>
-
-    <details><summary>つまり、Research Utilityのpip installでは、このようにパッケージがインストールされている。</summary><div><br>
-
-    ```
-    Reserch Utility
-    │
-    ├─research-utility
-    │
-    ├─data-layer-utility
-    │  ├─data-layer-utility
-    │  ├─data-science-utility
-    │  └─data-transformer
-    │
-    └─ctsml
-    ```
-    </div></details>
-
----
-
 <br>
 
-- 上記説明にもある通り、Research Utility におけるConverter、Transformerは、基本的にはdata-science-utility内の各コードを呼び出すことで実行される。
-- 例として、[research-utilityを動かすためのデモコード](https://github.com/chitose-ai/SE_Learning/tree/working/research-utility%E3%82%92%E5%8B%95%E3%81%8B%E3%81%99%E3%81%9F%E3%82%81%E3%81%AE%E3%83%87%E3%83%A2%E3%82%B3%E3%83%BC%E3%83%89)内にある[conversion_default.py](https://github.com/chitose-ai/SE_Learning/blob/working/research-utility%E3%82%92%E5%8B%95%E3%81%8B%E3%81%99%E3%81%9F%E3%82%81%E3%81%AE%E3%83%87%E3%83%A2%E3%82%B3%E3%83%BC%E3%83%89/conversions/conversion_default/conversion_default.py)(コンバーターの実行ファイル)を確認すると、Convert処理はdata-science-utilityのconversionから「convert_all」関数を呼び出すことで実行されることが分かる。
+※ [Research Utilityの使い方](https://github.com/chitose-ai/SE_Learning/wiki/Research-Utility%E3%81%AE%E4%BD%BF%E3%81%84%E6%96%B9)を理解していることを前提としているので、未読の場合はそちらから読んでください。
 
-```python
-# conversion_default.py
-
-import dotenv
-import boto3
-import data_science_utility.conversion　# パッケージのインポート
-from converters_config import CONVERTERS_CONFIG
-
-dotenv.load_dotenv()
-boto3.setup_default_session()
-BUCKET_NAME = ""
-
-data_science_utility.conversion.convert_all( # convert_all関数の呼び出し
-    bucket_name=BUCKET_NAME,
-    # converters=CONVERTERS_CONFIG,
-    # batch_ids=[""],
-    # sensor_ids=[""],
-    # skip_already_converted=False,
-    # exclude=[""]
-)
-```
- - convert_all関数は、data-science-utilityの[convert.py](https://github.com/chitose-ai/data-layer-utility/blob/main/src/data_science_utility/conversion/convert.py)に定義されている。
-
-<br>
-
-- 同様に、デモコードの[transformation.py](https://github.com/chitose-ai/SE_Learning/blob/working/research-utility%E3%82%92%E5%8B%95%E3%81%8B%E3%81%99%E3%81%9F%E3%82%81%E3%81%AE%E3%83%87%E3%83%A2%E3%82%B3%E3%83%BC%E3%83%89/transformations/transformation.py)(トランスフォーマーの実行ファイル)を確認すると、「transform_all」関数を呼び出すことにより実行される仕組みになっている。
-
-```python
-# transformation.py
-
-import dotenv
-import boto3
-import data_science_utility.transformation # パッケージのインポート
-from transformers_config import TRANSFORMERS_CONFIG
-
-dotenv.load_dotenv()
-boto3.setup_default_session()
-BUCKET_NAME = ""
-
-
-
-data_science_utility.transformation.transform_all(　 # transform_all関数の呼び出し
-    bucket_name=BUCKET_NAME,
-    # transformers=TRANSFORMERS_CONFIG,
-    # batch_ids=[""],
-    # sensor_ids=[""],
-    # skip_already_transformed=False,
-    # exclude=[""]
-)
-```
-- transform_all関数は、data-science-utilityの[transform.py](https://github.com/chitose-ai/data-layer-utility/blob/main/src/data_science_utility/transformation/transform.py)に定義されている。
-
-<br>
-
-- convert_all関数、およびtransform_all関数の実行をトリガーとして、その後は以下のような流れで各処理が実行される。
-<p>
-
-![convert](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/cce1866f-3bfb-4c2a-9915-303cde64973e)<p>
-![transform](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/9d4fe328-b362-4ef7-ac14-0c9b90d41b4f)
-
-
-<br>
 <br>
 
 ### Research Utilityの開発(プローブチェッカー機能の導入)
@@ -105,7 +9,7 @@ data_science_utility.transformation.transform_all(　 # transform_all関数の�
 
 - プローブチェッカー利用では、「プローブチェックcsvデータの各電極判定値を読み取り、それがNGであった場合はbdデータ上のその電極のデータをNaNにする」というデータ加工に関する機能を実装するため、Transformerを開発していく。
 - Transformerの本体機能はdata-science-utilityに存在するため、実際に開発を行うフォルダは各ローカルPython環境の`../site-packages/data_science_utility/transformation/`となる。
-- site-packagesまでの具体的なパスは、ターミナルで`pip show data_layer_utility`を実行することで確認できる(data-science-utilityはpipに関するメタデータが存在しないので、`pip show　data_science_utility`では表示することができない)。
+- site-packagesまでの具体的なパスは各々の環境によって異なるので、ターミナルで`pip show data_layer_utility`を実行することで確認する。
 - 想定する処理の流れは、以下のとおりである。この流れに沿って、個別の機能を実装する。
 ```
 bdデータのTransform処理(既存の機能)
@@ -122,17 +26,22 @@ S3のCMSv1フォルダから、各バッチにおけるプローブチェック�
 ↓
 Parquetファイルに書き出す(既存の処理)
 ```
-- 上記の図で言えば、「transform_bdの内部、bd_transformerの下流」に機能を実装する。
+- 図で言えば、「transform_bdの内部、bd_transformerの下流」に機能を実装する。
+
+<br>
+
 ![transform2](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/f67b5ec5-2d30-4c27-a790-9f663f0e3258)<p>
 - 開発前のコードは[こちらのコミット](https://github.com/chitose-ai/data-layer-utility/tree/c0738f2b349ce5ca673e4bd3390939bf60f8bea6)に存在するので、差分の比較、もしくは開発の実作業をトレースする場合は上記のコミットをクローンされたい。
 
 <br>
 <br>
 
+---
+
 __S3のConfig/TransformationからTransformerの設定yamlファイルを読み込み、プローブチェックを有効化するフラグを確認__
 - S3から設定yamlファイルを読み込む機能は、「[transformation_config.py](https://github.com/chitose-ai/data-layer-utility/blob/c0738f2b349ce5ca673e4bd3390939bf60f8bea6/src/data_science_utility/transformation_config/transformation_config.py)」内のget関数に既に実装されているので、それを流用する。
 - フラグ管理のため、yaml内に「use_electrode_probe_check」というキーを新たに設定することを想定し、その値によってプローブチェックの実行を判別する仕組みを記述する。
-- 具体的には、「[bd.py](https://github.com/chitose-ai/data-layer-utility/blob/c0738f2b349ce5ca673e4bd3390939bf60f8bea6/src/data_science_utility/transformation/transformers/bd.py)」のtransform_bd関数に、以下を追加する。
+- 具体的には、「[../transformation/transformers/bd.py](https://github.com/chitose-ai/data-layer-utility/blob/c0738f2b349ce5ca673e4bd3390939bf60f8bea6/src/data_science_utility/transformation/transformers/bd.py)」のtransform_bd関数に、以下を追加する。
     - 「apply_electrode_validation」という関数はこの時点では存在せず、後々作成する。
 ```python
 # bd.py のtransform_bd
@@ -178,10 +87,10 @@ def transform_bd(bucket_name: str, batch_id: str):
 <br>
 
 __S3のCMSv1フォルダから、各バッチにおけるプローブチェックデータを探しに行く__
-- `data-science-utility`フォルダに新たに`cms`というフォルダを作成し、さらに`electrode_probe_check`というフォルダを作成する。そしてその中に「electrode_probe_check.py」というファイルを作成する。この中に、プローブチェックに関連する機能をまとめていく。<p>
+- `data-science-utility`フォルダに新たに`cms`というフォルダを作成し、中に`electrode_probe_check`というフォルダを作成する。そしてその中に「electrode_probe_check.py」というファイルを作成する。この中に、プローブチェックに関連する機能をまとめていく。<p>
 - まず、S3のCMSv1フォルダにおいてプローブチェックデータを検索するための関数「find_matching_object」を作成する。<p>
     - S3の特定のフォルダからファイルを探す機能は、data-layer-utilityの「[s3.py](https://github.com/chitose-ai/data-layer-utility/blob/c0738f2b349ce5ca673e4bd3390939bf60f8bea6/src/data_layer_utility/s3.py)」内のlist_objects関数に既に実装されているので、それを流用する。s3.pyには、S3からファイルを取得する際に使用する関数がいくつか定義されている。
-    - プローブチェックデータは、「electrode_probe_check」という接頭辞が必ずあるため、list_objects関数によって見つけたファイルの中からその文字列を持つファイルを探す。また、list_objects関数は見つけたファイルの末尾に`/`をつけるようになっているが、このままだと正しくプローブデータを検索できないので、それを削除する。
+    - プローブチェックデータは、「electrode_probe_check」という接頭辞が必ずあるため、list_objects関数によってピックアップしたファイルの中から、その文字列を持つファイルを見つける仕組みを作る。また、list_objects関数は見つけたファイルの末尾に`/`をつけるようになっているが、このままだと正しくプローブデータを検索できないので、それを削除する。
     - プローブチェックデータは基本的に1バッチに付き1つを想定している。手違いで2つ存在する場合はエラーを、存在しない場合は返り値としてNoneを返す。
     - 上記をコードに書き記すと、以下のようになる。
     ```python
@@ -361,13 +270,30 @@ __プローブチェックデータを読み取り、電極判定情報を取得
     ```
     </div></details>
 
+- 関数を外部からインポートできるように、electrode_probe_check.pyと同じ場所に「[__init__.py](https://github.com/chitose-ai/data-layer-utility/blob/main/src/data_science_utility/cms/electrode_probe_check/__init__.py)」を作成し、以下のように記述する。
+
+```python
+# __init__.py
+# Markdownの仕様上表示できていないが、initの前後にはアンダーバーが2つずつ存在する。
+
+from .electrode_probe_check import (
+    get_electrode_probe_check_file_key,
+    read_electrode_probe_check_total_validation,
+)
+
+__all__ = [
+    "get_electrode_probe_check_file_key",
+    "read_electrode_probe_check_total_validation",
+]
+```
+
 <br>
 <br>
 
 __電極判定がNGだった場合、bdデータ内におけるその電極データをすべてNGにする__
 - プローブチェックの判定に基づくデータ処理を行う関数「apply_electrode_validation」を、bd.pyに記述する。
     - electrode_probe_check.pyからget_electrode_probe_check_file_key関数を呼び出す文を記述する。その後ろに、プローブチェックデータが存在しなかった場合は何もしない分岐を記述する。
-    - 同様に、read_electrode_probe_check_total_validation関数を呼び出す文を記述する。
+    - 次に、read_electrode_probe_check_total_validation関数を呼び出し、データフレームとして定義する文を記述する。
     - プローブチェックデータのカラム名を整え、bdデータのカラムと比較する。プローブチェックデータ上でNGの電極がある場合は、対応するbdデータの電極データをNaNで置換する。
     - 処理後、返り値をデータフレームとして返す。
     - 上記をコードに書き記すと、以下のようになる。
@@ -543,8 +469,12 @@ __電極判定がNGだった場合、bdデータ内におけるその電極デ�
     ```
     </div></details>
 
+- 実装後は、任意のS3バケットとPython実行環境、およびダミーデータを用いて、bdデータに対するTransformerを実行する。設定ymlファイルの「use_electrode_probe_check」がtrueの状態の時、NG電極のデータをはじく機能が動作すれば開発は完了となる。
+
 <br>
 <br>
+
+---
 
 ### 実装上のポイント
 
