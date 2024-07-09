@@ -385,6 +385,7 @@
         - LAN内のファイヤーウォールが厳しく、ローカルIP間の通信が制限されていた事によりマージに失敗 (京大)
         - LANのDNSサーバーが古く、AWSとの通信に失敗
         - 環境変数の読み込み時のパスがLinuxとMacで異なり、Macで動作するスクリプトがLinuxで動作せず、フロントエンドのビルドに失敗
+          - 具体的には、Linuxではfrontend_cms内のpackage.json、build スクリプトの部分において、「"build": "sh -ac '. .env.${REACT_APP_ENV}; react-scripts build'",」となっている所を「"build": "sh -ac '. ./.env.${REACT_APP_ENV}; react-scripts build'",」　としなければならない。
 
 <br>
 <br>
