@@ -248,3 +248,13 @@ pre-commit install
 pre-commit run --all-files
 
 ```
+- ただしall-filesを実行すると関係ないファイルまでフォーマットがかかることがあるので、HEADを指定して実行するほうが確実
+- pre-commitを起動し忘れたときなどにも使える
+```
+pre-commit run --from-ref HEAD^ --to-ref HEAD
+
+HEAD: 現在のブランチの最新のコミット
+HEAD^: HEADの1つ前のコミット
+HEAD^^: HEADの2つ前のコミット
+HEAD~n: HEADのn個前のコミット（例：HEAD~3はHEADの3つ前のコミット）
+```
