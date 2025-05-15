@@ -420,6 +420,39 @@
 </div></details>
 
 <br>
+<br>
+
+### 開発環境のGreengrassへのデプロイ(20250515追記)
+
+cts-sensorを開発後、現在の開発環境をGreengrassへデプロイする方法を記述する。
+
+1. 実行ディレクトリは「../cts-sensor/greengrass」
+1. 設定ファイルは「.deploy-configs」に存在する。デフォルトでは隠しファイル。
+1. ファイルを開くと、中にexample-accountというフォルダーがあるので、これをコピーして各デプロイ環境に適した名前(chitoseなど)にリネームする。
+1. フォルダーの中には「development.ini」と「production.ini」というファイルが存在する。これらのうち、production.iniを開き、これを編集することで各環境ごとの設定をfixする。
+
+    <br>
+
+    - 各パラメータの解説
+        - AccountId : AWSのアカウントID。デプロイしたい環境のIDを入力する。アルファ版であれば332479865586
+        - RegionName : AWSのRegion。 ap-northeast-1でよい
+        - BucketName : カスタムコンポーネントが存在するバケット名。アカウントIDによって変更する。アルファ版であればcms.chitose.dev
+        - AWSProfile : AWSのプロファイル名。各PCにおいて3324アカウントをaws configureで登録した際のプロファイル名を入力する。
+        - Dev : 開発モードの設定。 Trueの場合はPublicコンポーネントのみDeployする。Falseの場合は現開発環境の全てのコンポーネントをDeployする。
+            - 基本的にdevelopment.iniではTrue、production.iniではFalseという使い分けをしていると思われるので、ここは通常手動では変更しない。
+        - Env : 動作環境名 development.iniの場合はdevelopment、production.iniの場合はproduction。ここもおそらく手動では変更しない。
+        - WithMiMAP : MiMAP連携を有効にするか否か。曰く、アルファ版ではFalseで、ベータ版以降ではTrueでよい。
+
+1. 設定を保存後、`../cts-sensor/greengrass`ディレクトリに戻り、以下のコマンドを実行する。
+
+    ```
+    python -m deploy cmsunite aws deploy_alpha_unite --account=[ディレクトリ名] --env=[.iniファイル名] --update-version=patch --with-cmscore=patch --with-cms=patch --with-cmsrgb=patch --with-cls=patch
+
+    # example-accountをコピーしリネームしたときの名前が「chitose」なら、--account=chitose になる
+    # 上記ではproduction.iniを設定変更したことを想定しているので、それに準ずる場合は--env=production.ini になる
+    ```
+
+1. デプロイが完了したら、AWSマネジメントコンソールのGreengrassを開き、デプロイ→CMSv1Unite_Deploy→コンポーネントタブを開く。カスタムコンポーネントのバージョンが、自分がデプロイしたときのタイムスタンプ(1.x.x-alpha{タイムスタンプ}という感じ)になっていれば、デプロイ成功。
 
 ## 次のステップ
 [ステップ10：CMSを開発する](https://github.com/yuki-hakozaki/SE_Learning/wiki/%E3%82%B9%E3%83%86%E3%83%83%E3%83%9710%EF%BC%9ACMS%E3%82%92%E9%96%8B%E7%99%BA%E3%81%99%E3%82%8B)
