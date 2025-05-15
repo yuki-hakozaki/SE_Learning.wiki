@@ -386,6 +386,9 @@
         - LANのDNSサーバーが古く、AWSとの通信に失敗
         - 環境変数の読み込み時のパスがLinuxとMacで異なり、Macで動作するスクリプトがLinuxで動作せず、フロントエンドのビルドに失敗
           - 具体的には、Linuxではfrontend_cms内のpackage.json、build スクリプトの部分において、「"build": "sh -ac '. .env.${REACT_APP_ENV}; react-scripts build'",」となっている所を「"build": "sh -ac '. ./.env.${REACT_APP_ENV}; react-scripts build'",」　としなければならない。
+        - デプロイ実行時に名前解決に失敗
+          - Macで稀に起こる。これが起きた場合は、/etc/hostsを編集してローカルIPとホスト名を手動で紐づける。
+          - 初回セットアップ時は「{IPアドレス} raspberrypi.local」、何らかの別のエラーでデプロイ失敗した場合は、「{IPアドレス} {Ansibleのymlで設定したホスト名}」
 
 <br>
 <br>
