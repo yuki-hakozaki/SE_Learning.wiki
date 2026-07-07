@@ -241,7 +241,28 @@
     - AWS Secret Access Key：アクセスキーIDに関連付けられたシークレットアクセスキー。パスワードのようなもの。
     - Default region name：使用するリージョン。東京であればap-northeast-1を入力する。
     - Default output format：AWS CLIからの出力フォーマット。json、yaml、text、tableから選択可。jsonでよい。<p>
-        - アクセスキーを持っていない場合は、ブラウザからAWSマネジメントコンソールにログインし、IAMサービスの「ユーザー」にアクセスする。その後、自らのアカウント名をクリックし、セキュリティ認証情報のタブから「アクセスキーを作成」ボタンをクリックし、手順に従ってアクセスキーを作成する。なお、シークレットアクセスキーは一度表示したら再表示されないので、csvをダウンロードしたり、適切な場所にメモをして保管する。キー生成の権限がない場合は、権限を有する人に作成して頂く。
+        - ~~アクセスキーを持っていない場合は、ブラウザからAWSマネジメントコンソールにログインし、IAMサービスの「ユーザー」にアクセスする。その後、自らのアカウント名をクリックし、セキュリティ認証情報のタブから「アクセスキーを作成」ボタンをクリックし、手順に従ってアクセスキーを作成する。なお、シークレットアクセスキーは一度表示したら再表示されないので、csvをダウンロードしたり、適切な場所にメモをして保管する。キー生成の権限がない場合は、権限を有する人に作成して頂く。~~
+        - 2026年現在では、CMSDeviceSetUpUserアカウントのアクセスキー、シークレットアクセスキーを使用する。ここに記載はできないので、CMSセットアップ従事者(筥崎、堀井さん、斉藤さんなど)から教えてもらう
+        - Greengrassへのデプロイについては、下記の通りSSOを使用するように変更になった
+
+<br>
+
+[2026年7月追記]
+- 2026年7月現在、ローカルデプロイについてはIdentity Centerの導入によりSingle Sign Onの仕組みを利用してデプロイする必要があるので、設定する。<p>
+    - まずIdentity Centerにログインし、デプロイに使用したいアカウントの▶ボタンをクリック→AdministratorAccessのアクセスキーをクリック
+    - ターミナルで`aws configure sso`を実行する。すると`SSO session name (Recommended):`という表示が出るので、任意のセッション名を入力する。
+        - これはプロファイル名ではないので、何でも良い<p>
+
+    - `SSO start URL`という表示が出たら、Identity Center認証情報の「SSOの開始URL」をターミナルにコピペして実行
+    - `SSO region`は`ap-northeast-1`でよい
+    - `SSO registration scopes [sso:account:access]:` はそのままEnter
+    - その後、GUIなら規定のブラウザで別途Identity Centerのログインを求められるので、ユーザーID、パスワード、MFAを入力してログイン
+    - ターミナルで、Admin権限が付与されているアカウントが複数存在する場合は、どのアカウントを利用するかを求められる。アルファ版の場合は「332479865586」
+    - ロールについては「AdministratorAccess」を入力する
+    - `CLI default client Region`は`ap-northeast-1`、`CLI default output format`は`json`でよい
+    - `CLI profile name`については、使いやすいものを入力する
+        - これをCMSのデプロイの際に入力することになる
+    - 以上で設定完了。これらの設定は、~/.aws/configから確認できる
 
 <br>
 <br>
@@ -367,12 +388,20 @@
 ### カスタムコンポーネントのローカルデプロイ
 ※このセクションは、CMSを`dev-thing: false`でデプロイした場合は不要である。
 
+1. ssoにログインする。ターミナルで`aws sso login --profile={aws_profile}`
+
+1. 規定のブラウザでIdentity Centerのログインを完了させる。およそ1日ごとにセッションが切れるので、つどログインし直す必要がある
+
 1. cts-sensor/greengrassディレクトリで、以下のコマンドを実行する。IPアドレスは、CMSの前面に表示されているものを入力する。
+    - 2026年7月現在では、ローカルマージでも./greengrass/.deploy-configs/{account}のフォルダとiniファイル指定を行うようになった。
+    - 順番が前後するが、iniファイルの設定方法はこれより下記の「開発環境のGreengrassへのデプロイ」を参照
     ```
-    python3 -m deploy (cms または cmsrgb または cmsunite または cls) local merge --host={ip_addr} --password={cms_admin_password} --profile={aws_profile}
+    python3 -m deploy (cms または cmsrgb または cmsunite または cls) local merge --account={ディレクトリ名} --env={.iniファイル名} --host={ip_addr} --password={cms_admin_password} --profile={aws_profile}
 
     例：
-    python3 -m deploy cmsrgb local merge --host=192.168.2.2 --password=chitose2021 --profile=chitose-cms-dev
+    python3 -m deploy cmsunite local merge --account=chitose --env=development --host=192.168.12.41 --password=chitose2021-ex --profile=3324_cmsalpha_idc_admin (--no-lint)
+
+    # --no-lintはオプションで、デプロイ時の校正チェックを行わない。デプロイ工程が減るので早くデプロイできる
     ```
 
 2. 問題が発生せずにデプロイが完了した場合、最後にCompletedの文字が表示される。
@@ -426,7 +455,7 @@
 
 cts-sensorを開発後、現在の開発環境をGreengrassへデプロイする方法を記述する。
 
-1. 実行ディレクトリは「../cts-sensor/greengrass」
+1. 実行ディレクトリは「./cts-sensor/greengrass」
 1. 設定ファイルは「.deploy-configs」に存在する。デフォルトでは隠しファイル。
 1. ファイルを開くと、中にexample-accountというフォルダーがあるので、これをコピーして各デプロイ環境に適した名前(chitoseなど)にリネームする。
 1. フォルダーの中には「development.ini」と「production.ini」というファイルが存在する。これらのうち、production.iniを開き、これを編集することで各環境ごとの設定をfixする。
