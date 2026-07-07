@@ -355,6 +355,7 @@
     python3 deploy.py execute chitose-mimap cms--chitose-cmsv1220612-practice
     ```
 1. ラズパイが何度か再起動したのち、コンポーネントのインストールが完了する。<p>
+      - ## **注：この辺り情報が古くなっているので、折を見て改訂する。2026年7月**
     - AWSマネジメントコンソールを開き、IoT Core → Greengrassデバイス → コアデバイスを開き、自分が指定した名前のデバイス名が正常に登録されているかを確認する。
 
     ![image-12](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/89498a22-8782-4251-a5ac-a65200df7ee9)
@@ -369,7 +370,6 @@
     <br>
 
 1. Greengrassデバイス → デプロイの項目から、自分が指定した名前のデバイス名に対し正常にデプロイが行われたかを確認する。<p>
-      - **注：この辺り情報が古くなっているので、折を見て改訂する**
       - 2024年2月時点では、図のように「CMSv1」「CMSv1RGB」「CLSv1」「CMSv1Unite」と、およびその末尾に「Dev」がついた7つのデプロイ設定が存在する(この時点ではCLSv1の正式版はまだ開発完了していないので、CLSv1のDevなし版は存在しない)。
       ![image](https://github.com/yuki-hakozaki/SE_Learning/assets/83741099/d69e57f1-7177-4535-bd39-11210ac3f342)
       - デプロイ設定ファイル (cms--example-thing1.yml) の「type」と「dev-thing」に入力した変数によって、どのデプロイ設定によってコンポーネントがインストールされるか決まる。
